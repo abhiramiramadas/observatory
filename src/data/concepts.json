@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "delimitation", "term": "Delimitation", "field": "Politics", "investigations": ["001"],
+    "related": ["census", "representation-ratio", "federalism"],
+    "levels": {
+      "simple": "Drawing the lines on the map that decide which voters elect which MP — and how many MPs each state gets.",
+      "student": "The periodic readjustment of (a) the number of Lok Sabha and Assembly seats per state and (b) constituency boundaries inside each state, done by an independent Delimitation Commission using census figures.",
+      "deep": "Articles 81, 82 and 170 tie seat allocation to the census. Since 1976 the inter-state allocation has been frozen on 1971 figures while intra-state boundaries were redrawn (most recently on the 2001 census). Delimitation therefore has two separable levers — share and boundaries — and most of the political fight is over the first."
+    }
+  },
+  {
+    "slug": "census", "term": "Census", "field": "Politics", "investigations": ["001"],
+    "related": ["delimitation"],
+    "levels": {
+      "simple": "A full headcount of everyone in the country, done roughly every ten years.",
+      "student": "India's decennial population count. The last completed one was 2011; the 2021 round was postponed, and Census 2027 has a reference date of 1 March 2027 (1 October 2026 for snow-bound areas).",
+      "deep": "Because seat allocation is constitutionally linked to 'the first census after' a given year, the timing of a census is itself politically loaded: which census counts can decide how power is distributed for decades."
+    }
+  },
+  {
+    "slug": "representation-ratio", "term": "Representation ratio", "field": "Politics", "investigations": ["001"],
+    "related": ["delimitation", "malapportionment"],
+    "levels": {
+      "simple": "How many people one MP speaks for.",
+      "student": "Population ÷ seats. If one state's ratio is twice another's, each voter there has roughly half the weight in choosing the Lok Sabha.",
+      "deep": "Ratios are only comparable within one census year. Comparing 2011 populations to 1971-based seats shows drift, but the true present-day gap is larger or smaller depending on post-2011 growth, which we won't know until Census 2027 is published."
+    }
+  },
+  {
+    "slug": "malapportionment", "term": "Malapportionment", "field": "Politics", "investigations": ["001"],
+    "related": ["representation-ratio"],
+    "levels": {
+      "simple": "When some voters count for more than others because seats aren't matched to population.",
+      "student": "A mismatch between a region's share of population and its share of seats — sometimes accidental drift, sometimes a deliberate trade-off.",
+      "deep": "Almost every federation tolerates some malapportionment on purpose (e.g. equal Senate seats in the US). The real question is which chamber carries it and how much is acceptable."
+    }
+  },
+  {
+    "slug": "federalism", "term": "Federalism", "field": "Politics", "investigations": ["001"],
+    "related": ["delimitation", "malapportionment"],
+    "levels": {
+      "simple": "Power shared between the national government and the states.",
+      "student": "A system where the Union and the states each have their own powers. In India, the Rajya Sabha is the chamber meant to represent states, while the Lok Sabha represents people.",
+      "deep": "The delimitation fight is partly a disagreement over whether the Lok Sabha should be purely population-based, or whether state-level considerations (performance, fiscal contribution, cultural balance) deserve weight there too."
+    }
+  },
+  {
+    "slug": "apportionment-method", "term": "Apportionment method", "field": "Maths", "investigations": ["001"],
+    "related": ["representation-ratio"],
+    "levels": {
+      "simple": "The rule for rounding: you can't give a state 38.6 MPs, so you need a fair way to round.",
+      "student": "Algorithms like Huntington–Hill, Webster (Sainte-Laguë) and Largest Remainder turn fractional quotas into whole seats. They can disagree by a seat or two for the same data.",
+      "deep": "No method satisfies every fairness property at once (Balinski–Young). Choosing one is choosing which paradox you can live with — for example, the Alabama paradox of largest remainder."
+    }
+  },
+  {
+    "slug": "parameters", "term": "Model parameters", "field": "AI", "investigations": ["002"],
+    "related": ["inference"],
+    "levels": {
+      "simple": "The numbers a model learns during training — its adjustable knobs.",
+      "student": "Weights and biases in a neural network. More parameters means more capacity, but also more memory and compute to run.",
+      "deep": "Parameter count alone is a weak proxy: mixture-of-experts models activate only a fraction per token, so 'total' and 'active' parameters can differ by an order of magnitude."
+    }
+  },
+  {
+    "slug": "inference", "term": "Inference", "field": "AI", "investigations": ["002"],
+    "related": ["parameters"],
+    "levels": {
+      "simple": "When a trained model is actually used to answer something.",
+      "student": "Running the model forward on new input. Costs scale with model size, context length and how many tokens you generate.",
+      "deep": "Inference is usually memory-bandwidth bound, not compute bound, which is why quantisation and batching matter so much in practice."
+    }
+  }
+]

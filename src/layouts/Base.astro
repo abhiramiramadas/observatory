@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+const { title, description = 'An observation log of things I am trying to understand.', active = '' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = (p) => base + p;
+const links = [
+  ['/', 'Index', ''],
+  ['/questions', 'Questions', ''],
+  ['/concepts', 'Concepts', 'hide-sm'],
+  ['/errata', 'Errata', 'hide-sm'],
+  ['/method', 'Method', 'hide-sm'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} — The Observatory` : 'The Observatory'}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href={u('/')}><span class="dot"></span>The Observatory</a>
+        <nav class="nav">
+          {links.map(([href, label, cls]) => (
+            <a href={u(href)} class={cls} aria-current={active === href ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="foot">
+      <div class="wrap">
+        <div>
+          <div class="brand" style="font-size:20px"><span class="dot"></span>The Observatory</div>
+          <p class="muted" style="margin:6px 0 0;font-size:16px">An observation log by Abhirami Ramadas. Not a news site. Not a course. A record of curiosity.</p>
+        </div>
+        <div class="meta" style="text-align:right">
+          <div><a href="https://abhiramiramadas-portfolio.vercel.app">Things I've built ↗</a></div>
+          <div style="margin-top:6px"><a href="https://github.com/abhiramiramadas/observatory">Source ↗</a></div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

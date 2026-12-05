@@ -1,0 +1,130 @@
+---
+import investigations from '../data/investigations.json';
+import concepts from '../data/concepts.json';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const data = {
+  inv: investigations.map((i) => ({ id: i.id, title: i.title, field: i.field, status: i.status, x: i.x, y: i.y, mag: i.mag, href: i.slug ? `${base}/investigations/${i.slug}` : null, constellation: i.constellation })),
+  con: concepts.map((c) => ({ slug: c.slug, term: c.term, inv: c.investigations[0], related: c.related, href: `${base}/concepts#${c.slug}` })),
+};
+---
+<div class="chart" data-chart={JSON.stringify(data)}>
+  <canvas aria-label="Star chart of investigations and concepts"></canvas>
+  <div class="tip" hidden></div>
+  <div class="legend meta">
+    <span><i style="background:var(--amber)"></i>Investigating</span>
+    <span><i style="background:var(--star-2)"></i>Queued</span>
+    <span><i style="background:var(--cyan)"></i>Concept</span>
+  </div>
+</div>
+
+<style>
+  .chart { position: relative; height: 620px; border-bottom: 1px solid var(--line); overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .tip {
+    position: absolute; pointer-events: none; transform: translate(14px, -50%);
+    background: rgba(16, 19, 26, 0.92); border: 1px solid var(--line-2); border-radius: 8px;
+    padding: 8px 11px; font-family: var(--mono); font-size: 12px; color: var(--star); max-width: 260px; line-height: 1.4;
+  }
+  .tip small { display: block; color: var(--mute); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
+  .legend { position: absolute; right: 28px; bottom: 18px; display: flex; gap: 16px; }
+  .legend i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+  @media (max-width: 720px) { .chart { height: 460px; } .legend { left: 28px; right: auto; } }
+</style>
+
+<script>
+  for (const root of document.querySelectorAll('[data-chart]')) {
+    const data = JSON.parse(root.dataset.chart);
+    const canvas = root.querySelector('canvas');
+    const tip = root.querySelector('.tip');
+    const ctx = canvas.getContext('2d');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = 0, H = 0, dpr = 1, nodes = [], edges = [], field = [], hover = null;
+
+    // seeded random so the sky is the same every visit
+    let seed = 1971;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+    function layout() {
+      const r = root.getBoundingClientRect();
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      W = r.width; H = r.height;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seed = 1971;
+      field = Array.from({ length: Math.round((W * H) / 2600) }, () => ({ x: rnd() * W, y: rnd() * H, r: rnd() * 1.1 + 0.2, a: rnd() * 0.5 + 0.1, p: rnd() * 6.28 }));
+      const narrow = W < 720;
+      nodes = []; edges = [];
+      const invNode = {};
+      data.inv.forEach((i) => {
+        const x = narrow ? 0.2 * W + i.x * 0.7 * W : (0.38 + i.x * 0.6) * W;
+        const n = { kind: 'inv', ...i, x, y: i.y * H, r: 3 + i.mag * 4 };
+        nodes.push(n); invNode[i.id] = n;
+      });
+      const byInv = {};
+      data.con.forEach((c) => (byInv[c.inv] ||= []).push(c));
+      const conNode = {};
+      Object.entries(byInv).forEach(([id, list]) => {
+        const c0 = invNode[id]; if (!c0) return;
+        list.forEach((c, k) => {
+          const ang = (k / list.length) * Math.PI * 2 + id.charCodeAt(2);
+          const rad = (narrow ? 60 : 92) + (k % 2) * 34;
+          const n = { kind: 'con', ...c, x: c0.x + Math.cos(ang) * rad, y: c0.y + Math.sin(ang) * rad * 0.8, r: 2.2 };
+          nodes.push(n); conNode[c.slug] = n;
+          edges.push([c0, n, 0.28]);
+        });
+      });
+      data.con.forEach((c) => c.related.forEach((s) => { if (conNode[s] && c.slug < s) edges.push([conNode[c.slug], conNode[s], 0.14]); }));
+    }
+
+    function draw(t) {
+      ctx.clearRect(0, 0, W, H);
+      for (const s of field) {
+        const tw = reduced ? 1 : 0.65 + 0.35 * Math.sin(t / 1400 + s.p);
+        ctx.fillStyle = `rgba(239,232,216,${s.a * tw})`;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+      }
+      for (const [a, b, o] of edges) {
+        const hot = hover && (hover === a || hover === b);
+        ctx.strokeStyle = hot ? 'rgba(242,184,75,.7)' : `rgba(239,232,216,${o})`;
+        ctx.lineWidth = hot ? 1 : 0.7;
+        ctx.setLineDash(a.kind === 'con' && b.kind === 'con' ? [2, 4] : []);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      for (const n of nodes) {
+        const col = n.kind === 'con' ? '127,212,230' : n.status === 'investigating' ? '242,184,75' : '201,194,178';
+        const pulse = reduced ? 1 : 1 + 0.15 * Math.sin(t / 900 + n.x);
+        const g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r * 6 * pulse);
+        g.addColorStop(0, `rgba(${col},.55)`); g.addColorStop(1, `rgba(${col},0)`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(n.x, n.y, n.r * 6 * pulse, 0, 6.283); ctx.fill();
+        ctx.fillStyle = `rgb(${col})`; ctx.beginPath(); ctx.arc(n.x, n.y, n.r * (n === hover ? 1.4 : 1), 0, 6.283); ctx.fill();
+        if (n.kind === 'inv') {
+          ctx.font = '500 10.5px "IBM Plex Mono", monospace';
+          ctx.fillStyle = 'rgba(239,232,216,.75)';
+          ctx.fillText(`${n.id} · ${n.constellation.toUpperCase()}`, n.x + n.r + 10, n.y + 4);
+        }
+      }
+      if (!reduced) requestAnimationFrame(draw);
+    }
+
+    canvas.addEventListener('mousemove', (e) => {
+      const r = canvas.getBoundingClientRect();
+      const mx = e.clientX - r.left, my = e.clientY - r.top;
+      hover = null; let best = 18;
+      for (const n of nodes) { const d = Math.hypot(n.x - mx, n.y - my); if (d < best) { best = d; hover = n; } }
+      canvas.style.cursor = hover && hover.href ? 'pointer' : 'default';
+      if (hover) {
+        tip.hidden = false; tip.style.left = hover.x + 'px'; tip.style.top = hover.y + 'px';
+        tip.innerHTML = hover.kind === 'inv'
+          ? `<small>Investigation ${hover.id} · ${hover.field}</small>${hover.title}${hover.href ? '' : ' <span style="color:var(--mute)">(queued)</span>'}`
+          : `<small>Concept</small>${hover.term}`;
+      } else tip.hidden = true;
+      if (reduced) draw(0);
+    });
+    canvas.addEventListener('mouseleave', () => { hover = null; tip.hidden = true; if (reduced) draw(0); });
+    canvas.addEventListener('click', () => { if (hover && hover.href) location.href = hover.href; });
+
+    layout(); requestAnimationFrame(draw);
+    new ResizeObserver(() => { layout(); if (reduced) draw(0); }).observe(root);
+  }
+</script>

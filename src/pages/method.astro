@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+const steps = [
+  ['Source', 'A video, paper, article, report or dataset. Logged with who made it and when.'],
+  ['Extract', 'The specific claims, numbers and citations it makes — not a summary.'],
+  ['Understand', 'Unfamiliar terms become concept cards. Each claim gets checked and labelled.'],
+  ['Create', 'Something you can poke at: a chart, a simulator, a timeline, a map.'],
+  ['Archive', 'Published, linked to related work, and updated when I learn more.'],
+];
+const labels = [
+  ['verified', 'Checked against an official or primary source, or at least two independent ones.'],
+  ['reported', 'From a credible source but not yet independently confirmed.'],
+  ['disputed', 'Sources or evidence disagree. I say how.'],
+  ['computed', 'My own calculation from cited data. The code is public.'],
+  ['interpretation', 'My opinion. Argue with it.'],
+];
+---
+<Base title="Method" active="/method">
+  <header class="wrap head">
+    <div class="meta kicker"><span class="n">Method</span></div>
+    <h1>How this <em>observatory</em> works.</h1>
+    <p class="lede read">My portfolio shows what I've built. This shows what I've investigated, and how I think while doing it.</p>
+  </header>
+  <section class="wrap">
+    <ol class="steps">{steps.map(([t, d], k) => <li><span class="meta">0{k + 1}</span><h3>{t}</h3><p>{d}</p></li>)}</ol>
+  </section>
+  <section class="wrap sec">
+    <h2>Claim labels</h2>
+    <dl class="labels">{labels.map(([s, d]) => <div><dt><span class={`pill s-${s}`}><i></i>{s}</span></dt><dd>{d}</dd></div>)}</dl>
+  </section>
+  <section class="wrap sec read">
+    <h2>Rules I hold myself to</h2>
+    <ul class="rules">
+      <li>Questions come first. I don't open an investigation without one.</li>
+      <li>I don't republish transcripts or papers. I link the source, quote sparingly, and write my own analysis.</li>
+      <li>Corrections are never silent. They go on the <a href={import.meta.env.BASE_URL.replace(/\/$/, "") + "/errata"}>errata page</a> and in the investigation's changelog.</li>
+      <li>Predictions get a confidence and a resolution date, so I can be checked.</li>
+      <li>On contested topics I write the strongest version of each side before giving my own view.</li>
+    </ul>
+  </section>
+</Base>
+<style>
+  .head { padding: 72px 28px 40px; }
+  .head h1 em { color: var(--amber); }
+  .head .lede { margin-top: 20px; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); }
+  .steps li { padding: 22px 18px 22px 0; border-right: 1px solid var(--line); margin-right: 18px; }
+  .steps li:last-child { border-right: 0; }
+  .steps .meta { color: var(--amber); }
+  .steps h3 { margin: 10px 0; }
+  .steps p { margin: 0; font-size: 16px; color: var(--mute); }
+  @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } .steps li { border-right: 0; border-bottom: 1px solid var(--line); margin: 0; } }
+  .sec { padding-top: 72px; }
+  .sec h2 { margin-bottom: 22px; }
+  .labels { display: grid; gap: 14px; margin: 0; }
+  .labels div { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); }
+  .labels dd { margin: 0; color: var(--star-2); }
+  .rules li { margin-bottom: 12px; }
+</style>

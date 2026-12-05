@@ -1,0 +1,69 @@
+{
+  "sources": [
+    { "id": "S1", "title": "The Delimitation (Second) Bill, 2026 — bill track", "who": "PRS Legislative Research", "type": "Policy analysis", "date": "2026-12", "url": "https://prsindia.org/billtrack/the-delimitation-second-bill-2026" },
+    { "id": "S2", "title": "Issues for Consideration: Delimitation Bills (Nov 2026)", "who": "PRS Legislative Research", "type": "Policy analysis", "date": "2026-11", "url": "https://prsindia.org/files/bills_acts/bills_parliament/2026/Issues_for_Consideration_Delimitation_Bills_Nov_2026.pdf" },
+    { "id": "S3", "title": "The Constitution (131st Amendment) Bill, 2026 — bill track", "who": "PRS Legislative Research", "type": "Policy analysis", "date": "2026-04", "url": "https://prsindia.org/billtrack/the-constitution-131st-amendment-bill-2026" },
+    { "id": "S4", "title": "Census 2027: India's First Digital Enumeration Exercise", "who": "Press Information Bureau", "type": "Government", "date": "2026-04-25", "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc2026425856601.pdf" },
+    { "id": "S5", "title": "ORGI Gazette Notification 01: Census 2027", "who": "Office of the Registrar General, India", "type": "Government", "date": "2025-06-16", "url": "https://censusindia.gov.in/nada/index.php/catalog/45572" },
+    { "id": "S6", "title": "Lok Sabha passes Constitution (132nd Amendment) Bill", "who": "News On AIR", "type": "News", "date": "2026-12-01", "url": "https://newsonair.gov.in/lok-sabha-passes-constitution-132nd-amendment-bill-providing-33-reservation-for-women-also-passes-uts-laws-amendment-2nd-bill-delimitation-2nd-bill-2026-by-voice-vote/" },
+    { "id": "S7", "title": "Lok Sabha passes Constitution 132nd Amendment Bill by 363–166", "who": "LiveLaw", "type": "News", "date": "2026-12-01", "url": "https://www.livelaw.in/top-stories/delimitation-lok-sabha-passes-constitution-132nd-amendment-bill-by-363-166-560828" },
+    { "id": "S8", "title": "Delimitation Bill: Lok Sabha day 2 live updates", "who": "Siasat", "type": "News", "date": "2026-12-01", "url": "https://www.siasat.com/delimitation-bill-lok-sabha-day-2-live-updates-3590736/" },
+    { "id": "S9", "title": "NDA pushes through delimitation and women's reservation bills", "who": "The South First", "type": "News", "date": "2026-12-01", "url": "https://thesouthfirst.com/beyond-south/after-a-day-of-stormy-proceedings-nda-pushes-through-delimitation-and-womens-reservation-bills-in-lok-sabha/" },
+    { "id": "S10", "title": "State-wise population, Census 2011", "who": "Census of India (via Puducherry DES)", "type": "Data", "date": "2011", "url": "https://statistics.py.gov.in/state-wise-population" }
+  ],
+  "claims": [
+    { "id": "C01", "status": "verified", "text": "The 42nd Amendment (1976) froze each state's share of Lok Sabha seats on the 1971 census.", "src": ["S2"] },
+    { "id": "C02", "status": "verified", "text": "The 84th Amendment (2001) extended that freeze until the first census published after 2026.", "src": ["S1", "S2"] },
+    { "id": "C03", "status": "verified", "text": "The stated reason for the freeze was to avoid penalising states that pursued population stabilisation.", "src": ["S2"] },
+    { "id": "C04", "status": "disputed", "text": "Southern states have fewer people per seat today because their population policies worked.", "src": ["S2"], "note": "The freeze's intent is documented. Whether lower growth came from policy, or from earlier gains in income, education and health, is a separate and contested question." },
+    { "id": "C05", "status": "verified", "text": "Census 2027's reference date is 1 March 2027 (1 October 2026 for Ladakh and snow-bound areas of J&K, Himachal and Uttarakhand).", "src": ["S4", "S5"] },
+    { "id": "C06", "status": "reported", "text": "The April 2026 Constitution (131st Amendment) Bill, which would have reallocated seats by 2011 population, failed in the Lok Sabha on 17 April (298–230), short of two-thirds.", "src": ["S3", "S8"], "note": "PRS confirms it was defeated; the date and vote count come from one news source so far." },
+    { "id": "C07", "status": "verified", "text": "On 1 December 2026 the Lok Sabha passed the Constitution (132nd Amendment) Bill, 363–166.", "src": ["S6", "S7"] },
+    { "id": "C08", "status": "verified", "text": "The 132nd Amendment raises every state's and UT's Lok Sabha seats by 50% (543 → 824) and the maximum strength from 550 to 850.", "src": ["S1"] },
+    { "id": "C09", "status": "verified", "text": "Each state's share of seats stays frozen on the 1971 basis until 2051.", "src": ["S1", "S2"] },
+    { "id": "C10", "status": "verified", "text": "Constituency boundaries will be redrawn using the 2011 census, not Census 2027.", "src": ["S1"] },
+    { "id": "C11", "status": "reported", "text": "The amendment needs ratification by at least half of the state legislatures before Presidential assent.", "src": ["S9"] },
+    { "id": "C12", "status": "computed", "text": "On 2011 data, a Kerala MP represents about 16.7 lakh people; a Rajasthan MP about 27.4 lakh — 1.64× more.", "src": ["S10"] },
+    { "id": "C13", "status": "computed", "text": "Allocating 543 seats strictly by 2011 population would move Kerala from 20 to 15 seats and Uttar Pradesh from 80 to 89.", "src": ["S10"] },
+    { "id": "C14", "status": "computed", "text": "For a purely population-based House to leave every state with 10+ seats no worse off, it would need 712 seats. For literally every state and UT: 2,920.", "src": ["S10"] },
+    { "id": "C15", "status": "interpretation", "text": "Growing the House while freezing shares avoids a zero-sum fight now, but it locks in 1971-era imbalance for another generation — the 2051 deadline is where the real argument has been postponed to.", "src": [] }
+  ],
+  "changelog": [
+    { "date": "2026-12-05", "text": "Built the seat simulator. The '2,920 seats' result surprised me — it's driven almost entirely by tiny states with 2 seats, so I added the 712 figure for big states." },
+    { "date": "2026-12-03", "text": "PRS records the Delimitation (Second) Bill clearing Rajya Sabha. Moved C11 (state ratification) to the top of my open questions." },
+    { "date": "2026-12-01", "text": "Lok Sabha passed the 132nd Amendment. Rewrote the whole 'debate' section — I'd been arguing about April's bill, which no longer exists." },
+    { "date": "2026-11-30", "text": "Realised seat share and boundary redrawing are separable. Most of my confusion came from treating them as one thing." },
+    { "date": "2026-11-28", "text": "Opened the investigation after a video on the North–South delimitation debate. Starting question: why does one MP represent so many more people in some states?" }
+  ],
+  "predictions": [
+    { "text": "The 132nd Amendment is ratified by half the state legislatures before 30 June 2027.", "confidence": 80, "resolves": "2027-06-30", "outcome": null },
+    { "text": "Census 2027 population totals are published before the 2029 general election.", "confidence": 55, "resolves": "2029-04-01", "outcome": null },
+    { "text": "Before 2051, another amendment extends the freeze on state shares again.", "confidence": 60, "resolves": "2051-01-01", "outcome": null }
+  ],
+  "debate": {
+    "for": {
+      "title": "Seats should follow people",
+      "points": [
+        "The Lok Sabha is the House of the People. Its whole logic is that each vote should weigh roughly the same — the principle Articles 81–82 were written around.",
+        "A voter in Rajasthan currently has noticeably less say than a voter in Kerala. A 55-year-old freeze is a long time to keep that gap.",
+        "States' interests are meant to be protected in the Rajya Sabha and through federal institutions, not by distorting the people's chamber.",
+        "The freeze was always framed as temporary; extending it repeatedly turns a temporary fix into a permanent imbalance."
+      ]
+    },
+    "against": {
+      "title": "Don't punish states that did the work",
+      "points": [
+        "States that brought fertility down did what national policy asked. Losing seats for it would be a perverse reward.",
+        "Lok Sabha seat shares shape majorities; a large shift north could reduce the South's leverage on everything from language policy to fiscal transfers.",
+        "Many southern states argue they already contribute more to central revenue than they get back, and reduced representation would compound that.",
+        "Federal trust is a resource: a delimitation that one region experiences as a loss could cost more than the malapportionment it fixes."
+      ]
+    },
+    "alternatives": [
+      "Expand the House and freeze shares (what the 132nd Amendment does).",
+      "Expand enough that no state loses seats, while new seats follow population.",
+      "Reallocate by population but cap any state's loss (e.g. at one seat per cycle).",
+      "Keep the Lok Sabha population-based and strengthen state representation in the Rajya Sabha instead."
+    ]
+  }
+}

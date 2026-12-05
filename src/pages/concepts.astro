@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import concepts from '../data/concepts.json';
+const byField = concepts.reduce((a, c) => ((a[c.field] ||= []).push(c), a), {});
+const name = Object.fromEntries(concepts.map((c) => [c.slug, c.term]));
+---
+<Base title="Concepts" active="/concepts">
+  <header class="wrap head">
+    <div class="meta kicker"><span class="n">Index</span><span>{concepts.length} concepts</span></div>
+    <h1>Concepts, <em>at three depths.</em></h1>
+    <p class="lede read">Every unfamiliar term becomes a small reusable card. Pick how deep you want to go.</p>
+    <div class="levels" role="group" aria-label="Explanation depth">
+      <button class="btn" data-l="simple" aria-pressed="false">Simple</button>
+      <button class="btn" data-l="student" aria-pressed="true">Student</button>
+      <button class="btn" data-l="deep" aria-pressed="false">Deep</button>
+    </div>
+  </header>
+  {Object.entries(byField).map(([field, list]) => (
+    <section class="wrap grp">
+      <div class="meta gh">{field}</div>
+      <div class="grid">
+        {list.map((c) => (
+          <article class="card cc" id={c.slug}>
+            <h3>{c.term}</h3>
+            {Object.entries(c.levels).map(([l, t]) => <p data-level={l} hidden={l !== 'student'}>{t}</p>)}
+            <div class="meta rel">Connects to {c.related.map((r) => <a href={`#${r}`}>{name[r] ?? r}</a>)}</div>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+</Base>
+<style>
+  .head { padding: 72px 28px 24px; }
+  .head h1 em { color: var(--amber); }
+  .head .lede { margin: 20px 0; }
+  .levels { display: flex; gap: 8px; }
+  .grp { padding-top: 48px; }
+  .gh { color: var(--amber); margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .cc { padding: 22px; scroll-margin-top: 80px; }
+  .cc:target { border-color: var(--amber); }
+  .cc h3 { margin-bottom: 10px; }
+  .cc p { margin: 0 0 16px; font-size: 16.5px; color: var(--star-2); }
+  .rel { display: flex; gap: 10px; flex-wrap: wrap; text-transform: none; letter-spacing: .02em; }
+  .rel a { color: var(--cyan); text-decoration: none; }
+</style>
+<script>
+  document.querySelectorAll('[data-l]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-l]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('[data-level]').forEach((p) => { p.hidden = p.dataset.level !== b.dataset.l; });
+  }));
+</script>

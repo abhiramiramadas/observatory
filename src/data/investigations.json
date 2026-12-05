@@ -1,0 +1,41 @@
+[
+  {
+    "id": "001",
+    "slug": "who-gets-represented",
+    "title": "Who gets represented?",
+    "dek": "Delimitation, constituency size and the North–South question — and what Parliament decided this week.",
+    "field": "Politics · India",
+    "status": "investigating",
+    "started": "2026-11-28",
+    "updated": "2026-12-05",
+    "stats": { "sources": 10, "claims": 15, "tools": 2 },
+    "constellation": "Representation",
+    "x": 0.30, "y": 0.42, "mag": 1.0
+  },
+  {
+    "id": "002",
+    "slug": null,
+    "title": "What is a trillion-parameter model?",
+    "dek": "Model size, inference, compute and open weights — counted, not hyped.",
+    "field": "AI · Computing",
+    "status": "queued",
+    "started": null,
+    "updated": null,
+    "stats": { "sources": 0, "claims": 0, "tools": 0 },
+    "constellation": "Machines",
+    "x": 0.70, "y": 0.30, "mag": 0.6
+  },
+  {
+    "id": "003",
+    "slug": null,
+    "title": "How to read a research paper",
+    "dek": "A personal field guide for walking into unfamiliar research without drowning.",
+    "field": "Methods · Learning",
+    "status": "queued",
+    "started": null,
+    "updated": null,
+    "stats": { "sources": 0, "claims": 0, "tools": 0 },
+    "constellation": "Method",
+    "x": 0.56, "y": 0.72, "mag": 0.5
+  }
+]

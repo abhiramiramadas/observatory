@@ -1,0 +1,23 @@
+[
+  {
+    "date": "2026-12-01",
+    "inv": "001",
+    "before": "Delimitation and seat redistribution are the same thing.",
+    "after": "They're two levers. Boundaries inside states were redrawn on the 2001 census; seat shares between states have stayed frozen on 1971. The 132nd Amendment pulls them apart again: new boundaries on 2011 data, shares still frozen.",
+    "trigger": "PRS bill summary"
+  },
+  {
+    "date": "2026-11-30",
+    "inv": "001",
+    "before": "The new bill redistributes seats by population, so southern states lose seats.",
+    "after": "That was the April 131st Amendment, which failed. The December 132nd Amendment does the opposite: every state grows by 50% and shares stay frozen until 2051.",
+    "trigger": "Reading the November bill instead of April's coverage"
+  },
+  {
+    "date": "2026-11-29",
+    "inv": "001",
+    "before": "One MP represents '18 lakh' in some places and '30 lakh' in others — I assumed those were current numbers.",
+    "after": "Those figures mix 2011 populations with 1971-based seats. The real present-day gap is unknown until the 2027 census is published.",
+    "trigger": "Working the numbers myself"
+  }
+]

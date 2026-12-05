@@ -1,0 +1,451 @@
+---
+import Base from '../../layouts/Base.astro';
+import d from '../../data/delimitation.json';
+import inv from '../../data/investigations.json';
+const meta = inv.find((i) => i.id === '001');
+const fmt = (s) => new Date(s + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const statuses = [
+  ['verified', 'Checked against an official or primary source'],
+  ['reported', 'From a credible source, not yet independently confirmed'],
+  ['disputed', 'Sources or evidence disagree'],
+  ['computed', 'My own calculation from cited data'],
+  ['interpretation', 'My opinion — argue with it'],
+];
+const counts = Object.fromEntries(statuses.map(([s]) => [s, d.claims.filter((c) => c.status === s).length]));
+const toc = [
+  ['question', 'The question'], ['now', 'Where things stand'], ['explainer', 'Two levers'], ['weight', 'Vote weight'],
+  ['simulator', 'Seat simulator'], ['claims', 'Claims ledger'], ['debate', 'The debate'], ['understanding', 'My understanding'], ['sources', 'Sources'],
+];
+---
+<Base title={meta.title} description={meta.dek}>
+  <header class="wrap head">
+    <div class="meta kicker"><span class="n">Investigation {meta.id}</span><span>{meta.field}</span><span class={`pill s-${meta.status}`}><i></i>{meta.status}</span></div>
+    <h1>Who gets <em>represented?</em></h1>
+    <p class="lede read">{meta.dek}</p>
+    <div class="meta facts">
+      <span>Opened <b>{fmt(meta.started)}</b></span>
+      <span>Last observation <b>{fmt(meta.updated)}</b></span>
+      <span><b>{d.sources.length}</b> sources</span>
+      <span><b>{d.claims.length}</b> claims</span>
+      <span><b>2</b> interactive tools</span>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <aside class="toc">
+      <div class="meta">Contents</div>
+      <ol>{toc.map(([id, l], k) => <li><a href={`#${id}`}><span>{String(k + 1).padStart(2, '0')}</span>{l}</a></li>)}</ol>
+    </aside>
+
+    <article>
+      <section id="question" class="sec">
+        <div class="meta sn">01 — The question</div>
+        <p class="q">Why does one MP speak for <span class="hl">16.7 lakh</span> people in Kerala and <span class="hl">27.4 lakh</span> in Rajasthan — and what should a country do about it?</p>
+        <p class="read">I started this after watching a video on the North–South delimitation debate. It made a lot of confident claims. This page is me checking them, one at a time, keeping track of what's verified, what's only reported, and what's just my opinion. Then it turned out Parliament was voting on the exact thing that same week.</p>
+      </section>
+
+      <section id="now" class="sec">
+        <div class="meta sn">02 — Where things stand <span class="asof">as of 5 Dec 2026</span></div>
+        <ol class="timeline">
+          <li><span class="meta">1976</span><p><b>42nd Amendment</b> freezes each state's share of Lok Sabha seats on the 1971 census.</p></li>
+          <li><span class="meta">2001</span><p><b>84th Amendment</b> extends the freeze to the first census after 2026. Boundaries inside states are later redrawn on 2001 data.</p></li>
+          <li><span class="meta">Apr 2026</span><p><b>131st Amendment Bill</b> proposes reallocating seats by 2011 population and a bigger House. It fails to reach two-thirds in the Lok Sabha.</p></li>
+          <li class="now"><span class="meta">1 Dec 2026</span><p><b>132nd Amendment Bill</b> passes the Lok Sabha 363–166: every state grows by 50% (543 → 824), shares stay frozen until 2051, and boundaries are redrawn on 2011 data. It still needs ratification by half the states.</p></li>
+          <li class="future"><span class="meta">1 Mar 2027</span><p><b>Census 2027</b> reference date. The first new population count in sixteen years.</p></li>
+          <li class="future"><span class="meta">2051</span><p>Earliest date state shares can change, if the amendment holds.</p></li>
+        </ol>
+      </section>
+
+      <section id="explainer" class="sec">
+        <div class="meta sn">03 — Two levers, not one</div>
+        <p class="read">The thing that unlocked this topic for me: "delimitation" hides two different decisions.</p>
+        <div class="levers">
+          <div class="card lever">
+            <div class="meta">Lever A · between states</div>
+            <h3>How many seats each state gets</h3>
+            <p>Frozen on the <b>1971</b> census since 1976. This is where the North–South fight lives: a state's share of seats is its share of power.</p>
+            <div class="lv-state"><span class="pill s-disputed"><i></i>Frozen until 2051</span></div>
+          </div>
+          <div class="card lever">
+            <div class="meta">Lever B · inside each state</div>
+            <h3>Where the lines are drawn</h3>
+            <p>Constituency boundaries within a state. Last redrawn on the <b>2001</b> census; next round uses <b>2011</b>. Less glamorous, still political: it decides which communities vote together.</p>
+            <div class="lv-state"><span class="pill s-verified"><i></i>Being redrawn</span></div>
+          </div>
+        </div>
+        <p class="read muted small">The 132nd Amendment moves lever B and keeps lever A locked, while making the whole House 50% bigger. That's how it got through: no state's seat count goes down.</p>
+      </section>
+
+      <section id="weight" class="sec">
+        <div class="meta sn">04 — Vote weight</div>
+        <h2>People per MP, by state</h2>
+        <p class="read">2011 population ÷ current Lok Sabha seats. The dashed line is the national average (22.3 lakh). Bars to the right mean each voter there counts for <em>less</em>.</p>
+        <div class="controls">
+          <button class="btn" data-wsort="ratio" aria-pressed="true">Sort by ratio</button>
+          <button class="btn" data-wsort="pop" aria-pressed="false">Sort by population</button>
+          <label class="meta chk"><input type="checkbox" id="wsmall" /> Include states/UTs with &lt; 4 seats</label>
+        </div>
+        <div id="weight-chart" class="wchart"></div>
+        <p class="meta src-note">Data: Census 2011 [S10]. Computed by me.</p>
+      </section>
+
+      <section id="simulator" class="sec">
+        <div class="meta sn">05 — Seat simulator</div>
+        <h2>Redraw the House yourself</h2>
+        <p class="read">Choose a House size and a rule for handing out seats. Every rule gives each state and UT at least one seat. Population is Census 2011, the census the new law uses.</p>
+
+        <div class="presets">
+          <span class="meta">Presets</span>
+          <button class="btn" data-preset="today">Today · 543 frozen</button>
+          <button class="btn" data-preset="april">Strict population · 543</button>
+          <button class="btn" data-preset="dec">132nd Amendment · 824</button>
+          <button class="btn" data-preset="pop824">Population · 824</button>
+          <button class="btn" data-preset="nolose">Nobody loses · 712</button>
+        </div>
+
+        <div class="card sim">
+          <div class="sim-controls">
+            <label>
+              <span class="meta">Allocation rule</span>
+              <select id="method"></select>
+            </label>
+            <label class="grow">
+              <span class="meta">House size <b id="hval">543</b></span>
+              <input id="house" type="range" min="543" max="850" step="1" value="543" />
+            </label>
+            <label>
+              <span class="meta">Follow a state</span>
+              <select id="follow"></select>
+            </label>
+          </div>
+          <p id="mnote" class="muted small mnote"></p>
+
+          <div class="tiles">
+            <div><div class="meta">Total seats</div><div class="tn" id="t-total">543</div></div>
+            <div><div class="meta">South's share</div><div class="tn" id="t-south">—</div><div class="meta" id="t-south-d"></div></div>
+            <div><div class="meta" id="t-follow-l">Kerala</div><div class="tn" id="t-follow">—</div><div class="meta" id="t-follow-d"></div></div>
+            <div><div class="meta">States losing seats</div><div class="tn" id="t-lose">—</div><div class="meta" id="t-lose-d"></div></div>
+          </div>
+
+          <div class="table-head meta"><span>State / UT</span><span>Now</span><span>New</span><span class="bar-h">Change</span><span class="hide-sm">Lakh per MP</span></div>
+          <div id="rows"></div>
+          <button class="btn more" id="more">Show all 36</button>
+        </div>
+        <p class="meta src-note">"South" = Andhra Pradesh, Telangana, Karnataka, Kerala, Tamil Nadu, Puducherry, Lakshadweep. Methods are mine to implement; check the code on GitHub.</p>
+      </section>
+
+      <section id="claims" class="sec">
+        <div class="meta sn">06 — Claims ledger</div>
+        <h2>What I'm claiming, and how sure</h2>
+        <div class="filters" role="group" aria-label="Filter claims">
+          <button class="btn" data-f="all" aria-pressed="true">All {d.claims.length}</button>
+          {statuses.map(([s]) => <button class="btn" data-f={s} aria-pressed="false"><span class={`s-${s}`}>●</span> {s} {counts[s]}</button>)}
+        </div>
+        <ol class="claims">
+          {d.claims.map((c) => (
+            <li data-status={c.status}>
+              <span class="meta cid">{c.id}</span>
+              <div>
+                <p>{c.text}</p>
+                {c.note && <p class="note">{c.note}</p>}
+                <div class="cmeta">
+                  <span class={`pill s-${c.status}`}><i></i>{c.status}</span>
+                  {c.src.map((s) => <a class="meta" href={`#${s}`}>[{s}]</a>)}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <dl class="key">{statuses.map(([s, l]) => <div><dt class={`s-${s}`}>● {s}</dt><dd>{l}</dd></div>)}</dl>
+      </section>
+
+      <section id="debate" class="sec">
+        <div class="meta sn">07 — The debate</div>
+        <h2>The strongest case on each side</h2>
+        <p class="read">I've tried to write each side the way its best advocates would. Toggle between them.</p>
+        <div class="toggle" role="tablist">
+          <button class="btn" role="tab" data-side="for" aria-pressed="true">{d.debate.for.title}</button>
+          <button class="btn" role="tab" data-side="against" aria-pressed="false">{d.debate.against.title}</button>
+        </div>
+        {['for', 'against'].map((k) => (
+          <div class="side-panel" data-panel={k} hidden={k !== 'for'}>
+            <ol>{d.debate[k].points.map((p) => <li>{p}</li>)}</ol>
+          </div>
+        ))}
+        <h3 class="alt-h">Ways out that people have proposed</h3>
+        <ul class="alts">{d.debate.alternatives.map((a, k) => <li><span class="meta">{String.fromCharCode(65 + k)}</span>{a}</li>)}</ul>
+        <p class="muted small read">You can test B in the simulator: "Nobody loses" needs about 712 seats for every big state to keep its count.</p>
+      </section>
+
+      <section id="understanding" class="sec">
+        <div class="meta sn">08 — My understanding</div>
+        <div class="two">
+          <div>
+            <h3>Belief changelog</h3>
+            <ol class="log">{d.changelog.map((e) => <li><span class="meta">{fmt(e.date)}</span><p>{e.text}</p></li>)}</ol>
+          </div>
+          <div>
+            <h3>Predictions</h3>
+            <p class="muted small">Written down so I can be checked. Resolved ones feed a calibration score.</p>
+            <ul class="preds">
+              {d.predictions.map((p) => (
+                <li class="card">
+                  <p>{p.text}</p>
+                  <div class="pbar"><span style={`width:${p.confidence}%`}></span></div>
+                  <div class="meta prow"><span><b>{p.confidence}%</b> confident</span><span>Resolves {fmt(p.resolves)}</span><span class={p.outcome === null ? 's-open' : p.outcome ? 's-answered' : 's-disputed'}>{p.outcome === null ? 'pending' : p.outcome ? 'right' : 'wrong'}</span></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="sources" class="sec">
+        <div class="meta sn">09 — Sources</div>
+        <ol class="sources">
+          {d.sources.map((s) => (
+            <li id={s.id}>
+              <span class="meta sid">{s.id}</span>
+              <div><a href={s.url} rel="noopener" target="_blank">{s.title}</a><div class="meta">{s.who} · {s.type} · {s.date}</div></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .head { padding-top: 72px; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
+  .head h1 em { color: var(--amber); }
+  .head .lede { margin: 22px 0 28px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+  .layout { display: grid; grid-template-columns: 200px 1fr; gap: 56px; }
+  .toc { position: sticky; top: 90px; align-self: start; padding-top: 72px; }
+  .toc ol { list-style: none; padding: 0; margin: 12px 0 0; }
+  .toc a { display: flex; gap: 10px; padding: 5px 0; font-size: 15px; color: var(--mute); text-decoration: none; }
+  .toc a span { font-family: var(--mono); font-size: 11px; color: var(--dim); padding-top: 3px; }
+  .toc a:hover, .toc a.on { color: var(--star); }
+  .toc a.on span { color: var(--amber); }
+  @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } .toc { display: none; } }
+
+  .sec { padding-top: 80px; scroll-margin-top: 70px; }
+  .sn { color: var(--amber); margin-bottom: 16px; }
+  .asof { color: var(--mute); margin-left: 10px; }
+  .sec h2 { margin-bottom: 16px; }
+  .small { font-size: 16px; }
+  .q { font-family: var(--serif); font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; margin: 0 0 24px; }
+  .hl { color: var(--amber); }
+
+  .timeline { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--line-2); }
+  .timeline li { position: relative; padding: 0 0 22px 28px; display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
+  .timeline li::before { content: ''; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--star-2); }
+  .timeline li.now::before { background: var(--amber); box-shadow: 0 0 0 5px var(--amber-soft); }
+  .timeline li.future::before { background: var(--ink); border: 1px solid var(--line-2); }
+  .timeline li.future p { color: var(--mute); }
+  .timeline p { margin: 0; font-size: 17.5px; }
+  .timeline .meta { padding-top: 3px; }
+  @media (max-width: 600px) { .timeline li { grid-template-columns: 1fr; gap: 2px; } }
+
+  .levers { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 0; }
+  .lever { padding: 24px; }
+  .lever h3 { margin: 10px 0 10px; }
+  .lever p { margin: 0 0 16px; font-size: 17px; color: var(--star-2); }
+  @media (max-width: 700px) { .levers { grid-template-columns: 1fr; } }
+
+  .controls, .presets, .filters, .toggle { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 18px 0; }
+  .presets .meta { margin-right: 6px; }
+  .chk { display: flex; gap: 6px; align-items: center; margin-left: 8px; text-transform: none; letter-spacing: 0; font-size: 12.5px; }
+  .src-note { margin-top: 12px; text-transform: none; letter-spacing: .02em; }
+
+  .wchart :global(.wrow) { display: grid; grid-template-columns: 170px 1fr 56px; gap: 12px; align-items: center; height: 24px; font-size: 14px; }
+  .wchart :global(.wrow .n) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--star-2); }
+  .wchart :global(.track) { position: relative; height: 100%; }
+  .wchart :global(.bar) { position: absolute; top: 6px; height: 12px; left: 0; border-radius: 0 3px 3px 0; background: var(--cyan); opacity: .85; transition: width .5s; }
+  .wchart :global(.bar.over) { background: var(--rose); }
+  .wchart :global(.avg) { position: absolute; top: -4px; bottom: -4px; border-left: 1px dashed var(--amber); }
+  .wchart :global(.v) { font-family: var(--mono); font-size: 12px; color: var(--mute); text-align: right; }
+  .wchart :global(.wrow.ke .n) { color: var(--amber); }
+
+  .sim { padding: 24px; }
+  .sim-controls { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-end; }
+  .sim-controls label { display: flex; flex-direction: column; gap: 8px; }
+  .sim-controls .grow { flex: 1; min-width: 220px; }
+  .sim-controls b { color: var(--amber); font-weight: 500; }
+  select { background: var(--ink); color: var(--star); border: 1px solid var(--line-2); border-radius: 6px; padding: 8px 10px; font-family: var(--mono); font-size: 13px; }
+  input[type=range] { width: 100%; accent-color: var(--amber); }
+  .mnote { margin: 14px 0 0; min-height: 1.5em; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 22px 0; }
+  .tiles > div { background: var(--ink-2); padding: 16px; }
+  .tn { font-family: var(--serif); font-size: 38px; line-height: 1.1; }
+  @media (max-width: 700px) { .tiles { grid-template-columns: 1fr 1fr; } }
+  .table-head, #rows :global(.r) { display: grid; grid-template-columns: 1.4fr 50px 50px 1.6fr 90px; gap: 12px; align-items: center; }
+  .table-head { padding: 0 0 8px; border-bottom: 1px solid var(--line); }
+  #rows :global(.r) { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  #rows :global(.r.f) { background: var(--amber-soft); }
+  #rows :global(.num) { font-family: var(--mono); font-size: 13px; }
+  #rows :global(.dbar) { position: relative; height: 14px; }
+  #rows :global(.dbar::before) { content: ''; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px solid var(--line-2); }
+  #rows :global(.dbar span) { position: absolute; top: 2px; height: 10px; border-radius: 2px; }
+  #rows :global(.dbar em) { position: absolute; top: -3px; font-style: normal; font-family: var(--mono); font-size: 11.5px; }
+  @media (max-width: 600px) { .table-head, #rows :global(.r) { grid-template-columns: 1.3fr 36px 36px 1.4fr; } .hide-sm, #rows :global(.hide-sm) { display: none; } }
+  .more { margin-top: 16px; }
+  #rows :global(.sep) { text-align: center; padding: 10px 0; color: var(--dim); border-bottom: 1px solid var(--line); }
+
+  .claims { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .claims li { display: grid; grid-template-columns: 54px 1fr; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .claims li[hidden] { display: none; }
+  .claims p { margin: 0; font-size: 18px; }
+  .claims .note { margin-top: 8px; font-size: 15.5px; color: var(--mute); border-left: 2px solid var(--line-2); padding-left: 12px; }
+  .cid { padding-top: 4px; }
+  .cmeta { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  .cmeta a { text-decoration: none; color: var(--cyan); }
+  .key { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 26px 0 0; }
+  .key dt { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; }
+  .key dd { margin: 4px 0 0; font-size: 14.5px; color: var(--mute); }
+
+  .side-panel ol { padding-left: 22px; margin: 8px 0 0; }
+  .side-panel li { margin-bottom: 14px; padding-left: 6px; }
+  .side-panel li::marker { font-family: var(--mono); color: var(--amber); font-size: 13px; }
+  .alt-h { margin: 40px 0 14px; font-size: 26px; }
+  .alts { list-style: none; padding: 0; margin: 0; }
+  .alts li { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 17.5px; }
+  .alts .meta { color: var(--amber); padding-top: 3px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+  .two h3 { margin-bottom: 14px; }
+  .log { list-style: none; padding: 0; margin: 0; }
+  .log li { padding: 14px 0; border-top: 1px solid var(--line); }
+  .log p { margin: 6px 0 0; font-size: 16.5px; color: var(--star-2); }
+  .preds { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 12px; }
+  .preds li { padding: 18px; }
+  .preds p { margin: 0 0 14px; font-size: 17px; }
+  .pbar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .pbar span { display: block; height: 100%; background: var(--amber); }
+  .prow { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+
+  .sources { list-style: none; padding: 0; margin: 0; }
+  .sources li { display: grid; grid-template-columns: 54px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); scroll-margin-top: 80px; font-size: 17px; }
+  .sources li:target { background: var(--amber-soft); }
+  .sid { color: var(--cyan); padding-top: 4px; }
+</style>
+
+<script>
+  import states from '../../data/states.json';
+  import { METHODS } from '../../scripts/apportion.js';
+
+  const SOUTH = new Set(['AP', 'TS', 'KA', 'KL', 'TN', 'PY', 'LD']);
+  const lakh = (n) => (n / 1e5).toFixed(1);
+  const total = (a) => a.reduce((x, y) => x + y, 0);
+  const P = total(states.map((s) => s.pop2011));
+
+  // ---------- vote weight chart ----------
+  const wchart = document.getElementById('weight-chart');
+  let wsort = 'ratio';
+  function drawWeight() {
+    const small = document.getElementById('wsmall').checked;
+    const list = states.filter((s) => small || s.seats >= 4).map((s) => ({ ...s, r: s.pop2011 / s.seats }));
+    list.sort((a, b) => wsort === 'ratio' ? b.r - a.r : b.pop2011 - a.pop2011);
+    const max = Math.max(...list.map((s) => s.r));
+    const avg = P / 543;
+    wchart.innerHTML = list.map((s) => `
+      <div class="wrow ${s.code === 'KL' ? 'ke' : ''}">
+        <span class="n">${s.name}</span>
+        <span class="track"><span class="bar ${s.r > avg ? 'over' : ''}" style="width:${(s.r / max) * 100}%"></span><span class="avg" style="left:${(avg / max) * 100}%"></span></span>
+        <span class="v">${lakh(s.r)}</span>
+      </div>`).join('');
+  }
+  document.querySelectorAll('[data-wsort]').forEach((b) => b.addEventListener('click', () => {
+    wsort = b.dataset.wsort;
+    document.querySelectorAll('[data-wsort]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    drawWeight();
+  }));
+  document.getElementById('wsmall').addEventListener('change', drawWeight);
+  drawWeight();
+
+  // ---------- simulator ----------
+  const $ = (id) => document.getElementById(id);
+  const method = $('method'), house = $('house'), follow = $('follow');
+  Object.entries(METHODS).forEach(([k, m]) => method.add(new Option(m.label, k)));
+  [...states].sort((a, b) => a.name.localeCompare(b.name)).forEach((s) => follow.add(new Option(s.name, s.code)));
+  follow.value = 'KL';
+  let showAll = false;
+  const nowSouth = total(states.filter((s) => SOUTH.has(s.code)).map((s) => s.seats)) / 543;
+
+  function run() {
+    const m = METHODS[method.value];
+    if (m.fixedHouse) { house.value = m.fixedHouse; house.disabled = true; } else house.disabled = false;
+    let H = +house.value;
+    if (method.value === 'noloss' && H < 543) H = 543;
+    $('hval').textContent = H;
+    $('mnote').textContent = m.note;
+    const seats = m.run(states, H);
+    const T = total(seats);
+    const rows = states.map((s, i) => ({ ...s, now: s.seats, nw: seats[i], d: seats[i] - s.seats, pct: (seats[i] / T) / (s.seats / 543) - 1 }));
+
+    const south = total(rows.filter((r) => SOUTH.has(r.code)).map((r) => r.nw)) / T;
+    $('t-total').textContent = T;
+    $('t-south').textContent = (south * 100).toFixed(1) + '%';
+    const sd = (south - nowSouth) * 100;
+    $('t-south-d').textContent = `${sd >= 0 ? '+' : ''}${sd.toFixed(1)} pts vs today`;
+    const f = rows.find((r) => r.code === follow.value);
+    $('t-follow-l').textContent = f.name;
+    $('t-follow').textContent = `${f.now} → ${f.nw}`;
+    $('t-follow-d').textContent = `share ${(f.now / 543 * 100).toFixed(2)}% → ${(f.nw / T * 100).toFixed(2)}%`;
+    const losers = rows.filter((r) => r.d < 0);
+    $('t-lose').textContent = losers.length;
+    $('t-lose-d').textContent = losers.length ? `${-total(losers.map((r) => r.d))} seats lost in total` : 'no state goes down';
+
+    rows.sort((a, b) => (b.d - a.d) || (b.pop2011 - a.pop2011));
+    const maxd = Math.max(1, ...rows.map((r) => Math.abs(r.d)));
+    const visible = showAll ? rows : rows.filter((r, k) => k < 8 || k >= rows.length - 8 || r.code === follow.value);
+    const sep = '<div class="sep meta">· · · ' + (rows.length - visible.length) + ' rows hidden · · ·</div>';
+    $('rows').innerHTML = visible.map((r, k) => {
+      const w = (Math.abs(r.d) / maxd) * 40;
+      const col = r.d > 0 ? 'var(--sage)' : r.d < 0 ? 'var(--rose)' : 'var(--dim)';
+      const pos = r.d >= 0 ? `left:50%;width:${w}%` : `left:${50 - w}%;width:${w}%`;
+      const lab = r.d === 0 ? '0' : (r.d > 0 ? '+' : '') + r.d;
+      const lpos = r.d >= 0 ? `left:calc(50% + ${w}% + 6px)` : `right:calc(50% + ${w}% + 6px)`;
+      const gap = !showAll && k > 0 && rows.indexOf(r) - rows.indexOf(visible[k - 1]) > 1 ? sep : '';
+      return gap + `<div class="r ${r.code === follow.value ? 'f' : ''}"><span>${r.name}</span><span class="num">${r.now}</span><span class="num">${r.nw}</span><span class="dbar"><span style="${pos};background:${col}"></span><em style="${lpos};color:${col}">${lab}</em></span><span class="num hide-sm">${lakh(r.pop2011 / r.nw)}</span></div>`;
+    }).join('');
+    $('more').textContent = showAll ? 'Show top & bottom only' : 'Show all 36';
+  }
+
+  const presets = {
+    today: ['frozen', 543], april: ['hh', 543], dec: ['amend132', 824], pop824: ['hh', 824], nolose: ['noloss', 712],
+  };
+  document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => {
+    const [m, h] = presets[b.dataset.preset];
+    method.value = m; house.value = h;
+    document.querySelectorAll('[data-preset]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    run();
+  }));
+  const clearPreset = () => document.querySelectorAll('[data-preset]').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+  method.addEventListener('change', () => { clearPreset(); run(); });
+  house.addEventListener('input', () => { clearPreset(); run(); });
+  follow.addEventListener('change', run);
+  $('more').addEventListener('click', () => { showAll = !showAll; run(); });
+  document.querySelector('[data-preset="april"]').click();
+
+  // ---------- claims filter ----------
+  document.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.f;
+    document.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('.claims li').forEach((li) => { li.hidden = f !== 'all' && li.dataset.status !== f; });
+  }));
+
+  // ---------- debate toggle ----------
+  document.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-side]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== b.dataset.side; });
+  }));
+
+  // ---------- toc highlight ----------
+  const links = [...document.querySelectorAll('.toc a')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('.sec').forEach((s) => io.observe(s));
+</script>

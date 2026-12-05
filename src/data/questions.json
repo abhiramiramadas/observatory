@@ -1,0 +1,10 @@
+[
+  { "q": "If Census 2027 is published before 2029, does the 132nd Amendment make it irrelevant for seat shares?", "status": "investigating", "inv": "001", "opened": "2026-12-03" },
+  { "q": "How much has each state's population actually changed since 2011? Are the National Commission on Population projections good enough to use?", "status": "open", "inv": "001", "opened": "2026-12-02" },
+  { "q": "Why does the 50% increase give UTs and small states the same proportional boost — and what does 'rounded up' do to fairness at the bottom?", "status": "answered", "inv": "001", "opened": "2026-11-30", "answer": "Every odd seat count gets an extra half-seat rounded up, so 1-seat states go to 2 (+100%) while 80-seat UP goes to 120 (+50%). Small states gain proportionally more." },
+  { "q": "Could the Rajya Sabha absorb the federal balance instead, leaving the Lok Sabha purely population-based?", "status": "open", "inv": "001", "opened": "2026-11-29" },
+  { "q": "Do southern states actually contribute more in taxes than they receive — and is that relevant to representation at all?", "status": "open", "inv": "001", "opened": "2026-11-29" },
+  { "q": "What's the difference between total and active parameters in a mixture-of-experts model?", "status": "open", "inv": "002", "opened": "2026-11-20" },
+  { "q": "Is a 4-bit quantised model 'the same model'?", "status": "open", "inv": "002", "opened": "2026-11-18" },
+  { "q": "Is the 'abstract → figures → conclusion' reading order actually better, or just popular advice?", "status": "abandoned", "inv": "003", "opened": "2026-10-02", "answer": "Parked. Couldn't find evidence either way that wasn't someone's blog opinion." }
+]

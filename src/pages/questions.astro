@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import questions from '../data/questions.json';
+import investigations from '../data/investigations.json';
+const cols = ['open', 'investigating', 'answered', 'abandoned'];
+const inv = Object.fromEntries(investigations.map((i) => [i.id, i]));
+const fmt = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+---
+<Base title="Questions" active="/questions">
+  <header class="wrap head">
+    <div class="meta kicker"><span class="n">Index</span><span>{questions.length} questions</span></div>
+    <h1>Questions I <em>can't answer yet.</em></h1>
+    <p class="lede read">The queue, in public. A question moves from open to investigating to answered — or gets honestly abandoned.</p>
+  </header>
+  <section class="wrap board">
+    {cols.map((c) => (
+      <div class="col">
+        <div class="col-h"><span class={`pill s-${c}`}><i></i>{c}</span><span class="meta">{questions.filter((q) => q.status === c).length}</span></div>
+        {questions.filter((q) => q.status === c).map((q) => (
+          <div class="card qc">
+            <p>{q.q}</p>
+            {q.answer && <p class="ans">{q.answer}</p>}
+            <div class="meta">{inv[q.inv]?.id} · {inv[q.inv]?.title} · opened {fmt(q.opened)}</div>
+          </div>
+        ))}
+      </div>
+    ))}
+  </section>
+</Base>
+<style>
+  .head { padding: 72px 28px 48px; }
+  .head h1 em { color: var(--amber); }
+  .head .lede { margin-top: 20px; }
+  .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; align-items: start; }
+  @media (max-width: 960px) { .board { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .board { grid-template-columns: 1fr; } }
+  .col-h { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .qc { padding: 16px; margin-bottom: 12px; }
+  .qc p { margin: 0 0 12px; font-size: 17px; line-height: 1.45; }
+  .qc .ans { color: var(--mute); font-size: 15px; border-left: 2px solid var(--sage); padding-left: 10px; }
+  .qc .meta { text-transform: none; letter-spacing: .02em; font-size: 11.5px; }
+</style>
