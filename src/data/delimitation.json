@@ -1,44 +1,316 @@
 {
   "sources": [
-    { "id": "S1", "title": "The Delimitation (Second) Bill, 2026 — bill track", "who": "PRS Legislative Research", "type": "Policy analysis", "date": "2026-12", "url": "https://prsindia.org/billtrack/the-delimitation-second-bill-2026" },
-    { "id": "S2", "title": "Issues for Consideration: Delimitation Bills (Nov 2026)", "who": "PRS Legislative Research", "type": "Policy analysis", "date": "2026-11", "url": "https://prsindia.org/files/bills_acts/bills_parliament/2026/Issues_for_Consideration_Delimitation_Bills_Nov_2026.pdf" },
-    { "id": "S3", "title": "The Constitution (131st Amendment) Bill, 2026 — bill track", "who": "PRS Legislative Research", "type": "Policy analysis", "date": "2026-04", "url": "https://prsindia.org/billtrack/the-constitution-131st-amendment-bill-2026" },
-    { "id": "S4", "title": "Census 2027: India's First Digital Enumeration Exercise", "who": "Press Information Bureau", "type": "Government", "date": "2026-04-25", "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc2026425856601.pdf" },
-    { "id": "S5", "title": "ORGI Gazette Notification 01: Census 2027", "who": "Office of the Registrar General, India", "type": "Government", "date": "2025-06-16", "url": "https://censusindia.gov.in/nada/index.php/catalog/45572" },
-    { "id": "S6", "title": "Lok Sabha passes Constitution (132nd Amendment) Bill", "who": "News On AIR", "type": "News", "date": "2026-12-01", "url": "https://newsonair.gov.in/lok-sabha-passes-constitution-132nd-amendment-bill-providing-33-reservation-for-women-also-passes-uts-laws-amendment-2nd-bill-delimitation-2nd-bill-2026-by-voice-vote/" },
-    { "id": "S7", "title": "Lok Sabha passes Constitution 132nd Amendment Bill by 363–166", "who": "LiveLaw", "type": "News", "date": "2026-12-01", "url": "https://www.livelaw.in/top-stories/delimitation-lok-sabha-passes-constitution-132nd-amendment-bill-by-363-166-560828" },
-    { "id": "S8", "title": "Delimitation Bill: Lok Sabha day 2 live updates", "who": "Siasat", "type": "News", "date": "2026-12-01", "url": "https://www.siasat.com/delimitation-bill-lok-sabha-day-2-live-updates-3590736/" },
-    { "id": "S9", "title": "NDA pushes through delimitation and women's reservation bills", "who": "The South First", "type": "News", "date": "2026-12-01", "url": "https://thesouthfirst.com/beyond-south/after-a-day-of-stormy-proceedings-nda-pushes-through-delimitation-and-womens-reservation-bills-in-lok-sabha/" },
-    { "id": "S10", "title": "State-wise population, Census 2011", "who": "Census of India (via Puducherry DES)", "type": "Data", "date": "2011", "url": "https://statistics.py.gov.in/state-wise-population" }
+    {
+      "id": "S1",
+      "title": "The Delimitation (Second) Bill, 2026 — bill track",
+      "who": "PRS Legislative Research",
+      "type": "Policy analysis",
+      "date": "2026-12",
+      "url": "https://prsindia.org/billtrack/the-delimitation-second-bill-2026"
+    },
+    {
+      "id": "S2",
+      "title": "Issues for Consideration: Delimitation Bills (Nov 2026)",
+      "who": "PRS Legislative Research",
+      "type": "Policy analysis",
+      "date": "2026-11",
+      "url": "https://prsindia.org/files/bills_acts/bills_parliament/2026/Issues_for_Consideration_Delimitation_Bills_Nov_2026.pdf"
+    },
+    {
+      "id": "S3",
+      "title": "The Constitution (131st Amendment) Bill, 2026 — bill track",
+      "who": "PRS Legislative Research",
+      "type": "Policy analysis",
+      "date": "2026-04",
+      "url": "https://prsindia.org/billtrack/the-constitution-131st-amendment-bill-2026"
+    },
+    {
+      "id": "S4",
+      "title": "Census 2027: India's First Digital Enumeration Exercise",
+      "who": "Press Information Bureau",
+      "type": "Government",
+      "date": "2026-04-25",
+      "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/apr/doc2026425856601.pdf"
+    },
+    {
+      "id": "S5",
+      "title": "ORGI Gazette Notification 01: Census 2027",
+      "who": "Office of the Registrar General, India",
+      "type": "Government",
+      "date": "2025-06-16",
+      "url": "https://censusindia.gov.in/nada/index.php/catalog/45572"
+    },
+    {
+      "id": "S6",
+      "title": "Lok Sabha passes Constitution (132nd Amendment) Bill",
+      "who": "News On AIR",
+      "type": "News",
+      "date": "2026-12-01",
+      "url": "https://newsonair.gov.in/lok-sabha-passes-constitution-132nd-amendment-bill-providing-33-reservation-for-women-also-passes-uts-laws-amendment-2nd-bill-delimitation-2nd-bill-2026-by-voice-vote/"
+    },
+    {
+      "id": "S7",
+      "title": "Lok Sabha passes Constitution 132nd Amendment Bill by 363–166",
+      "who": "LiveLaw",
+      "type": "News",
+      "date": "2026-12-01",
+      "url": "https://www.livelaw.in/top-stories/delimitation-lok-sabha-passes-constitution-132nd-amendment-bill-by-363-166-560828"
+    },
+    {
+      "id": "S8",
+      "title": "Delimitation Bill: Lok Sabha day 2 live updates",
+      "who": "Siasat",
+      "type": "News",
+      "date": "2026-12-01",
+      "url": "https://www.siasat.com/delimitation-bill-lok-sabha-day-2-live-updates-3590736/"
+    },
+    {
+      "id": "S9",
+      "title": "NDA pushes through delimitation and women's reservation bills",
+      "who": "The South First",
+      "type": "News",
+      "date": "2026-12-01",
+      "url": "https://thesouthfirst.com/beyond-south/after-a-day-of-stormy-proceedings-nda-pushes-through-delimitation-and-womens-reservation-bills-in-lok-sabha/"
+    },
+    {
+      "id": "S10",
+      "title": "State-wise population, Census 2011",
+      "who": "Census of India (via Puducherry DES)",
+      "type": "Data",
+      "date": "2011",
+      "url": "https://statistics.py.gov.in/state-wise-population"
+    },
+    {
+      "id": "S11",
+      "title": "India's Game of Thrones! How the Delimitation Bill Could Change Who Rules India",
+      "who": "Think School (YouTube)",
+      "type": "Video",
+      "date": "2026-11-30",
+      "url": "https://www.youtube.com/watch?v=XtvtzFF7-Ac"
+    },
+    {
+      "id": "S12",
+      "title": "The Effects of Malapportionment on Cabinet Inclusion: Subnational Evidence from India",
+      "who": "Rikhil R. Bhavnani, British Journal of Political Science 48(1)",
+      "type": "Peer-reviewed paper",
+      "date": "2018",
+      "url": "https://www.cambridge.org/core/product/6A78219DE1FFF3934D21151A940508D7"
+    },
+    {
+      "id": "S13",
+      "title": "State/UT-wise Total Fertility Rate, NFHS-1 to NFHS-5 (Statistical Appendix, Table 8.18)",
+      "who": "Economic Survey 2023-24, Ministry of Finance",
+      "type": "Government data",
+      "date": "2024",
+      "url": "https://indiabudget.gov.in/budget2024-25/economicsurvey/doc/stat/tab818.pdf"
+    },
+    {
+      "id": "S14",
+      "title": "Changing Face of Electoral India: Delimitation 2008",
+      "who": "Delimitation Commission of India",
+      "type": "Government report",
+      "date": "2008",
+      "url": "https://www.elections.tn.gov.in/Web/forms/int1.pdf"
+    },
+    {
+      "id": "S15",
+      "title": "Explainer: The Delimitation Commission",
+      "who": "The Leaflet",
+      "type": "Legal explainer",
+      "date": "—",
+      "url": "https://theleaflet.in/?p=11061"
+    }
   ],
   "claims": [
-    { "id": "C01", "status": "verified", "text": "The 42nd Amendment (1976) froze each state's share of Lok Sabha seats on the 1971 census.", "src": ["S2"] },
-    { "id": "C02", "status": "verified", "text": "The 84th Amendment (2001) extended that freeze until the first census published after 2026.", "src": ["S1", "S2"] },
-    { "id": "C03", "status": "verified", "text": "The stated reason for the freeze was to avoid penalising states that pursued population stabilisation.", "src": ["S2"] },
-    { "id": "C04", "status": "disputed", "text": "Southern states have fewer people per seat today because their population policies worked.", "src": ["S2"], "note": "The freeze's intent is documented. Whether lower growth came from policy, or from earlier gains in income, education and health, is a separate and contested question." },
-    { "id": "C05", "status": "verified", "text": "Census 2027's reference date is 1 March 2027 (1 October 2026 for Ladakh and snow-bound areas of J&K, Himachal and Uttarakhand).", "src": ["S4", "S5"] },
-    { "id": "C06", "status": "reported", "text": "The April 2026 Constitution (131st Amendment) Bill, which would have reallocated seats by 2011 population, failed in the Lok Sabha on 17 April (298–230), short of two-thirds.", "src": ["S3", "S8"], "note": "PRS confirms it was defeated; the date and vote count come from one news source so far." },
-    { "id": "C07", "status": "verified", "text": "On 1 December 2026 the Lok Sabha passed the Constitution (132nd Amendment) Bill, 363–166.", "src": ["S6", "S7"] },
-    { "id": "C08", "status": "verified", "text": "The 132nd Amendment raises every state's and UT's Lok Sabha seats by 50% (543 → 824) and the maximum strength from 550 to 850.", "src": ["S1"] },
-    { "id": "C09", "status": "verified", "text": "Each state's share of seats stays frozen on the 1971 basis until 2051.", "src": ["S1", "S2"] },
-    { "id": "C10", "status": "verified", "text": "Constituency boundaries will be redrawn using the 2011 census, not Census 2027.", "src": ["S1"] },
-    { "id": "C11", "status": "reported", "text": "The amendment needs ratification by at least half of the state legislatures before Presidential assent.", "src": ["S9"] },
-    { "id": "C12", "status": "computed", "text": "On 2011 data, a Kerala MP represents about 16.7 lakh people; a Rajasthan MP about 27.4 lakh — 1.64× more.", "src": ["S10"] },
-    { "id": "C13", "status": "computed", "text": "Allocating 543 seats strictly by 2011 population would move Kerala from 20 to 15 seats and Uttar Pradesh from 80 to 89.", "src": ["S10"] },
-    { "id": "C14", "status": "computed", "text": "For a purely population-based House to leave every state with 10+ seats no worse off, it would need 712 seats. For literally every state and UT: 2,920.", "src": ["S10"] },
-    { "id": "C15", "status": "interpretation", "text": "Growing the House while freezing shares avoids a zero-sum fight now, but it locks in 1971-era imbalance for another generation — the 2051 deadline is where the real argument has been postponed to.", "src": [] }
+    {
+      "id": "C01",
+      "status": "verified",
+      "text": "The 42nd Amendment (1976) froze each state's share of Lok Sabha seats on the 1971 census.",
+      "src": [
+        "S2"
+      ]
+    },
+    {
+      "id": "C02",
+      "status": "verified",
+      "text": "The 84th Amendment (2001) extended that freeze until the first census published after 2026.",
+      "src": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "C03",
+      "status": "verified",
+      "text": "The stated reason for the freeze was to avoid penalising states that pursued population stabilisation.",
+      "src": [
+        "S2"
+      ]
+    },
+    {
+      "id": "C04",
+      "status": "disputed",
+      "text": "Southern states have fewer people per seat today because their population policies worked.",
+      "src": [
+        "S2"
+      ],
+      "note": "The freeze's intent is documented. Whether lower growth came from policy, or from earlier gains in income, education and health, is a separate and contested question."
+    },
+    {
+      "id": "C05",
+      "status": "verified",
+      "text": "Census 2027's reference date is 1 March 2027 (1 October 2026 for Ladakh and snow-bound areas of J&K, Himachal and Uttarakhand).",
+      "src": [
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "id": "C06",
+      "status": "reported",
+      "text": "The April 2026 Constitution (131st Amendment) Bill, which would have reallocated seats by 2011 population, failed in the Lok Sabha on 17 April (298–230), short of two-thirds.",
+      "src": [
+        "S3",
+        "S8"
+      ],
+      "note": "PRS confirms it was defeated; the date and vote count come from one news source so far."
+    },
+    {
+      "id": "C07",
+      "status": "verified",
+      "text": "On 1 December 2026 the Lok Sabha passed the Constitution (132nd Amendment) Bill, 363–166.",
+      "src": [
+        "S6",
+        "S7"
+      ]
+    },
+    {
+      "id": "C08",
+      "status": "verified",
+      "text": "The 132nd Amendment raises every state's and UT's Lok Sabha seats by 50% (543 → 824) and the maximum strength from 550 to 850.",
+      "src": [
+        "S1"
+      ]
+    },
+    {
+      "id": "C09",
+      "status": "verified",
+      "text": "Each state's share of seats stays frozen on the 1971 basis until 2051.",
+      "src": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "C10",
+      "status": "verified",
+      "text": "Constituency boundaries will be redrawn using the 2011 census, not Census 2027.",
+      "src": [
+        "S1"
+      ]
+    },
+    {
+      "id": "C11",
+      "status": "reported",
+      "text": "The amendment needs ratification by at least half of the state legislatures before Presidential assent.",
+      "src": [
+        "S9"
+      ]
+    },
+    {
+      "id": "C12",
+      "status": "computed",
+      "text": "On 2011 data, a Kerala MP represents about 16.7 lakh people; a Rajasthan MP about 27.4 lakh — 1.64× more.",
+      "src": [
+        "S10"
+      ]
+    },
+    {
+      "id": "C13",
+      "status": "computed",
+      "text": "Allocating 543 seats strictly by 2011 population would move Kerala from 20 to 15 seats and Uttar Pradesh from 80 to 89.",
+      "src": [
+        "S10"
+      ]
+    },
+    {
+      "id": "C14",
+      "status": "computed",
+      "text": "For a purely population-based House to leave every state with 10+ seats no worse off, it would need 712 seats. For literally every state and UT: 2,920.",
+      "src": [
+        "S10"
+      ]
+    },
+    {
+      "id": "C15",
+      "status": "interpretation",
+      "text": "Growing the House while freezing shares avoids a zero-sum fight now, but it locks in 1971-era imbalance for another generation — the 2051 deadline is where the real argument has been postponed to.",
+      "src": []
+    },
+    {
+      "id": "C16",
+      "status": "verified",
+      "text": "A peer-reviewed study of Indian states (1977–2007) found that a one-standard-deviation increase in constituency size cuts the chance of that seat's representative being in the cabinet by 22%.",
+      "src": [
+        "S12"
+      ],
+      "note": "It studies state assemblies and state cabinets, not the Lok Sabha and Union cabinet, so applying it to Parliament is an extrapolation."
+    },
+    {
+      "id": "C17",
+      "status": "verified",
+      "text": "The Delimitation Commission design in the new bill (Supreme Court judge as chair, CEC or a nominated EC, the State Election Commissioner) is the same three-member structure the Delimitation Act, 2002 already used.",
+      "src": [
+        "S1",
+        "S15"
+      ]
+    }
   ],
   "changelog": [
-    { "date": "2026-12-05", "text": "Built the seat simulator. The '2,920 seats' result surprised me — it's driven almost entirely by tiny states with 2 seats, so I added the 712 figure for big states." },
-    { "date": "2026-12-03", "text": "PRS records the Delimitation (Second) Bill clearing Rajya Sabha. Moved C11 (state ratification) to the top of my open questions." },
-    { "date": "2026-12-01", "text": "Lok Sabha passed the 132nd Amendment. Rewrote the whole 'debate' section — I'd been arguing about April's bill, which no longer exists." },
-    { "date": "2026-11-30", "text": "Realised seat share and boundary redrawing are separable. Most of my confusion came from treating them as one thing." },
-    { "date": "2026-11-28", "text": "Opened the investigation after a video on the North–South delimitation debate. Starting question: why does one MP represent so many more people in some states?" }
+    {
+      "date": "2026-12-05",
+      "text": "Went back to the video that started this and checked it claim by claim, with timestamps. Most of its law is right. Its numbers are where it slips: the TFR chart is from the wrong decade, and its seat projections aren't reproducible from the census it implies."
+    },
+    {
+      "date": "2026-12-05",
+      "text": "Built the seat simulator. The '2,920 seats' result surprised me — it's driven almost entirely by tiny states with 2 seats, so I added the 712 figure for big states."
+    },
+    {
+      "date": "2026-12-03",
+      "text": "PRS records the Delimitation (Second) Bill clearing Rajya Sabha. Moved C11 (state ratification) to the top of my open questions."
+    },
+    {
+      "date": "2026-12-01",
+      "text": "Lok Sabha passed the 132nd Amendment. Rewrote the whole 'debate' section — I'd been arguing about April's bill, which no longer exists."
+    },
+    {
+      "date": "2026-11-30",
+      "text": "Realised seat share and boundary redrawing are separable. Most of my confusion came from treating them as one thing."
+    },
+    {
+      "date": "2026-11-28",
+      "text": "Opened the investigation after a video on the North–South delimitation debate. Starting question: why does one MP represent so many more people in some states?"
+    }
   ],
   "predictions": [
-    { "text": "The 132nd Amendment is ratified by half the state legislatures before 30 June 2027.", "confidence": 80, "resolves": "2027-06-30", "outcome": null },
-    { "text": "Census 2027 population totals are published before the 2029 general election.", "confidence": 55, "resolves": "2029-04-01", "outcome": null },
-    { "text": "Before 2051, another amendment extends the freeze on state shares again.", "confidence": 60, "resolves": "2051-01-01", "outcome": null }
+    {
+      "text": "The 132nd Amendment is ratified by half the state legislatures before 30 June 2027.",
+      "confidence": 80,
+      "resolves": "2027-06-30",
+      "outcome": null
+    },
+    {
+      "text": "Census 2027 population totals are published before the 2029 general election.",
+      "confidence": 55,
+      "resolves": "2029-04-01",
+      "outcome": null
+    },
+    {
+      "text": "Before 2051, another amendment extends the freeze on state shares again.",
+      "confidence": 60,
+      "resolves": "2051-01-01",
+      "outcome": null
+    }
   ],
   "debate": {
     "for": {
@@ -64,6 +336,167 @@
       "Expand enough that no state loses seats, while new seats follow population.",
       "Reallocate by population but cap any state's loss (e.g. at one seat per cycle).",
       "Keep the Lok Sabha population-based and strengthen state representation in the Rajya Sabha instead."
+    ]
+  },
+  "video": {
+    "source": "S11",
+    "title": "India's Game of Thrones! | How the Delimitation Bill Could Change Who Rules India",
+    "channel": "Think School",
+    "published": "2026-11-30",
+    "length": "21:02",
+    "id": "XtvtzFF7-Ac",
+    "summary": "An explainer published the day before the Lok Sabha vote. It covers the 1976 freeze, the April bill's failure, the four objections that sank it, and why parties that opposed it in April were switching sides in November.",
+    "checks": [
+      {
+        "t": 63,
+        "claim": "The Lok Sabha has had 543 seats since 1971, when India had about 55 crore people.",
+        "verdict": "mostly right",
+        "check": "The 543 figure came from the 1973 commission using the 1971 census and was first used in 1977. Close enough, but 'since 1971' blurs census year and House size.",
+        "src": [
+          "S14"
+        ]
+      },
+      {
+        "t": 78,
+        "claim": "The government wants to raise the Lok Sabha to 850 seats.",
+        "verdict": "imprecise",
+        "check": "850 is the new maximum. The 50% rule actually produces 824 seats.",
+        "src": [
+          "S1"
+        ]
+      },
+      {
+        "t": 318,
+        "claim": "Delimitation commissions redrew the map after the 1951, 1961 and 1971 censuses (1952, 1963, 1973).",
+        "verdict": "verified",
+        "check": "Matches the Delimitation Commission's own history. A fourth commission followed in 2002.",
+        "src": [
+          "S14"
+        ]
+      },
+      {
+        "t": 338,
+        "claim": "A 'Cambridge University study' found that a bigger constituency makes its MP 22% less likely to become a minister.",
+        "verdict": "stretched",
+        "check": "The 22% figure is real, but the author is at Wisconsin; Cambridge University Press only published it. The data covers state assemblies and state cabinets from 1977 to 2007, not Parliament.",
+        "src": [
+          "S12"
+        ]
+      },
+      {
+        "t": 359,
+        "claim": "A Kerala constituency has about 18 lakh people; a UP one about 30 lakh.",
+        "verdict": "inflated",
+        "check": "On 2011 census figures it's 16.7 lakh vs 25.0 lakh. Reaching 30 lakh for UP needs a post-2011 projection that the video doesn't name.",
+        "src": [
+          "S10"
+        ]
+      },
+      {
+        "t": 508,
+        "claim": "In the early-1970s story: Kerala and Tamil Nadu below a TFR of 2, while UP is at 2.4 and Bihar at 3.",
+        "verdict": "wrong era",
+        "check": "Those are NFHS-5 (2019–21) numbers. The oldest NFHS round (1992–93) has UP at 4.8, Bihar 4.0, Tamil Nadu 2.5 and Kerala 2.0. The gap was much wider back then.",
+        "src": [
+          "S13"
+        ]
+      },
+      {
+        "t": 544,
+        "claim": "The 42nd Amendment (1976) froze seats on the 1971 census, and the 84th (2001) extended the freeze 25 years.",
+        "verdict": "verified",
+        "check": "Matches PRS.",
+        "src": [
+          "S2"
+        ]
+      },
+      {
+        "t": 592,
+        "claim": "From 1971 to 2011 the five southern states added 11.7 crore people, and UP alone added 11.15 crore.",
+        "verdict": "unchecked",
+        "check": "I need 1971 census figures adjusted to today's state boundaries (UP then included Uttarakhand). Added to open questions.",
+        "src": []
+      },
+      {
+        "t": 616,
+        "claim": "Purely population-based delimitation: UP +17, Bihar +11, Tamil Nadu −9, Kerala −6; Hindi belt +43, South −24.",
+        "verdict": "not reproducible",
+        "check": "My simulator on 2011 census at 543 seats gives UP +9, Bihar +6, Tamil Nadu −7, Kerala −5. Hindi belt (UP, Bihar, MP, Rajasthan) +23, south five −17. The video's numbers likely use projected populations, but it doesn't say which.",
+        "src": [
+          "S10"
+        ]
+      },
+      {
+        "t": 686,
+        "claim": "With 50% more seats for everyone, Kerala goes from 20 to 30 and UP from 80 to 120.",
+        "verdict": "verified",
+        "check": "Matches the bill's seat table.",
+        "src": [
+          "S1"
+        ]
+      },
+      {
+        "t": 695,
+        "claim": "The April bill never wrote the 50% increase into law.",
+        "verdict": "consistent",
+        "check": "PRS describes the April bill as a return to population-proportional allocation, so a uniform 50% rise wasn't its logic.",
+        "src": [
+          "S3"
+        ]
+      },
+      {
+        "t": 783,
+        "claim": "Women's reserved seats only rotate after each delimitation, so a long freeze could lock them in place for decades.",
+        "verdict": "verified",
+        "check": "That was the problem. The new bill lets the commission decide how reserved seats rotate.",
+        "src": [
+          "S1"
+        ]
+      },
+      {
+        "t": 975,
+        "claim": "In April the government got 298 of 528 votes; two-thirds needed 352.",
+        "verdict": "verified",
+        "check": "The 298–230 count is reported, and two-thirds of 528 is exactly 352.",
+        "src": [
+          "S8"
+        ]
+      },
+      {
+        "t": 1049,
+        "claim": "The new deal: 50% on paper, shares locked till 2051, one-third women's reservation for 15 years.",
+        "verdict": "verified",
+        "check": "All three are in the bill package.",
+        "src": [
+          "S1"
+        ]
+      },
+      {
+        "t": 1064,
+        "claim": "To stop gerrymandering, the NDA agreed to a three-member commission (SC judge, CEC or nominee, State EC) with public objections.",
+        "verdict": "accurate, not new",
+        "check": "Accurate, but this is the same three-member structure as the Delimitation Act, 2002, so it isn't really a new safeguard.",
+        "src": [
+          "S1",
+          "S15"
+        ]
+      },
+      {
+        "t": 1168,
+        "claim": "Congress argues the gap between UP and Kerala grows from 60 to 90 seats.",
+        "verdict": "both true",
+        "check": "The absolute gap grows from 60 to 90, while the ratio stays 4 : 1. Who's 'right' depends on whether you count seats or share of power.",
+        "src": []
+      },
+      {
+        "t": 1202,
+        "claim": "The NDA is about six votes short; the DMK will decide it.",
+        "verdict": "overtaken",
+        "check": "The next day the amendment passed 363–166.",
+        "src": [
+          "S7"
+        ]
+      }
     ]
   }
 }

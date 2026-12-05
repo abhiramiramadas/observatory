@@ -11,9 +11,16 @@ const statuses = [
   ['computed', 'My own calculation from cited data'],
   ['interpretation', 'My opinion — argue with it'],
 ];
+const v = d.video;
+const good = ['verified', 'consistent'];
+const mid = ['mostly right', 'imprecise', 'accurate, not new', 'both true'];
+const bad = ['stretched', 'inflated', 'wrong era', 'not reproducible'];
+const tone = (x) => good.includes(x) ? 'g' : mid.includes(x) ? 'm' : bad.includes(x) ? 'b' : 'n';
+const tally = { g: v.checks.filter((c) => tone(c.verdict) === 'g').length, m: v.checks.filter((c) => tone(c.verdict) === 'm').length, b: v.checks.filter((c) => tone(c.verdict) === 'b').length, n: v.checks.filter((c) => tone(c.verdict) === 'n').length };
+const ts = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
 const counts = Object.fromEntries(statuses.map(([s]) => [s, d.claims.filter((c) => c.status === s).length]));
 const toc = [
-  ['question', 'The question'], ['now', 'Where things stand'], ['explainer', 'Two levers'], ['weight', 'Vote weight'],
+  ['question', 'The question'], ['video', 'The video, checked'], ['now', 'Where things stand'], ['explainer', 'Two levers'], ['weight', 'Vote weight'],
   ['simulator', 'Seat simulator'], ['claims', 'Claims ledger'], ['debate', 'The debate'], ['understanding', 'My understanding'], ['sources', 'Sources'],
 ];
 ---
@@ -27,7 +34,7 @@ const toc = [
       <span>Last observation <b>{fmt(meta.updated)}</b></span>
       <span><b>{d.sources.length}</b> sources</span>
       <span><b>{d.claims.length}</b> claims</span>
-      <span><b>2</b> interactive tools</span>
+      <span><b>2</b> interactive tools</span><span><b>1</b> video checked</span>
     </div>
   </header>
 
@@ -44,8 +51,41 @@ const toc = [
         <p class="read">I started this after watching a video on the North–South delimitation debate. It made a lot of confident claims. This page is me checking them, one at a time, keeping track of what's verified, what's only reported, and what's just my opinion. Then it turned out Parliament was voting on the exact thing that same week.</p>
       </section>
 
+      <section id="video" class="sec">
+        <div class="meta sn">02 — The video that started this, checked</div>
+        <div class="card vid">
+          <a class="vthumb" href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener">
+            <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" />
+            <span class="meta">▶ {v.length}</span>
+          </a>
+          <div>
+            <div class="meta">{v.channel} · {fmt(v.published)} · Source {v.source}</div>
+            <h3 class="vt">{v.title}</h3>
+            <p class="muted small">{v.summary}</p>
+            <div class="tally">
+              <span class="tg"><b>{tally.g}</b> hold up</span>
+              <span class="tm"><b>{tally.m}</b> need a caveat</span>
+              <span class="tb"><b>{tally.b}</b> don't check out</span>
+              <span class="tn2"><b>{tally.n}</b> open / overtaken</span>
+            </div>
+          </div>
+        </div>
+        <p class="read small muted">Every claim is in my own words. Click a timestamp to hear it in the original. I don't republish the transcript; it's the creator's work.</p>
+        <ol class="vchecks">
+          {v.checks.map((c) => (
+            <li class={`vt-${tone(c.verdict)}`}>
+              <a class="meta stamp" href={`https://www.youtube.com/watch?v=${v.id}&t=${c.t}s`} target="_blank" rel="noopener">▶ {ts(c.t)}</a>
+              <div>
+                <p class="vc">{c.claim}</p>
+                <p class="vk"><span class="verdict">{c.verdict}</span>{c.check} {c.src.map((s) => <a class="meta sref" href={`#${s}`}>[{s}]</a>)}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section id="now" class="sec">
-        <div class="meta sn">02 — Where things stand <span class="asof">as of 5 Dec 2026</span></div>
+        <div class="meta sn">03 — Where things stand <span class="asof">as of 5 Dec 2026</span></div>
         <ol class="timeline">
           <li><span class="meta">1976</span><p><b>42nd Amendment</b> freezes each state's share of Lok Sabha seats on the 1971 census.</p></li>
           <li><span class="meta">2001</span><p><b>84th Amendment</b> extends the freeze to the first census after 2026. Boundaries inside states are later redrawn on 2001 data.</p></li>
@@ -57,7 +97,7 @@ const toc = [
       </section>
 
       <section id="explainer" class="sec">
-        <div class="meta sn">03 — Two levers, not one</div>
+        <div class="meta sn">04 — Two levers, not one</div>
         <p class="read">The thing that unlocked this topic for me: "delimitation" hides two different decisions.</p>
         <div class="levers">
           <div class="card lever">
@@ -77,7 +117,7 @@ const toc = [
       </section>
 
       <section id="weight" class="sec">
-        <div class="meta sn">04 — Vote weight</div>
+        <div class="meta sn">05 — Vote weight</div>
         <h2>People per MP, by state</h2>
         <p class="read">2011 population ÷ current Lok Sabha seats. The dashed line is the national average (22.3 lakh). Bars to the right mean each voter there counts for <em>less</em>.</p>
         <div class="controls">
@@ -90,7 +130,7 @@ const toc = [
       </section>
 
       <section id="simulator" class="sec">
-        <div class="meta sn">05 — Seat simulator</div>
+        <div class="meta sn">06 — Seat simulator</div>
         <h2>Redraw the House yourself</h2>
         <p class="read">Choose a House size and a rule for handing out seats. Every rule gives each state and UT at least one seat. Population is Census 2011, the census the new law uses.</p>
 
@@ -135,7 +175,7 @@ const toc = [
       </section>
 
       <section id="claims" class="sec">
-        <div class="meta sn">06 — Claims ledger</div>
+        <div class="meta sn">07 — Claims ledger</div>
         <h2>What I'm claiming, and how sure</h2>
         <div class="filters" role="group" aria-label="Filter claims">
           <button class="btn" data-f="all" aria-pressed="true">All {d.claims.length}</button>
@@ -160,7 +200,7 @@ const toc = [
       </section>
 
       <section id="debate" class="sec">
-        <div class="meta sn">07 — The debate</div>
+        <div class="meta sn">08 — The debate</div>
         <h2>The strongest case on each side</h2>
         <p class="read">I've tried to write each side the way its best advocates would. Toggle between them.</p>
         <div class="toggle" role="tablist">
@@ -178,7 +218,7 @@ const toc = [
       </section>
 
       <section id="understanding" class="sec">
-        <div class="meta sn">08 — My understanding</div>
+        <div class="meta sn">09 — My understanding</div>
         <div class="two">
           <div>
             <h3>Belief changelog</h3>
@@ -201,7 +241,7 @@ const toc = [
       </section>
 
       <section id="sources" class="sec">
-        <div class="meta sn">09 — Sources</div>
+        <div class="meta sn">10 — Sources</div>
         <ol class="sources">
           {d.sources.map((s) => (
             <li id={s.id}>
@@ -329,6 +369,25 @@ const toc = [
   .sources li { display: grid; grid-template-columns: 54px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); scroll-margin-top: 80px; font-size: 17px; }
   .sources li:target { background: var(--amber-soft); }
   .sid { color: var(--cyan); padding-top: 4px; }
+  .vid { display: grid; grid-template-columns: 300px 1fr; gap: 24px; padding: 18px; }
+  @media (max-width: 700px) { .vid { grid-template-columns: 1fr; } }
+  .vthumb { position: relative; display: block; border-radius: 6px; overflow: hidden; aspect-ratio: 16/9; background: var(--ink-3); }
+  .vthumb img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.7) brightness(.8); transition: filter .2s; }
+  .vthumb:hover img { filter: none; }
+  .vthumb span { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.75); color: var(--star); padding: 2px 6px; border-radius: 3px; }
+  .vt { font-size: 26px; margin: 8px 0 10px; }
+  .tally { display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  .tally b { font-family: var(--serif); font-size: 26px; font-weight: 400; margin-right: 4px; letter-spacing: 0; }
+  .tg { color: var(--sage); } .tm { color: var(--amber); } .tb { color: var(--rose); } .tn2 { color: var(--mute); }
+  .vchecks { list-style: none; padding: 0; margin: 20px 0 0; border-top: 1px solid var(--line); }
+  .vchecks li { display: grid; grid-template-columns: 74px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .stamp { color: var(--cyan); text-decoration: none; padding-top: 3px; }
+  .stamp:hover { color: var(--star); }
+  .vc { margin: 0; font-size: 18px; }
+  .vk { margin: 8px 0 0; font-size: 15.5px; color: var(--star-2); }
+  .verdict { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; padding: 2px 7px; border-radius: 999px; border: 1px solid currentColor; margin-right: 10px; white-space: nowrap; }
+  .vt-g .verdict { color: var(--sage); } .vt-m .verdict { color: var(--amber); } .vt-b .verdict { color: var(--rose); } .vt-n .verdict { color: var(--mute); }
+  .sref { color: var(--cyan); text-decoration: none; margin-left: 4px; }
 </style>
 
 <script>

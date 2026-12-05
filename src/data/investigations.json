@@ -8,9 +8,15 @@
     "status": "investigating",
     "started": "2026-11-28",
     "updated": "2026-12-05",
-    "stats": { "sources": 10, "claims": 15, "tools": 2 },
+    "stats": {
+      "sources": 15,
+      "claims": 17,
+      "tools": 2
+    },
     "constellation": "Representation",
-    "x": 0.30, "y": 0.42, "mag": 1.0
+    "x": 0.3,
+    "y": 0.42,
+    "mag": 1.0
   },
   {
     "id": "002",
@@ -21,9 +27,15 @@
     "status": "queued",
     "started": null,
     "updated": null,
-    "stats": { "sources": 0, "claims": 0, "tools": 0 },
+    "stats": {
+      "sources": 0,
+      "claims": 0,
+      "tools": 0
+    },
     "constellation": "Machines",
-    "x": 0.70, "y": 0.30, "mag": 0.6
+    "x": 0.7,
+    "y": 0.3,
+    "mag": 0.6
   },
   {
     "id": "003",
@@ -34,8 +46,14 @@
     "status": "queued",
     "started": null,
     "updated": null,
-    "stats": { "sources": 0, "claims": 0, "tools": 0 },
+    "stats": {
+      "sources": 0,
+      "claims": 0,
+      "tools": 0
+    },
     "constellation": "Method",
-    "x": 0.56, "y": 0.72, "mag": 0.5
+    "x": 0.56,
+    "y": 0.72,
+    "mag": 0.5
   }
 ]
