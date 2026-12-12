@@ -70,5 +70,32 @@
       "student": "Running the model forward on new input. Costs scale with model size, context length and how many tokens you generate.",
       "deep": "Inference is usually memory-bandwidth bound, not compute bound, which is why quantisation and batching matter so much in practice."
     }
+  },
+  {
+    "slug": "parasocial-interaction", "term": "Parasocial interaction", "field": "Psychology", "investigations": ["004"],
+    "related": ["parasocial-relationship"],
+    "levels": {
+      "simple": "The feeling, while watching, that someone on screen is talking to you.",
+      "student": "Coined by Horton & Wohl (1956). It happens during exposure: a host looks into the camera, and you respond as if in a conversation that only runs one way.",
+      "deep": "Measured separately from lasting bonds; a 120-study meta-analysis found the two only moderately correlated, so studies of one don't automatically tell you about the other."
+    }
+  },
+  {
+    "slug": "parasocial-relationship", "term": "Parasocial relationship", "field": "Psychology", "investigations": ["004"],
+    "related": ["parasocial-interaction", "social-surrogacy"],
+    "levels": {
+      "simple": "A one-sided bond with someone you've never met, like a creator or a character.",
+      "student": "Unlike parasocial interaction, it lasts after the screen is off: you think about them, care what happens to them, feel you know them.",
+      "deep": "Meta-analytic evidence doesn't link it to social deficiency on average, which supports treating it as an extension of social life rather than a replacement."
+    }
+  },
+  {
+    "slug": "social-surrogacy", "term": "Social surrogacy", "field": "Psychology", "investigations": ["004"],
+    "related": ["parasocial-relationship"],
+    "levels": {
+      "simple": "Using a show, book or character to feel less alone.",
+      "student": "Derrick, Gabriel & Hugenberg (2009) found people reach for favourite TV when belonging is threatened, and thinking about it buffers mood and self-esteem.",
+      "deep": "It's a state-level effect shown in short experiments; it doesn't by itself say whether people who use surrogates a lot end up with fewer real ties."
+    }
   }
 ]

@@ -19,6 +19,25 @@
     "mag": 1.0
   },
   {
+    "id": "004",
+    "slug": "intimacy-at-a-distance",
+    "title": "Intimacy at a distance",
+    "dek": "Why we feel close to people who don't know we exist — from 1956 TV hosts to 2025 chatbots.",
+    "field": "Psychology · Media",
+    "status": "investigating",
+    "started": "2026-12-12",
+    "updated": "2026-12-12",
+    "stats": {
+      "sources": 9,
+      "claims": 14,
+      "tools": 1
+    },
+    "constellation": "Mind",
+    "x": 0.86,
+    "y": 0.74,
+    "mag": 0.85
+  },
+  {
     "id": "002",
     "slug": null,
     "title": "What is a trillion-parameter model?",
