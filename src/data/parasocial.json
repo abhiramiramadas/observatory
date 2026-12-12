@@ -71,6 +71,22 @@
       "type": "Encyclopedia (starting point only)",
       "date": "2026-12",
       "url": "https://en.wikipedia.org/wiki/Parasocial_interaction"
+    },
+    {
+      "id": "S10",
+      "title": "AI companions reduce loneliness (HBS Working Paper 24-078; later Journal of Consumer Research, 2025)",
+      "who": "Julian De Freitas, Ahmet K. Uguralp, Zeliha O. Uguralp & Stefano Puntoni",
+      "type": "Working paper · 6 studies, 4 pre-registered experiments",
+      "date": "2024-07",
+      "url": "https://arxiv.org/abs/2407.19096"
+    },
+    {
+      "id": "S11",
+      "title": "Ghosting the machine: stop calling human-agent relations parasocial",
+      "who": "Jaime Banks, Syracuse University",
+      "type": "Preprint · argument, no new data",
+      "date": "2026",
+      "url": "https://arxiv.org/abs/2604.05197"
     }
   ],
   "claims": [
@@ -78,76 +94,103 @@
       "id": "C01",
       "status": "verified",
       "text": "The idea comes from a 1956 paper by Donald Horton and Richard Wohl, who described how radio and TV audiences feel a face-to-face relationship with performers they have never met.",
-      "src": ["S1", "S8"]
+      "src": [
+        "S1",
+        "S8"
+      ]
     },
     {
       "id": "C02",
       "status": "verified",
       "text": "What makes it 'para' is that it runs one way: the viewer responds to the performer, but the performer never responds to the viewer.",
-      "src": ["S1"]
+      "src": [
+        "S1"
+      ]
     },
     {
       "id": "C03",
       "status": "reported",
       "text": "Horton and Wohl thought that for most people these bonds sit alongside real relationships, and only in extreme cases replace them.",
       "note": "This is how secondary sources summarise the paper. I haven't read the full original yet.",
-      "src": ["S9"]
+      "src": [
+        "S9"
+      ]
     },
     {
       "id": "C04",
       "status": "verified",
       "text": "In four 2009 experiments, people said they turn to favourite TV shows when lonely, and thinking about a favourite show softened the drop in self-esteem and mood after recalling a fight with someone close.",
-      "src": ["S2"]
+      "src": [
+        "S2"
+      ]
     },
     {
       "id": "C05",
       "status": "verified",
       "text": "A meta-analysis of 120 studies across four decades found no significant link between social deficiencies (such as loneliness) and having parasocial relationships.",
       "note": "The authors read this as support for parasocial bonds extending social life rather than standing in for it.",
-      "src": ["S3"]
+      "src": [
+        "S3"
+      ]
     },
     {
       "id": "C06",
       "status": "disputed",
       "text": "Lonely people form more parasocial bonds.",
       "note": "Short-term experiments show belonging threats make people lean on favourite media [S2]; across 120 studies, lonely people don't have more parasocial relationships overall [S3]. Both can be true: a coping move in the moment versus a lasting trait.",
-      "src": ["S2", "S3"]
+      "src": [
+        "S2",
+        "S3"
+      ]
     },
     {
       "id": "C07",
       "status": "verified",
       "text": "Parasocial interaction (the feeling during viewing that someone is talking to you) and a parasocial relationship (a bond that lasts after the screen is off) are different things: the meta-analysis found them only moderately correlated.",
-      "src": ["S3"]
+      "src": [
+        "S3"
+      ]
     },
     {
       "id": "C08",
       "status": "verified",
       "text": "Research has followed the media: most studies from 2016–2020 looked at social and new media, real people rather than fictional characters, and friendship-like bonds.",
-      "src": ["S4"]
+      "src": [
+        "S4"
+      ]
     },
     {
       "id": "C09",
       "status": "verified",
       "text": "In a four-week randomised trial with 981 people and over 300,000 messages, participants who chose to use a chatbot more ended up lonelier, socialising less and more dependent on it, whichever condition they were assigned.",
-      "src": ["S5"]
+      "src": [
+        "S5"
+      ],
+      "note": "Read together with C15: relief in a single session and worse outcomes with heavy use over weeks measure different things, so they don't contradict each other."
     },
     {
       "id": "C10",
       "status": "reported",
       "text": "That heavier-use finding shows an association, not that chatbot use causes loneliness. A co-author warned against reading it as proof that more use is necessarily harmful.",
-      "src": ["S7"]
+      "src": [
+        "S7"
+      ]
     },
     {
       "id": "C11",
       "status": "verified",
       "text": "OpenAI's analysis of real-world usage found that emotional engagement with ChatGPT is rare; most use isn't companionship.",
-      "src": ["S6"]
+      "src": [
+        "S6"
+      ]
     },
     {
       "id": "C12",
       "status": "verified",
       "text": "Cambridge Dictionary named 'parasocial' its Word of the Year for 2025, with a definition that now includes a connection felt with an AI.",
-      "src": ["S8"]
+      "src": [
+        "S8"
+      ]
     },
     {
       "id": "C13",
@@ -160,6 +203,41 @@
       "status": "interpretation",
       "text": "For most people a parasocial bond is an ordinary part of social life. The evidence points at the dose and the substitution, heavy use in place of people, as the thing to watch, not the bond itself.",
       "src": []
+    },
+    {
+      "id": "C15",
+      "status": "verified",
+      "text": "In experiments, 15 minutes with a caring chatbot lowered loneliness about as much as chatting with another person, while watching YouTube did not and sitting alone made it worse. The effect held for each daily session over a week.",
+      "note": "Short time spans only (a day, a week), US online samples. Feeling heard explained most of the effect.",
+      "src": [
+        "S10"
+      ]
+    },
+    {
+      "id": "C16",
+      "status": "verified",
+      "text": "In the MIT/OpenAI trial, people's loneliness at the start did not predict how much they went on to use the chatbot.",
+      "note": "That makes 'lonely people just chat more' less likely as the whole story, though use itself wasn't randomised.",
+      "src": [
+        "S5"
+      ]
+    },
+    {
+      "id": "C17",
+      "status": "verified",
+      "text": "The MIT/OpenAI trial was funded by OpenAI, and four of its eleven authors work there.",
+      "src": [
+        "S5"
+      ]
+    },
+    {
+      "id": "C18",
+      "status": "reported",
+      "text": "By the 1956 definition (one-sided, controlled by the performer, unable to develop both ways), a bond with a chatbot that replies and adapts is not parasocial, and calling it that has come to mean 'not real'.",
+      "note": "An argued position in a preprint, not a finding. It sharpens C13.",
+      "src": [
+        "S11"
+      ]
     }
   ],
   "debate": {
@@ -189,6 +267,10 @@
     ]
   },
   "changelog": [
+    {
+      "date": "2026-12-12",
+      "text": "Read four papers in full or part. The two AI studies looked like they disagreed, but they don't: one measures a single session, the other measures heavy use over a month. And Banks makes a strong case that 'parasocial' may be the wrong word for chatbots at all, which is what my C13 was groping at."
+    },
     {
       "date": "2026-12-12",
       "text": "Started from my notebook question: why do we feel close to people who don't know we exist? My guess before reading was that lonely people do it more. The meta-analysis says that's not true on average, so the guess goes in the disputed column."
