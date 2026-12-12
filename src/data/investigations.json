@@ -36,43 +36,5 @@
     "x": 0.86,
     "y": 0.74,
     "mag": 0.85
-  },
-  {
-    "id": "002",
-    "slug": null,
-    "title": "What is a trillion-parameter model?",
-    "dek": "Model size, inference, compute and open weights — counted, not hyped.",
-    "field": "AI · Computing",
-    "status": "queued",
-    "started": null,
-    "updated": null,
-    "stats": {
-      "sources": 0,
-      "claims": 0,
-      "tools": 0
-    },
-    "constellation": "Machines",
-    "x": 0.7,
-    "y": 0.3,
-    "mag": 0.6
-  },
-  {
-    "id": "003",
-    "slug": null,
-    "title": "How to read a research paper",
-    "dek": "A personal field guide for walking into unfamiliar research without drowning.",
-    "field": "Methods · Learning",
-    "status": "queued",
-    "started": null,
-    "updated": null,
-    "stats": {
-      "sources": 0,
-      "claims": 0,
-      "tools": 0
-    },
-    "constellation": "Method",
-    "x": 0.56,
-    "y": 0.72,
-    "mag": 0.5
   }
 ]

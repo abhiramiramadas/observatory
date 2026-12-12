@@ -77,6 +77,31 @@ Chatbots give short-term relief, heavy use goes with worse outcomes over weeks, 
 
 **The naming fight.** Cambridge Dictionary made "parasocial" its 2025 Word of the Year, with a definition that includes AI. Banks (2026) argues this is wrong. A chatbot replies, adapts and builds on what you said, so the bond isn't one-sided. She says calling it parasocial has come to mean "not real," which feeds panic and dismisses people's real experiences. Her paper is a preprint with no new data, so it is an argument, not evidence.
 
+## Beyond the papers: essays, forums and video
+
+Outside the journals, people argue about the same question the research does: is this normal, or a problem? They add two things the papers mostly miss: the creator's side, and the money behind the bond. Treat everything in this section as commentary, not evidence, unless it's marked as a study.
+
+| Source | Where | Main point | How it fits the evidence |
+| --- | --- | --- | --- |
+| [Haters](https://paulgraham.com/fh.html), Paul Graham (2020) | Essay | Haters are obsessive admirers "with the sign switched." Both come automatically with fame | A negative parasocial bond. Schramm found only 5 of 281 studies looked at these |
+| [It takes two to be parasocial](https://thedigitalmeadow.substack.com/p/it-takes-two-to-be-parasocial), sabine carys | Substack | Gen Z isn't unique: fans wrote intimate letters to Byron and George Eliot. Creators who call fans "besties" cultivate the bond, then blame fans for it | Fits Horton & Wohl: performers design the intimacy |
+| [Parasocial Relationships](https://thekfactor.substack.com/p/parasocial-relationships), Sarah Dempsey (K Factor) | Substack | For creators, building these bonds is a strategy, and the distance has collapsed | Adds the business side |
+| [A primer on the parasocial economy](https://every.to/cybernaut/a-primer-on-the-parasocial-economy) | Every | YouTube, TikTok and Twitch build features that deepen and monetise the bond | Same as above, from the platform side |
+| [Para-social relationships are scary](https://audreyarnel.substack.com/p/para-social-relationships-are-scary), audrey arnel | Substack | The bond can't reciprocate, so it numbs loneliness rather than solving it | Matches Fang's heavy users, not the average person in Tukachinsky's meta-analysis |
+| [The surprising upsides](https://realwithalexis.substack.com/p/the-surprising-upsides-of-parasocial-relationships), Alexis | Substack | Bonds are normal and can reduce isolation | Fits Derrick and De Freitas. Its brain claims (mirror neurons) aren't supported by anything I read |
+| [Fake Friends](https://www.youtube.com/watch?v=x3vD_CAYt4g), Shannon Strucci (2018) | YouTube video essay series | YouTube rewards creators for building intimacy, and it traps creators too | The creator's side, which the research rarely studies |
+| Hank Green's "sarapocial" video | YouTube | Names the creator's side: what it's like to have a huge audience feel close to you | Same as above |
+| r/MyBoyfriendIsAI, studied by [Pataranutaporn et al. 2025](https://arxiv.org/abs/2509.11391) | Reddit (study) | In a community of 27,000+ members, users describe less loneliness and constant support, and also dependence and grief when a model is updated | Both sides of Fang and De Freitas, in real life |
+| [Fan planning to meet a streamer](https://www.dexerto.com/entertainment/creepy-twitch-fan-blasted-for-trying-to-hunt-down-date-female-streamer-1409628/) | Reddit, r/relationship_advice | A viewer asked for advice on meeting a streamer he watched; replies were unanimous: don't | Where a bond tips into crossing someone's boundaries. Rare, but real |
+
+**A study I found along the way.** [Lotun et al. (2024)](https://www.psypost.org/youtubers-can-fulfill-emotional-needs-better-than-casual-friends-study-suggests/) in *Scientific Reports*, across three studies, found people rate a strong bond with a YouTuber as meeting their emotional needs better than a weak in-person tie, but not as well as a close friend. These are people's own ratings, not measured outcomes.
+
+**From Wikipedia.** Perse and Rubin (1989) disputed the idea that parasocial bonds replace real contact. Schmid and Klimmt (2011) suggested the in-the-moment feeling can grow into a lasting bond. The article has no section on AI.
+
+**Nothing found.** Ralph Ammer's site and Michael Nielsen's notebook have nothing on this topic that I could find.
+
+**What this adds.** The papers study the viewer. The essays and videos keep pointing at the other two parties: the creator, who builds the intimacy, and the platform, which profits from it. That's a gap worth a question of its own.
+
 ## Limits of the evidence
 
 The field is large but narrow, so treat any single result with care.
@@ -117,5 +142,22 @@ My current position, and it's an interpretation, not a finding: a parasocial bon
 - Tukachinsky, R., Walter, N., & Saucier, C. J. (2020). [Antecedents and effects of parasocial relationships: a meta-analysis](https://doi.org/10.1093/joc/jqaa034). *Journal of Communication*, 70(6), 868–894.
 - OpenAI & MIT Media Lab (2025). [Early methods for studying affective use and emotional well-being on ChatGPT](https://openai.com/index/affective-use-study).
 - University of Cambridge (2025). [Cambridge Dictionary Word of the Year 2025: parasocial](https://www.cam.ac.uk/news/cambridge-dictionary-reveals-word-of-the-year-2025).
+
+**Studies found later**
+
+- Lotun, S., Lamarche, V. M., Matran-Fernandez, A., & Sandstrom, G. M. (2024). *Scientific Reports*. Read via [PsyPost's summary](https://www.psypost.org/youtubers-can-fulfill-emotional-needs-better-than-casual-friends-study-suggests/).
+- Pataranutaporn, P., Karny, S., Archiwaranguprok, C., Albrecht, C., Liu, A. R., & Maes, P. (2025). ["My boyfriend is AI": a computational analysis of human-AI companionship in Reddit's AI community](https://arxiv.org/abs/2509.11391). Abstract only.
+
+**Commentary (essays, Substack, video, forums)**
+
+- Graham, P. (2020). [Haters](https://paulgraham.com/fh.html).
+- carys, s. [It takes two to be parasocial](https://thedigitalmeadow.substack.com/p/it-takes-two-to-be-parasocial). *The Digital Meadow*.
+- Dempsey, S. [Parasocial relationships](https://thekfactor.substack.com/p/parasocial-relationships). *K Factor*.
+- [A primer on the parasocial economy](https://every.to/cybernaut/a-primer-on-the-parasocial-economy). *Every*.
+- arnel, a. [Para-social relationships are scary](https://audreyarnel.substack.com/p/para-social-relationships-are-scary).
+- [The surprising upsides of parasocial relationships](https://realwithalexis.substack.com/p/the-surprising-upsides-of-parasocial-relationships). *Real with Alexis*.
+- Strucci, S. (2018). [Fake Friends, episode one](https://www.youtube.com/watch?v=x3vD_CAYt4g). YouTube.
+- [Parasocial interaction](https://en.wikipedia.org/wiki/Parasocial_interaction). Wikipedia.
+- [Creepy Twitch fan blasted for trying to hunt down, date female streamer](https://www.dexerto.com/entertainment/creepy-twitch-fan-blasted-for-trying-to-hunt-down-date-female-streamer-1409628/). *Dexerto*, reporting a Reddit thread.
 
 The studies in the effects table are cited as Schramm et al. summarise them. I haven't read those originals yet.

@@ -54,24 +54,6 @@
     }
   },
   {
-    "slug": "parameters", "term": "Model parameters", "field": "AI", "investigations": ["002"],
-    "related": ["inference"],
-    "levels": {
-      "simple": "The numbers a model learns during training — its adjustable knobs.",
-      "student": "Weights and biases in a neural network. More parameters means more capacity, but also more memory and compute to run.",
-      "deep": "Parameter count alone is a weak proxy: mixture-of-experts models activate only a fraction per token, so 'total' and 'active' parameters can differ by an order of magnitude."
-    }
-  },
-  {
-    "slug": "inference", "term": "Inference", "field": "AI", "investigations": ["002"],
-    "related": ["parameters"],
-    "levels": {
-      "simple": "When a trained model is actually used to answer something.",
-      "student": "Running the model forward on new input. Costs scale with model size, context length and how many tokens you generate.",
-      "deep": "Inference is usually memory-bandwidth bound, not compute bound, which is why quantisation and batching matter so much in practice."
-    }
-  },
-  {
     "slug": "parasocial-interaction", "term": "Parasocial interaction", "field": "Psychology", "investigations": ["004"],
     "related": ["parasocial-relationship"],
     "levels": {

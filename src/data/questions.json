@@ -59,24 +59,5 @@
     "status": "open",
     "inv": "001",
     "opened": "2026-11-29"
-  },
-  {
-    "q": "What's the difference between total and active parameters in a mixture-of-experts model?",
-    "status": "open",
-    "inv": "002",
-    "opened": "2026-11-20"
-  },
-  {
-    "q": "Is a 4-bit quantised model 'the same model'?",
-    "status": "open",
-    "inv": "002",
-    "opened": "2026-11-18"
-  },
-  {
-    "q": "Is the 'abstract → figures → conclusion' reading order actually better, or just popular advice?",
-    "status": "abandoned",
-    "inv": "003",
-    "opened": "2026-10-02",
-    "answer": "Parked. Couldn't find evidence either way that wasn't someone's blog opinion."
   }
 ]
