@@ -87,6 +87,14 @@
       "type": "Preprint · argument, no new data",
       "date": "2026",
       "url": "https://arxiv.org/abs/2604.05197"
+    },
+    {
+      "id": "S12",
+      "title": "parasocial-repro: reproducing and stress-testing 'AI Companions Reduce Loneliness' from its raw OSF data",
+      "who": "Abhirami Ramadas",
+      "type": "Reanalysis · code and results",
+      "date": "2026-12",
+      "url": "https://github.com/abhiramiramadas/parasocial-repro"
     }
   ],
   "claims": [
@@ -238,6 +246,33 @@
       "src": [
         "S11"
       ]
+    },
+    {
+      "id": "C19",
+      "status": "computed",
+      "text": "Rerunning De Freitas et al. from their raw OSF data reproduces every headline number in Studies 3–6 to two decimals, and Study 3's result still holds when the 305 people dropped for a failed comprehension check are put back.",
+      "src": [
+        "S12",
+        "S10"
+      ]
+    },
+    {
+      "id": "C20",
+      "status": "computed",
+      "text": "The relief doesn't carry over. Before each day's chat, the chatbot group was no less lonely than people who never used it, on all seven days. Their pre-chat loneliness fell 11.6 points over the week against 10.2 for controls (p = 0.36).",
+      "note": "A mixed model allows at most a small carry-over: 0.35 points a day (95% CI 0.04 to 0.66).",
+      "src": [
+        "S12"
+      ]
+    },
+    {
+      "id": "C21",
+      "status": "computed",
+      "text": "In a direct comparison, the chatbot's drop in loneliness matched talking to a human (6.8 vs 7.1 points, p = 0.92) but wasn't distinguishable from watching YouTube (6.8 vs 3.1, p = 0.12).",
+      "note": "The paper compares each condition only with itself. Groups were small (37–54), so this is weak evidence either way.",
+      "src": [
+        "S12"
+      ]
     }
   ],
   "debate": {
@@ -267,6 +302,10 @@
     ]
   },
   "changelog": [
+    {
+      "date": "2026-12-12",
+      "text": "Reran De Freitas et al. myself. It reproduces exactly, which says a lot for the authors. But the relief resets every day, which reconciles it with the MIT/OpenAI trial better than anything I'd read."
+    },
     {
       "date": "2026-12-12",
       "text": "Read four papers in full or part. The two AI studies looked like they disagreed, but they don't: one measures a single session, the other measures heavy use over a month. And Banks makes a strong case that 'parasocial' may be the wrong word for chatbots at all, which is what my C13 was groping at."
