@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Pool of Curiosity">
+  <defs>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fa6c0"/><stop offset="1" stop-color="#0f6a80"/></linearGradient>
+    <clipPath id="c"><rect x="8" y="8" width="48" height="48" rx="7"/></clipPath>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#4a4b4f"/>
+  <rect x="8" y="8" width="48" height="48" rx="7" fill="url(#w)"/>
+  <g clip-path="url(#c)" stroke="#0b4f61" stroke-opacity=".45" stroke-width="1.2">
+    <path d="M20 8v48M32 8v48M44 8v48M8 20h48M8 32h48M8 44h48"/>
+  </g>
+  <g clip-path="url(#c)" fill="none" stroke="#fff">
+    <circle cx="35" cy="35" r="6" stroke-width="2.6"/>
+    <circle cx="35" cy="35" r="13" stroke-width="1.8" stroke-opacity=".6"/>
+    <circle cx="35" cy="35" r="20" stroke-width="1.2" stroke-opacity=".3"/>
+  </g>
+  <path d="M35 14c3 4.2 4.6 7 4.6 9a4.6 4.6 0 0 1-9.2 0c0-2 1.6-4.8 4.6-9z" fill="#f2c230" stroke="#4a4b4f" stroke-width="1.2"/>
+</svg>

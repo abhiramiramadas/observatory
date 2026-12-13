@@ -31,7 +31,7 @@ const links = [
   <body>
     <header class="top">
       <div class="wrap">
-        <a class="brand" href={u('/')}><span class="dot"></span>Pool of Curiosity</a>
+        <a class="brand" href={u('/')}><img class="logo" src={u('/logo.svg')} alt="" width="30" height="30" />Pool of Curiosity</a>
         <nav class="nav" aria-label="Main">
           {links.map(([href, label, cls]) => (
             <a href={u(href)} class={cls} aria-current={active === href ? 'page' : undefined}>{label}</a>
@@ -43,7 +43,7 @@ const links = [
     <footer class="foot">
       <div class="wrap">
         <div>
-          <div class="brand" style="font-size:20px"><span class="dot"></span>Pool of Curiosity</div>
+          <div class="brand" style="font-size:20px"><img class="logo" src={u('/logo.svg')} alt="" width="30" height="30" />Pool of Curiosity</div>
           <p class="muted" style="margin:8px 0 0;font-size:16px;max-width:460px">Questions I fall into, and what I find at the bottom. Written by Abhirami Ramadas in Trivandrum. Every claim is labelled by how sure I am, and corrections stay on the record.</p>
         </div>
         <div class="meta" style="text-align:right">

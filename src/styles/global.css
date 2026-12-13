@@ -71,6 +71,7 @@ em { font-style: italic; }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 20px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--serif); font-size: 21px; color: var(--star); }
 .brand:hover { color: var(--star); }
+.brand .logo { display: block; width: 30px; height: 30px; }
 .brand .dot { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #7fe0ec, var(--amber) 70%); box-shadow: 0 0 0 3px var(--amber-soft); }
 .nav { display: flex; gap: 22px; }
 .nav a { font-size: 15.5px; color: var(--mute); text-decoration: none; }
