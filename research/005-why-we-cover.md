@@ -58,6 +58,16 @@ Human breasts grow at puberty, years before pregnancy, and stay enlarged; other 
 
 **My reading:** even if attraction is partly built in, it doesn't produce a rule to cover. Dani women went topless for generations while men found breasts arousing.
 
+### How breasts got tied to sex: three stories
+
+1. **Evolution.** Usually assumed to be sexual selection. Paradox (Smith 1984): in other apes enlarged breasts mean nursing and temporary infertility. Pawłowski: the sexual meaning came later. Morris (1967): breasts mimic buttocks after upright posture; little support.
+2. **Culture.** Ford & Beach: 13 of 191 cultures. Dettwyler: Malian friends found Western breast foreplay unnatural.
+3. **Secrecy.** If covering creates attraction, men raised around bare breasts should care less. Stefańczyk et al. (2025): no difference among Dani men.
+
+Why secrecy isn't dead: 80 men, self-report, ~20 years since covering became normal. And secrecy may not change *arousal* but can change how *charged* something feels: where breasts are always visible a glimpse is ordinary; where hidden, it's an event.
+
+**My reading:** some built-in attraction, weak enough that most cultures never made breasts central to sex. Secrecy doesn't create it, but turns breasts into something forbidden.
+
 ## 4. Travancore and the breast-cloth revolt
 
 From Doss (2022), *Religions*:
@@ -78,6 +88,17 @@ Doss reads it as missionaries using dress to build "Christian femininity", while
 - **Pacific:** missionaries from the late 1700s replaced loincloths and short skirts with the Mother Hubbard, a long-sleeved, high-necked gown (Te Papa). Hawaii's muumuu descends from it.
 - **US men:** shirtlessness was banned on many beaches until the late 1930s; by 1939 only about a third of Americans called men's topless swimsuits indecent (Gallup).
 - **US women:** in 2019 the Tenth Circuit ruled 2–1 that Fort Collins couldn't ban women but not men from going topless, calling its view the minority one. The Seventh Circuit (Chicago, 2017) and New Hampshire's Supreme Court upheld similar bans.
+
+## Data: a first look
+
+The Standard Cross-Cultural Sample (186 societies; open via D-PLACE v3.2, CC BY-NC 4.0, https://github.com/D-PLACE/dplace-dataset-sccs) codes "Covering Genitals – Age" (Barry & Paxson 1971, SCCS43) and "Age for Clothing" by sex (Broude & Greene 1976, SCCS163/164).
+
+Quick count (unchecked):
+- 147 coded; adults cover genitals in 136 (~92%).
+- All 11 "even adults uncovered" societies are within 24° of the equator and follow indigenous religions: Marquesans, Yanomami, Sirionó, Nambikwara, Trumai, Tupinambá, Aimoré, Masa, Tiwi, Northern Aranda, Kwoma.
+- "Covered after birth": median |latitude| 42°, vs 12–15° for the other categories.
+
+No chest/breast variable; that would need eHRAF (subscription).
 
 ## Open questions
 
@@ -102,3 +123,4 @@ Doss reads it as missionaries using dress to build "Christian femininity", while
 13. Te Papa: Pacific dress and missionaries. https://collections.tepapa.govt.nz/topic/1103
 14. Gallup Vault: men cleared for topless swimming, 1939. https://news.gallup.com/vault/213596/gallup-vault-men-cleared-topless-swimming-1939.aspx
 15. *Free the Nipple–Fort Collins v. City of Fort Collins* (10th Cir. 2019). https://www.ca10.uscourts.gov/sites/ca10/files/opinions/010110126576.pdf
+16. D-PLACE. Standard Cross-Cultural Sample dataset v3.2 (2025). https://github.com/D-PLACE/dplace-dataset-sccs
