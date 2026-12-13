@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import d from '../../data/covering.json';
 import inv from '../../data/investigations.json';
+import Spark from '../../components/Spark.astro';
 const meta = inv.find((i) => i.id === '005');
 const fmt = (s) => new Date(s + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const statuses = [
@@ -54,6 +55,7 @@ const rule = { c: ['Covered by rule', 'r-c'], f: ['Forbidden to cover', 'r-f'], 
       <section id="question" class="sec">
         <div class="meta sn">01 — The question</div>
         <p class="q">Why do we hide <span class="hl">breasts</span> and genitals, but not the <span class="hl">stomach</span>?</p>
+        <Spark spark={meta.spark} />
         <p class="read">Another notebook question. My guess before reading: some parts are hidden because they're sexual, and that's just how people are. It half survived. The genitals really are covered almost everywhere. Everything above the waist turned out to depend on who you were and where you lived, and in my own state it once ran the opposite way.</p>
         <p class="read small"><a href="https://github.com/abhiramiramadas/observatory/blob/main/research/005-why-we-cover.md" target="_blank" rel="noopener">Read the full research notes →</a></p>
       </section>

@@ -49,6 +49,7 @@ const stats = [
               <span class="meta">{i.field}</span>
               <span class="t">{i.title}</span>
               <span class="d">{i.dek}</span>
+              {i.spark && <span class="sp"><b>How it started{i.spark.where ? ` · ${i.spark.where}` : ''}</b>{i.spark.story[0]}</span>}
             </span>
             <span class="side">
               <span class={`pill s-${i.status}`}><i></i>{i.status}</span>
@@ -117,6 +118,8 @@ const stats = [
   .inv .t { font-family: var(--serif); font-size: 40px; line-height: 1.05; transition: color .2s; }
   .inv.queued .t { color: var(--star-2); }
   .inv .d { color: var(--mute); font-size: 18px; }
+  .inv .sp { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--star-2); border-left: 2px solid var(--amber); padding-left: 14px; margin-top: 8px; max-width: 640px; }
+  .inv .sp b { display: block; font-family: var(--mono); font-style: normal; font-weight: 400; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); margin-bottom: 4px; }
   .inv .side { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding-top: 4px; }
   @media (max-width: 820px) { .inv a { grid-template-columns: 1fr; gap: 10px; } .inv .t { font-size: 32px; } }
 

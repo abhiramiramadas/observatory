@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import d from '../../data/delimitation.json';
 import inv from '../../data/investigations.json';
+import Spark from '../../components/Spark.astro';
 const meta = inv.find((i) => i.id === '001');
 const fmt = (s) => new Date(s + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const statuses = [
@@ -48,6 +49,7 @@ const toc = [
       <section id="question" class="sec">
         <div class="meta sn">01 — The question</div>
         <p class="q">Why does one MP speak for <span class="hl">16.7 lakh</span> people in Kerala and <span class="hl">27.4 lakh</span> in Rajasthan — and what should a country do about it?</p>
+        <Spark spark={meta.spark} />
         <p class="read">I started this after watching a video on the North–South delimitation debate. It made a lot of confident claims. This page is me checking them, one at a time, keeping track of what's verified, what's only reported, and what's just my opinion. Then it turned out Parliament was voting on the exact thing that same week.</p>
       </section>
 
@@ -261,6 +263,8 @@ const toc = [
   .head .lede { margin: 22px 0 28px; }
   .facts { display: flex; flex-wrap: wrap; gap: 8px 26px; }
   .layout { display: grid; grid-template-columns: 200px 1fr; gap: 56px; }
+  .layout > article { min-width: 0; }
+  .q { overflow-wrap: anywhere; }
   .toc { position: sticky; top: 90px; align-self: start; padding-top: 72px; }
   .toc ol { list-style: none; padding: 0; margin: 12px 0 0; }
   .toc a { display: flex; gap: 10px; padding: 5px 0; font-size: 15px; color: var(--mute); text-decoration: none; }

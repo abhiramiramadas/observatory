@@ -16,26 +16,15 @@
     "constellation": "Body",
     "x": 0.62,
     "y": 0.26,
-    "mag": 0.8
-  },
-  {
-    "id": "001",
-    "slug": "who-gets-represented",
-    "title": "Who gets represented?",
-    "dek": "Delimitation, constituency size and the North–South question — and what Parliament decided this week.",
-    "field": "Politics · India",
-    "status": "investigating",
-    "started": "2026-11-28",
-    "updated": "2026-12-05",
-    "stats": {
-      "sources": 15,
-      "claims": 17,
-      "tools": 2
-    },
-    "constellation": "Representation",
-    "x": 0.3,
-    "y": 0.42,
-    "mag": 1.0
+    "mag": 0.8,
+    "spark": {
+      "date": "2026-12-14",
+      "where": "getting dressed",
+      "story": [
+        "I was changing my clothes and caught myself thinking how completely normal it feels to show my stomach, but not my upper body. And I didn't know why.",
+        "Nobody ever explained that rule to me. I'd just absorbed it. So I went looking for who decided it."
+      ]
+    }
   },
   {
     "id": "004",
@@ -54,6 +43,34 @@
     "constellation": "Mind",
     "x": 0.86,
     "y": 0.74,
-    "mag": 0.85
+    "mag": 0.85,
+    "spark": null
+  },
+  {
+    "id": "001",
+    "slug": "who-gets-represented",
+    "title": "Who gets represented?",
+    "dek": "Delimitation, constituency size and the North–South question — and what Parliament decided this week.",
+    "field": "Politics · India",
+    "status": "investigating",
+    "started": "2026-11-28",
+    "updated": "2026-12-05",
+    "stats": {
+      "sources": 15,
+      "claims": 17,
+      "tools": 2
+    },
+    "constellation": "Representation",
+    "x": 0.3,
+    "y": 0.42,
+    "mag": 1.0,
+    "spark": {
+      "date": "2026-11-28",
+      "where": "the office TV",
+      "story": [
+        "Delimitation was everywhere on the TV at my office. I kept hearing the word and realised I didn't actually know what it meant, or why everyone was arguing about it.",
+        "So I started reading, and this page is what I found."
+      ]
+    }
   }
 ]

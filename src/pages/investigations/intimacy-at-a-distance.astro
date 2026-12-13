@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import d from '../../data/parasocial.json';
 import inv from '../../data/investigations.json';
+import Spark from '../../components/Spark.astro';
 const meta = inv.find((i) => i.id === '004');
 const fmt = (s) => new Date(s + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const statuses = [
@@ -49,6 +50,7 @@ const mirror = [
       <section id="question" class="sec">
         <div class="meta sn">01 — The question</div>
         <p class="q">Why do we feel <span class="hl">close</span> to people who don't know we <span class="hl">exist</span>?</p>
+        <Spark spark={meta.spark} />
         <p class="read">This started as the first page of my research notebook. I wrote the question, wrote my guess (lonely people do this more), then went looking. The guess didn't survive, which is the point of writing it down first. Everything below is labelled by how sure I am.</p>
         <p class="read small"><a href="https://github.com/abhiramiramadas/observatory/blob/main/research/004-intimacy-at-a-distance.md" target="_blank" rel="noopener">Read the full research report →</a></p>
       </section>
@@ -220,6 +222,8 @@ const mirror = [
   .head .lede { margin: 22px 0 28px; }
   .facts { display: flex; flex-wrap: wrap; gap: 8px 26px; }
   .layout { display: grid; grid-template-columns: 200px 1fr; gap: 56px; }
+  .layout > article { min-width: 0; }
+  .q { overflow-wrap: anywhere; }
   .toc { position: sticky; top: 90px; align-self: start; padding-top: 72px; }
   .toc ol { list-style: none; padding: 0; margin: 12px 0 0; }
   .toc a { display: flex; gap: 10px; padding: 5px 0; font-size: 15px; color: var(--mute); text-decoration: none; }
