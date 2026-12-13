@@ -1,0 +1,74 @@
+{
+  "sources": [
+    { "id": "S1", "title": "Origin of clothing lice indicates early clothing use by anatomically modern humans in Africa (Molecular Biology and Evolution 28(1), 29–32)", "who": "Melissa A. Toups, Andrew Kitchen, Jessica E. Light & David L. Reed", "type": "Journal article · lice genetics", "date": "2011", "url": "https://doi.org/10.1093/molbev/msq234" },
+    { "id": "S2", "title": "Molecular evolution of Pediculus humanus and the origin of clothing (Current Biology 13, 1414–1417; erratum 14, 2309)", "who": "Ralf Kittler, Manfred Kayser & Mark Stoneking", "type": "Journal article · lice genetics", "date": "2003 · corrected 2004", "url": "https://doi.org/10.1016/S0960-9822(03)00507-4" },
+    { "id": "S3", "title": "Climate change and the invention of clothes, ch. 2 of Climate, Clothing, and Agriculture in Prehistory", "who": "Ian Gilligan", "type": "Book chapter · Cambridge University Press", "date": "2019", "url": "https://doi.org/10.1017/9781108555883.003" },
+    { "id": "S4", "title": "Genital cover. Dress or evolved bio-psychological impulse? In A Stone Age History of Clothing (Halle)", "who": "Wulf Schiefenhövel", "type": "Book chapter · summary read only", "date": "2025", "url": "https://doi.org/10.11588/propylaeum.1678.c24342" },
+    { "id": "S5", "title": "Disguises and the origins of clothing (Human Nature)", "who": "William Buckner", "type": "Journal article · 10 hunter-gatherer societies (HRAF)", "date": "2021", "url": "https://pubmed.ncbi.nlm.nih.gov/34643886/" },
+    { "id": "S6", "title": "The evolution of perennially enlarged breasts in women: a critical review and a novel hypothesis (Biological Reviews 96, 2794–2809)", "who": "Bogusław Pawłowski & Agnieszka Żelaźniewicz", "type": "Review", "date": "2021", "url": "https://doi.org/10.1111/brv.12778" },
+    { "id": "S7", "title": "Infant's thermal balance and the evolution of the human breast: a proof-of-concept study (Evolutionary Human Sciences 8, e3)", "who": "Tiina Kuvaja et al.", "type": "Journal article · experiment, n = 27", "date": "2026", "url": "https://doi.org/10.1017/ehs.2025.10024" },
+    { "id": "S8", "title": "Patterns of Sexual Behavior", "who": "Clellan S. Ford & Frank A. Beach", "type": "Book · 191 cultures (via Pawłowski 2021)", "date": "1951", "url": "https://en.wikipedia.org/wiki/Patterns_of_Sexual_Behavior" },
+    { "id": "S9", "title": "Nudity norms and breast arousal: a cross-generational study in Papua (Archives of Sexual Behavior 54, 1317–1323)", "who": "Michał M. Stefańczyk, Piotr Sorokowski, Craig Roberts & Agnieszka Żelaźniewicz", "type": "Journal article · 80 Dani men", "date": "2025", "url": "https://doi.org/10.1007/s10508-025-03122-5" },
+    { "id": "S10", "title": "Religions, women and discourse of modernity in colonial South India (Religions 13, 1225)", "who": "M. Christhu Doss", "type": "Journal article · archival history", "date": "2022", "url": "https://doi.org/10.3390/rel13121225" },
+    { "id": "S11", "title": "The breast-cloth controversy: caste consciousness and social change in southern Travancore (Indian Economic & Social History Review 5(2), 171–187)", "who": "Robert L. Hardgrave Jr.", "type": "Journal article · not yet read in full", "date": "1968", "url": "https://doi.org/10.1177/001946466800500205" },
+    { "id": "S12", "title": "The woman who cut off her breasts", "who": "Manu S. Pillai", "type": "Essay · popular history", "date": "2019", "url": "https://manuspillai.com/woman-breasts/" },
+    { "id": "S13", "title": "Pacific dress and missionaries (collection topic)", "who": "Te Papa Tongarewa, Museum of New Zealand", "type": "Museum collection", "date": "accessed 2026-12", "url": "https://collections.tepapa.govt.nz/topic/1103" },
+    { "id": "S14", "title": "Gallup Vault: men cleared for topless swimming, 1939", "who": "Gallup", "type": "Poll archive", "date": "1939 · posted 2017", "url": "https://news.gallup.com/vault/213596/gallup-vault-men-cleared-topless-swimming-1939.aspx" },
+    { "id": "S15", "title": "Free the Nipple–Fort Collins v. City of Fort Collins, No. 17-1103", "who": "US Court of Appeals, Tenth Circuit", "type": "Court opinion", "date": "2019-02-15", "url": "https://www.ca10.uscourts.gov/sites/ca10/files/opinions/010110126576.pdf" }
+  ],
+  "claims": [
+    { "id": "C1", "status": "verified", "text": "Regular clothing use began at least 83,000 and possibly 170,000 years ago, with modern humans in Africa, judging by when body lice split from head lice.", "note": "The 95% range is very wide: 29,000 to 691,000 years.", "src": ["S1"] },
+    { "id": "C2", "status": "verified", "text": "The first lice study put the date at about 72,000 years; after one chimpanzee-louse sequence turned out to be contamination, the authors corrected it to about 107,000.", "note": "The conclusion didn't change: clothing is a recent invention in human evolution.", "src": ["S2"] },
+    { "id": "C3", "status": "reported", "text": "Clothing started as protection from cold. Modesty and display are later motives that grew once clothing already existed.", "note": "Gilligan's argument, based on naked hunter-gatherers in warm places and clothing tools appearing as climates cooled.", "src": ["S3"] },
+    { "id": "C4", "status": "reported", "text": "Shame and modesty became strong only once complex, fitted clothing made being covered the normal state.", "src": ["S3"] },
+    { "id": "C5", "status": "verified", "text": "Genital covering is very widespread: in 9 of 10 hunter-gatherer societies in Yale's HRAF probability sample, clothing was used for modesty, including 5 of the 6 in warm climates.", "src": ["S5"] },
+    { "id": "C6", "status": "disputed", "text": "Genital covering comes from an evolved sense of sexual shame and is older than clothing.", "note": "Schiefenhövel argues this; Gilligan argues shame came after clothing. I've only read Schiefenhövel's summary.", "src": ["S4", "S3"] },
+    { "id": "C7", "status": "verified", "text": "Human breasts are unique among primates: they grow at puberty, years before any pregnancy, and stay enlarged. The extra size is mostly fat, not milk-producing tissue.", "src": ["S6"] },
+    { "id": "C8", "status": "reported", "text": "Breasts most likely appeared as a by-product of extra body fat and hormone changes in early Homo, more than 1.2 million years ago, and only later took on a sexual role.", "note": "A hypothesis from a review, not a tested result.", "src": ["S6"] },
+    { "id": "C9", "status": "verified", "text": "Going from 32 °C to 18 °C, nursing women's breast skin cooled by 2.5 °C, against 4.7 °C for non-nursing women and 4.3 °C for men.", "note": "27 people. It shows nursing breasts hold heat, not why breasts are enlarged before nursing.", "src": ["S7"] },
+    { "id": "C10", "status": "disputed", "text": "Men find breasts sexual in every culture.", "note": "In 1951, breasts were sexually important in only 13 of 191 societies. But in 2025, Dani men who grew up when toplessness was normal reported the same arousal as younger men who grew up with covering.", "src": ["S8", "S9"] },
+    { "id": "C11", "status": "verified", "text": "In 19th-century Travancore, Nadar and Ezhava women were forbidden to cover their upper bodies; the right was won in stages between 1812 and 1859, and even then not in the Nair style.", "src": ["S10", "S11"] },
+    { "id": "C12", "status": "verified", "text": "In Travancore, baring the body was a mark of respect: Brahmin men bared their chests before the gods, and Nair women removed their upper cloth before temple idols and higher castes.", "src": ["S10"] },
+    { "id": "C13", "status": "disputed", "text": "Lower-caste women paid a 'breast tax' set by breast size to be allowed to cover, and Nangeli cut off her breasts in protest.", "note": "Mulakkaram was the women's form of a caste poll tax (men paid talakkaram). Nangeli doesn't appear in official records. Contested on both sides.", "src": ["S12", "S10"] },
+    { "id": "C14", "status": "verified", "text": "Missionaries arriving in the Pacific from the late 1700s replaced loincloths and short skirts with long dresses such as the Mother Hubbard, built to cover as much skin as possible.", "src": ["S13"] },
+    { "id": "C15", "status": "verified", "text": "Male toplessness was banned on many US beaches until the late 1930s; by 1939 only about a third of Americans still called men's topless swimsuits indecent.", "src": ["S14"] },
+    { "id": "C16", "status": "verified", "text": "In 2019 a US appeals court ruled 2–1 that a city may not ban women, but not men, from going topless, while calling its own view the minority one.", "src": ["S15"] },
+    { "id": "C17", "status": "interpretation", "text": "The genitals are covered almost everywhere because every society regulates sex. The stomach was never tied to sex, rank or religion, so no rule grew around it.", "src": [] },
+    { "id": "C18", "status": "interpretation", "text": "Arousal isn't enough to explain covering. Dani women went topless for generations while men found breasts arousing. A rule to cover needs something extra: religion, rank, law or a colonial power.", "src": ["S9", "S10", "S13"] }
+  ],
+  "debate": {
+    "for": {
+      "title": "It's in our nature",
+      "points": [
+        "Genital covering is close to universal, including in warm climates where nobody needs clothes for warmth [S5].",
+        "Every society keeps sex private, and genital shame looks like the same emotion pointed at the body [S4].",
+        "Dani men who grew up surrounded by bare breasts still find breasts arousing, so covering didn't create the attraction [S9].",
+        "Rules change, but they always circle the same few body parts, which suggests a biological starting point."
+      ]
+    },
+    "against": {
+      "title": "It's culture all the way up",
+      "points": [
+        "Clothing began for warmth; shame appears only once people are covered all the time [S3].",
+        "Breasts were sexually important in only 13 of 191 cultures in one classic survey [S8].",
+        "In Travancore the rule ran the other way: lower-caste women were forbidden to cover, and covering was a privilege won by protest [S10].",
+        "Men's chests went from illegal to bare to normal on US beaches within one decade [S14]. Biology doesn't move that fast."
+      ]
+    },
+    "alternatives": [
+      "A biological core (genitals, sex in private) with culture deciding everything above the waist.",
+      "Covering is about rank first: who is allowed to cover, and who must show.",
+      "Colonial Christianity made one local code look universal in about 150 years.",
+      "Attraction and rules are separate questions; research that measures one can't settle the other."
+    ]
+  },
+  "changelog": [
+    { "date": "2026-12-14", "text": "My first guess was that some parts are hidden because they're 'sexual'. Travancore broke that: lower-caste women were forbidden to cover, so covering was a status privilege, not shame." },
+    { "date": "2026-12-14", "text": "Expected breast covering to be close to universal. It isn't: only 13 of 191 societies in Ford & Beach treated breasts as sexually important. But a 2025 Papua study says men's arousal doesn't depend on whether breasts are covered, so I'm holding both." },
+    { "date": "2026-12-14", "text": "Read the lice papers. Clothing is roughly 100,000 years old and probably began for warmth. The rules about which parts to cover came later, on top of an existing habit." }
+  ],
+  "predictions": [
+    { "text": "No US federal appeals court other than the Tenth Circuit strikes down a women-only topless ban by the end of 2028.", "confidence": 75, "resolves": "2028-12-31", "outcome": null },
+    { "text": "A larger replication of the breast-warming study (60+ participants) is published by the end of 2029.", "confidence": 35, "resolves": "2029-12-31", "outcome": null }
+  ]
+}

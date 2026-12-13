@@ -79,5 +79,32 @@
       "student": "Derrick, Gabriel & Hugenberg (2009) found people reach for favourite TV when belonging is threatened, and thinking about it buffers mood and self-esteem.",
       "deep": "It's a state-level effect shown in short experiments; it doesn't by itself say whether people who use surrogates a lot end up with fewer real ties."
     }
+  },
+  {
+    "slug": "complex-clothing", "term": "Complex clothing", "field": "Anthropology", "investigations": ["005"],
+    "related": ["genital-shame"],
+    "levels": {
+      "simple": "Clothes that are fitted and layered, so your body is covered all the time.",
+      "student": "Gilligan contrasts simple clothing (a loose cape or cloak) with complex clothing (tailored, multi-layer, enclosing). Eyed needles, about 40,000 years old, are its clearest trace.",
+      "deep": "Gilligan's claim is that shame and modesty only became strong once complex clothing made being covered the default state. That's why naked or cloak-wearing societies are his key evidence, and why the claim is disputed."
+    }
+  },
+  {
+    "slug": "genital-shame", "term": "Genital shame", "field": "Anthropology", "investigations": ["005"],
+    "related": ["complex-clothing"],
+    "levels": {
+      "simple": "The feeling, found almost everywhere, that the genitals should be covered and sex kept private.",
+      "student": "Schiefenhövel argues it's an evolved emotion, and that genital covering is older than clothing and has a different cause.",
+      "deep": "Covering isn't always hiding: New Guinea penis gourds can accentuate. So what's near-universal may be regulating how the genitals are shown, not concealment as such."
+    }
+  },
+  {
+    "slug": "breast-cloth-controversy", "term": "Breast-cloth controversy", "field": "History", "investigations": ["005"],
+    "related": ["genital-shame"],
+    "levels": {
+      "simple": "A fight in 19th-century Travancore over whether lower-caste women were allowed to cover their upper bodies.",
+      "student": "Also called the Channar revolt or Maru Marakkal Samaram. Between 1812 and 1859, Nadar women won the right to cover in stages, still not in the Nair style.",
+      "deep": "It shows covering working as a caste privilege. Missionaries framed it as Christian decency; Nadars wanted the same cloth as Nairs. The famous 'breast tax' was the women's form of a caste poll tax, and the Nangeli story is contested."
+    }
   }
 ]

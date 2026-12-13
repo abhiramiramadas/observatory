@@ -1,0 +1,365 @@
+---
+import Base from '../../layouts/Base.astro';
+import d from '../../data/covering.json';
+import inv from '../../data/investigations.json';
+const meta = inv.find((i) => i.id === '005');
+const fmt = (s) => new Date(s + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const statuses = [
+  ['verified', 'Checked against an official or primary source'],
+  ['reported', 'From a credible source, not yet independently confirmed'],
+  ['disputed', 'Sources or evidence disagree'],
+  ['computed', 'My own calculation from cited data'],
+  ['interpretation', 'My opinion — argue with it'],
+];
+const counts = Object.fromEntries(statuses.map(([s]) => [s, d.claims.filter((c) => c.status === s).length]));
+const toc = [
+  ['question', 'The question'], ['deep', 'Deep time to now'], ['layers', 'Three layers'], ['breasts', 'The breast puzzle'],
+  ['travancore', 'Travancore'], ['compare', 'Who covers what'], ['claims', 'Claims ledger'], ['debate', 'The debate'], ['understanding', 'My understanding'], ['sources', 'Sources'],
+];
+// Rules by place and time. c = covered by rule, f = forbidden to cover, o = your choice, b = bare, no rule
+const cases = [
+  { id: 'aus', label: 'Aboriginal Australia, before 1788', chest: 'b', belly: 'b', gen: 'b', note: 'Often fully naked. Kangaroo or possum cloaks existed for cold, but people often went without them.', src: 'S3' },
+  { id: 'png', label: 'New Guinea highlands, men', chest: 'b', belly: 'b', gen: 'c', note: 'A penis gourd covers the genitals, and can also make them stand out. Covering is not the same as hiding.', src: 'S4' },
+  { id: 'nair', label: 'Travancore 1820s, Nair woman', chest: 'o', belly: 'b', gen: 'c', note: 'May wear an upper cloth as a mark of rank, but removes it before temple idols and higher castes.', src: 'S10' },
+  { id: 'nadar', label: 'Travancore 1820s, Nadar woman', chest: 'f', belly: 'b', gen: 'c', note: 'Forbidden to cover the upper body. Women who did were attacked in markets; riots followed in 1822 and 1858.', src: 'S10' },
+  { id: 'nadar59', label: 'Travancore after 1859, Nadar woman', chest: 'o', belly: 'b', gen: 'c', note: 'May cover after the July 1859 proclamation, but not in the Nair style.', src: 'S10' },
+  { id: 'pac', label: 'Pacific islands, after missionaries', chest: 'c', belly: 'c', gen: 'c', note: 'Loincloths and short skirts replaced by the Mother Hubbard: long sleeves, high neck, as little skin as possible.', src: 'S13' },
+  { id: 'us30', label: 'US beach 1930, man', chest: 'c', belly: 'c', gen: 'c', note: 'Going shirtless could get a man fined or arrested, even on the beach.', src: 'S14' },
+  { id: 'us40', label: 'US beach 1940, man', chest: 'o', belly: 'o', gen: 'c', note: 'Bans fell in the late 1930s. By 1939 only about a third of Americans called it indecent.', src: 'S14' },
+  { id: 'fc', label: 'Fort Collins 2019, woman', chest: 'o', belly: 'o', gen: 'c', note: 'A federal appeals court struck down the women-only topless ban. Most other US courts have upheld similar bans.', src: 'S15' },
+];
+const rule = { c: ['Covered by rule', 'r-c'], f: ['Forbidden to cover', 'r-f'], o: ['Your choice', 'r-o'], b: ['Bare, no rule', 'r-b'] };
+---
+<Base title={meta.title} description={meta.dek}>
+  <header class="wrap head">
+    <div class="meta kicker"><span class="n">Investigation {meta.id}</span><span>{meta.field}</span><span class={`pill s-${meta.status}`}><i></i>{meta.status}</span></div>
+    <h1>Why we cover <em>what we cover</em></h1>
+    <p class="lede read">{meta.dek}</p>
+    <div class="meta facts">
+      <span>Opened <b>{fmt(meta.started)}</b></span>
+      <span>Last observation <b>{fmt(meta.updated)}</b></span>
+      <span><b>{d.sources.length}</b> sources</span>
+      <span><b>{d.claims.length}</b> claims</span>
+      <span><b>1</b> comparison tool</span>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <aside class="toc">
+      <div class="meta">Contents</div>
+      <ol>{toc.map(([id, l], k) => <li><a href={`#${id}`}><span>{String(k + 1).padStart(2, '0')}</span>{l}</a></li>)}</ol>
+    </aside>
+
+    <article>
+      <section id="question" class="sec">
+        <div class="meta sn">01 — The question</div>
+        <p class="q">Why do we hide <span class="hl">breasts</span> and genitals, but not the <span class="hl">stomach</span>?</p>
+        <p class="read">Another notebook question. My guess before reading: some parts are hidden because they're sexual, and that's just how people are. It half survived. The genitals really are covered almost everywhere. Everything above the waist turned out to depend on who you were and where you lived, and in my own state it once ran the opposite way.</p>
+        <p class="read small"><a href="https://github.com/abhiramiramadas/observatory/blob/main/research/005-why-we-cover.md" target="_blank" rel="noopener">Read the full research notes →</a></p>
+      </section>
+
+      <section id="deep" class="sec">
+        <div class="meta sn">02 — Deep time to now <span class="asof">as of 14 Dec 2026</span></div>
+        <ol class="timeline">
+          <li><span class="meta">~170,000 ya</span><p><b>Clothing becomes regular</b>, at least 83,000 and possibly 170,000 years ago, judging by when body lice split from head lice. Likely during an ice age, in Africa. <a class="sref" href="#S1">[S1]</a> <a class="sref" href="#S2">[S2]</a></p></li>
+          <li><span class="meta">~40,000 ya</span><p><b>Eyed needles</b> appear: fitted, layered clothing. Gilligan argues this is when being covered becomes the normal state, and shame follows. <a class="sref" href="#S3">[S3]</a></p></li>
+          <li><span class="meta">1812–1859</span><p><b>Travancore's breast-cloth struggle.</b> Lower-caste women fight for the right to cover their upper bodies. <a class="sref" href="#S10">[S10]</a></p></li>
+          <li><span class="meta">1800s</span><p><b>Missionaries in the Pacific</b> hand out the Mother Hubbard, a Victorian gown built to cover as much skin as possible. <a class="sref" href="#S13">[S13]</a></p></li>
+          <li><span class="meta">Late 1930s</span><p><b>US men win the right</b> to go shirtless on beaches. <a class="sref" href="#S14">[S14]</a></p></li>
+          <li class="now"><span class="meta">2019</span><p><b>A US appeals court</b> strikes down a women-only topless ban. Most other courts disagree. The line is still moving. <a class="sref" href="#S15">[S15]</a></p></li>
+        </ol>
+      </section>
+
+      <section id="layers" class="sec">
+        <div class="meta sn">03 — Three layers</div>
+        <p class="read">Nobody decided which parts to hide in one go. Three different things stack up:</p>
+        <div class="levers three">
+          <div class="card lever">
+            <div class="meta">Layer 1 · warmth</div>
+            <h3>Clothes came first</h3>
+            <p>A practical habit, for cold. Modesty grew on top of clothing that already existed. <a class="sref" href="#S3">[S3]</a></p>
+            <div class="lv-state"><span class="pill s-reported"><i></i>leading view</span></div>
+          </div>
+          <div class="card lever">
+            <div class="meta">Layer 2 · sex</div>
+            <h3>Genitals, nearly everywhere</h3>
+            <p>9 of 10 hunter-gatherer societies used clothing for modesty, even in warm places. Every society regulates sex. <a class="sref" href="#S5">[S5]</a></p>
+            <div class="lv-state"><span class="pill s-verified"><i></i>near-universal</span></div>
+          </div>
+          <div class="card lever">
+            <div class="meta">Layer 3 · rank, religion, law</div>
+            <h3>Everything above the waist</h3>
+            <p>Caste, missionaries and courts decide this part, and they have pointed in opposite directions. <a class="sref" href="#S10">[S10]</a> <a class="sref" href="#S13">[S13]</a></p>
+            <div class="lv-state"><span class="pill s-disputed"><i></i>varies</span></div>
+          </div>
+        </div>
+        <p class="read muted small">So the stomach was never "chosen" as public. It just never got tied to sex, rank or religion, so no rule grew around it (an <span class="s-interpretation">interpretation</span>).</p>
+      </section>
+
+      <section id="breasts" class="sec">
+        <div class="meta sn">04 — The breast puzzle</div>
+        <h2>Two good studies, two different answers</h2>
+        <div class="levers">
+          <div class="card lever">
+            <div class="meta">Survey · 191 cultures, 1951</div>
+            <h3>Mostly learned</h3>
+            <p>Breasts were sexually important to men in only 13 of 191 societies, and only 9 of those preferred large ones. <a class="sref" href="#S8">[S8]</a></p>
+          </div>
+          <div class="card lever">
+            <div class="meta">Field study · Papua, 2025</div>
+            <h3>Mostly built in</h3>
+            <p>Dani men who grew up when toplessness was normal reported the same arousal as younger men raised with covering. 80 men. <a class="sref" href="#S9">[S9]</a></p>
+          </div>
+        </div>
+        <p class="read">My reading (an <span class="s-interpretation">interpretation</span>): even if attraction is partly built in, it doesn't produce a rule to cover. Dani women went topless for generations <em>while</em> men found breasts arousing. A rule needs something extra.</p>
+        <p class="read">And why do women have permanent breasts at all? No other primate does. The best current review finds no strong evidence they evolved <em>for</em> anything. Its proposal: they came along with extra body fat and hormone changes in early <i>Homo</i>, more than 1.2 million years ago, and a sexual role came later <a class="sref" href="#S6">[S6]</a>. A newer idea, that they keep babies warm, has one small experiment behind it:</p>
+        <div class="tiles3">
+          <div><div class="meta">Nursing women</div><div class="tn">−2.5 °C</div><div class="meta">breast skin, 32→18 °C</div></div>
+          <div><div class="meta">Non-nursing women</div><div class="tn">−4.7 °C</div><div class="meta">same test</div></div>
+          <div><div class="meta">Men</div><div class="tn">−4.3 °C</div><div class="meta">same test</div></div>
+        </div>
+        <p class="read muted small">27 people in total. It shows nursing breasts hold heat, not why breasts are enlarged years before nursing <a class="sref" href="#S7">[S7]</a>.</p>
+      </section>
+
+      <section id="travancore" class="sec">
+        <div class="meta sn">05 — Travancore, where it ran backwards</div>
+        <h2>Covering was a privilege you had to win</h2>
+        <p class="read">In 19th-century Travancore, baring the body was a sign of respect. Brahmin men bared their chests before the gods. Nair women could wear an upper cloth, but took it off before temple idols and higher castes. Nadar and Ezhava women were forbidden to cover at all <a class="sref" href="#S10">[S10]</a>.</p>
+        <ol class="timeline">
+          <li><span class="meta">1812</span><p>Under British Resident Munro, an order lets women who convert to Christianity cover their upper bodies.</p></li>
+          <li><span class="meta">1814</span><p>Travancore allows converts a short jacket, like Syrian Christian and Mappila Muslim women wear, but not the Nair cloth.</p></li>
+          <li><span class="meta">1822 · 1829</span><p>Riots in Kalkulam. A new proclamation forbids Nadar women to copy Nair dress.</p></li>
+          <li><span class="meta">1858</span><p>Queen Victoria promises religious neutrality. Nairs read it as backing for tradition, and violence breaks out again.</p></li>
+          <li class="now"><span class="meta">Jul 1859</span><p>Under pressure from Madras, Travancore lets all Nadar women cover, Hindu or Christian, but still not in the Nair style. <a class="sref" href="#S10">[S10]</a> <a class="sref" href="#S11">[S11]</a></p></li>
+        </ol>
+        <p class="read">The women wanted the <em>same</em> cloth and the <em>same</em> status as Nair women, not just any covering. And the famous "breast tax"? <i>Mulakkaram</i> was the women's form of a caste poll tax; men paid <i>talakkaram</i>, a head tax. It wasn't set by breast size, and Nangeli doesn't appear in official records <a class="sref" href="#S12">[S12]</a>. That part is still argued over. The revolt itself is well documented.</p>
+      </section>
+
+      <section id="compare" class="sec">
+        <div class="meta sn">06 — Who covers what</div>
+        <h2>Same body, different rules</h2>
+        <p class="read">Pick a place and time. Each row shows what the rule was for that part of the body.</p>
+        <div class="card cmp">
+          <div class="cases" role="group" aria-label="Choose a place and time">
+            {cases.map((c, k) => <button class="btn" data-case={c.id} aria-pressed={k === 3 ? 'true' : 'false'}>{c.label}</button>)}
+          </div>
+          {cases.map((c, k) => (
+            <div class="cpanel" data-cpanel={c.id} hidden={k !== 3}>
+              {[['Chest', c.chest], ['Stomach', c.belly], ['Genitals', c.gen]].map(([part, r]) => (
+                <div class="zone"><span class="meta">{part}</span><span class={`rule ${rule[r][1]}`}>{rule[r][0]}</span></div>
+              ))}
+              <p class="cnote">{c.note} <a class="sref" href={`#${c.src}`}>[{c.src}]</a></p>
+            </div>
+          ))}
+          <div class="legend meta">{Object.values(rule).map(([l, cl]) => <span><i class={`dot ${cl}`}></i>{l}</span>)}</div>
+        </div>
+        <p class="read muted small">The genitals row barely changes. The chest row changes the most, and Travancore 1820s is the only case where the rule was to <em>not</em> cover.</p>
+      </section>
+
+      <section id="claims" class="sec">
+        <div class="meta sn">07 — Claims ledger</div>
+        <h2>What I'm claiming, and how sure</h2>
+        <div class="filters" role="group" aria-label="Filter claims">
+          <button class="btn" data-f="all" aria-pressed="true">All {d.claims.length}</button>
+          {statuses.filter(([s]) => counts[s] > 0).map(([s]) => <button class="btn" data-f={s} aria-pressed="false"><span class={`s-${s}`}>●</span> {s} {counts[s]}</button>)}
+        </div>
+        <ol class="claims">
+          {d.claims.map((c) => (
+            <li data-status={c.status}>
+              <span class="meta cid">{c.id}</span>
+              <div>
+                <p>{c.text}</p>
+                {c.note && <p class="note">{c.note}</p>}
+                <div class="cmeta">
+                  <span class={`pill s-${c.status}`}><i></i>{c.status}</span>
+                  {c.src.map((s) => <a class="meta" href={`#${s}`}>[{s}]</a>)}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <dl class="key">{statuses.map(([s, l]) => <div><dt class={`s-${s}`}>● {s}</dt><dd>{l}</dd></div>)}</dl>
+      </section>
+
+      <section id="debate" class="sec">
+        <div class="meta sn">08 — The debate</div>
+        <h2>The strongest case on each side</h2>
+        <p class="read">I've tried to write each side the way its best advocates would. Toggle between them.</p>
+        <div class="toggle" role="tablist">
+          <button class="btn" role="tab" data-side="for" aria-pressed="true">{d.debate.for.title}</button>
+          <button class="btn" role="tab" data-side="against" aria-pressed="false">{d.debate.against.title}</button>
+        </div>
+        {['for', 'against'].map((k) => (
+          <div class="side-panel" data-panel={k} hidden={k !== 'for'}>
+            <ol>{d.debate[k].points.map((p) => <li>{p}</li>)}</ol>
+          </div>
+        ))}
+        <h3 class="alt-h">Ways out that people have proposed</h3>
+        <ul class="alts">{d.debate.alternatives.map((a, k) => <li><span class="meta">{String.fromCharCode(65 + k)}</span>{a}</li>)}</ul>
+      </section>
+
+      <section id="understanding" class="sec">
+        <div class="meta sn">09 — My understanding</div>
+        <div class="two">
+          <div>
+            <h3>Belief changelog</h3>
+            <ol class="log">{d.changelog.map((e) => <li><span class="meta">{fmt(e.date)}</span><p>{e.text}</p></li>)}</ol>
+          </div>
+          <div>
+            <h3>Predictions</h3>
+            <p class="muted small">Written down so I can be checked. Resolved ones feed a calibration score.</p>
+            <ul class="preds">
+              {d.predictions.map((p) => (
+                <li class="card">
+                  <p>{p.text}</p>
+                  <div class="pbar"><span style={`width:${p.confidence}%`}></span></div>
+                  <div class="meta prow"><span><b>{p.confidence}%</b> confident</span><span>Resolves {fmt(p.resolves)}</span><span class={p.outcome === null ? 's-open' : p.outcome ? 's-answered' : 's-disputed'}>{p.outcome === null ? 'pending' : p.outcome ? 'right' : 'wrong'}</span></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="sources" class="sec">
+        <div class="meta sn">10 — Sources</div>
+        <ol class="sources">
+          {d.sources.map((s) => (
+            <li id={s.id}>
+              <span class="meta sid">{s.id}</span>
+              <div><a href={s.url} rel="noopener" target="_blank">{s.title}</a><div class="meta">{s.who} · {s.type} · {s.date}</div></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .head { padding-top: 72px; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
+  .head h1 em { color: var(--amber); }
+  .head .lede { margin: 22px 0 28px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+  .layout { display: grid; grid-template-columns: 200px 1fr; gap: 56px; }
+  .layout > article { min-width: 0; }
+  .toc { position: sticky; top: 90px; align-self: start; padding-top: 72px; }
+  .toc ol { list-style: none; padding: 0; margin: 12px 0 0; }
+  .toc a { display: flex; gap: 10px; padding: 5px 0; font-size: 15px; color: var(--mute); text-decoration: none; }
+  .toc a span { font-family: var(--mono); font-size: 11px; color: var(--dim); padding-top: 3px; }
+  .toc a:hover, .toc a.on { color: var(--star); }
+  .toc a.on span { color: var(--amber); }
+  @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } .toc { display: none; } }
+
+  .sec { padding-top: 80px; scroll-margin-top: 70px; }
+  .sn { color: var(--amber); margin-bottom: 16px; }
+  .asof { color: var(--mute); margin-left: 10px; }
+  .sec h2 { margin-bottom: 16px; }
+  .small { font-size: 16px; }
+  .q { font-family: var(--serif); font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; margin: 0 0 24px; }
+  .hl { color: var(--amber); }
+
+  .timeline { list-style: none; padding: 0; margin: 0 0 8px; border-left: 1px solid var(--line-2); }
+  .timeline li { position: relative; padding: 0 0 22px 28px; display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
+  .timeline li::before { content: ''; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--star-2); }
+  .timeline li.now::before { background: var(--amber); box-shadow: 0 0 0 5px var(--amber-soft); }
+  .timeline p { margin: 0; font-size: 17.5px; }
+  .timeline .meta { padding-top: 3px; }
+  @media (max-width: 600px) { .timeline li { grid-template-columns: 1fr; gap: 2px; } }
+
+  .levers { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 0; }
+  .levers.three { grid-template-columns: repeat(3, 1fr); }
+  .lever { padding: 24px; }
+  .lever h3 { margin: 10px 0 10px; }
+  .lever p { margin: 0 0 16px; font-size: 17px; color: var(--star-2); }
+  @media (max-width: 900px) { .levers.three { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) { .levers { grid-template-columns: 1fr; } }
+
+  .cmp { padding: 22px 24px; }
+  .cases { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .cases .btn { font-size: 13px; }
+  .zone { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .rule { display: inline-block; padding: 6px 12px; border-radius: 6px; font-size: 15.5px; border: 1px solid var(--line-2); width: max-content; }
+  .r-c { background: var(--amber-soft); border-color: var(--amber); color: var(--star); }
+  .r-f { background: rgba(240, 100, 100, .14); border-color: #e06c6c; color: var(--star); }
+  .r-o { background: rgba(110, 190, 220, .12); border-color: var(--cyan); color: var(--star); }
+  .r-b { color: var(--mute); }
+  .cnote { margin: 16px 0 6px; font-size: 16.5px; color: var(--star-2); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--line-2); display: inline-block; }
+  .dot.r-c { background: var(--amber); } .dot.r-f { background: #e06c6c; } .dot.r-o { background: var(--cyan); }
+
+  .claims { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .claims li { display: grid; grid-template-columns: 54px 1fr; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .claims li[hidden] { display: none; }
+  .claims p { margin: 0; font-size: 18px; }
+  .claims .note { margin-top: 8px; font-size: 15.5px; color: var(--mute); border-left: 2px solid var(--line-2); padding-left: 12px; }
+  .cid { padding-top: 4px; }
+  .cmeta { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  .cmeta a { text-decoration: none; color: var(--cyan); }
+  .key { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 26px 0 0; }
+  .key dt { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; }
+  .key dd { margin: 4px 0 0; font-size: 14.5px; color: var(--mute); }
+
+  .side-panel ol { padding-left: 22px; margin: 8px 0 0; }
+  .side-panel li { margin-bottom: 14px; padding-left: 6px; }
+  .side-panel li::marker { font-family: var(--mono); color: var(--amber); font-size: 13px; }
+  .alt-h { margin: 40px 0 14px; font-size: 26px; }
+  .alts { list-style: none; padding: 0; margin: 0; }
+  .alts li { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 17.5px; }
+  .alts .meta { color: var(--amber); padding-top: 3px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+  .two h3 { margin-bottom: 14px; }
+  .log { list-style: none; padding: 0; margin: 0; }
+  .log li { padding: 14px 0; border-top: 1px solid var(--line); }
+  .log p { margin: 6px 0 0; font-size: 16.5px; color: var(--star-2); }
+  .preds { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 12px; }
+  .preds li { padding: 18px; }
+  .preds p { margin: 0 0 14px; font-size: 17px; }
+  .pbar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .pbar span { display: block; height: 100%; background: var(--amber); }
+  .prow { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+
+  .sources { list-style: none; padding: 0; margin: 0; }
+  .sources li { display: grid; grid-template-columns: 54px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); scroll-margin-top: 80px; font-size: 17px; }
+  .sources li:target { background: var(--amber-soft); }
+  .sources a { overflow-wrap: anywhere; }
+  .sid { color: var(--cyan); padding-top: 4px; }
+
+  .tiles3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 22px 0; }
+  .tiles3 > div { background: var(--ink-2); padding: 16px; }
+  .tn { font-family: var(--serif); font-size: 38px; line-height: 1.1; }
+  @media (max-width: 600px) { .tiles3 { grid-template-columns: 1fr; } }
+  .sref { color: var(--cyan); text-decoration: none; margin-left: 2px; font-family: var(--mono); font-size: 12px; }
+</style>
+
+<script>
+  // ---------- comparison tool ----------
+  document.querySelectorAll('[data-case]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-case]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('[data-cpanel]').forEach((p) => { p.hidden = p.dataset.cpanel !== b.dataset.case; });
+  }));
+
+  // ---------- claims filter ----------
+  document.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.f;
+    document.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('.claims li').forEach((li) => { li.hidden = f !== 'all' && li.dataset.status !== f; });
+  }));
+
+  // ---------- debate toggle ----------
+  document.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-side]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== b.dataset.side; });
+  }));
+
+  // ---------- toc highlight ----------
+  const links = [...document.querySelectorAll('.toc a')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('.sec').forEach((s) => io.observe(s));
+</script>

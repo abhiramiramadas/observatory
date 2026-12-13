@@ -1,5 +1,24 @@
 [
   {
+    "id": "005",
+    "slug": "why-we-cover",
+    "title": "Why we cover what we cover",
+    "dek": "Why breasts and genitals but not the stomach — from 170,000-year-old lice to a revolt in Travancore.",
+    "field": "Anthropology · History",
+    "status": "investigating",
+    "started": "2026-12-14",
+    "updated": "2026-12-14",
+    "stats": {
+      "sources": 15,
+      "claims": 18,
+      "tools": 1
+    },
+    "constellation": "Body",
+    "x": 0.62,
+    "y": 0.26,
+    "mag": 0.8
+  },
+  {
     "id": "001",
     "slug": "who-gets-represented",
     "title": "Who gets represented?",
