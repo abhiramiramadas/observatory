@@ -1,4 +1,4 @@
-# The Observatory
+# Pool of Curiosity
 
 **An observation log of things I'm trying to understand.**
 

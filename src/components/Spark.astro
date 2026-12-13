@@ -5,7 +5,7 @@ const fmt = (s) => new Date(s + 'T00:00:00').toLocaleDateString('en-GB', { day: 
 ---
 {spark && (
   <aside class="spark card">
-    <div class="meta"><span class="sp-dot"></span>How this started{spark.where && <span class="sp-where">{' · '}{spark.where}</span>}{spark.date && <span class="sp-where">{' · '}{fmt(spark.date)}</span>}</div>
+    <div class="meta"><span class="sp-dot"></span>How this started{spark.where && <span class="sp-where">{`,\u00a0${spark.where}`}</span>}{spark.date && <span class="sp-where">{`,\u00a0${fmt(spark.date)}`}</span>}</div>
     {spark.story.map((p) => <p>{p}</p>)}
   </aside>
 )}

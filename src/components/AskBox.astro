@@ -1,0 +1,60 @@
+---
+// Private question box. Sends to Abhi's email through Formspree (same form as the koi portfolio).
+const { title = 'Drop a question in the pool', sub = 'Something you\'re curious about, a source I missed, or a correction. It goes straight to my inbox.', compact = false } = Astro.props;
+---
+<div class:list={['askcard', { compact }]}>
+  {title && <h2>{title}</h2>}
+  {sub && <p class="sub">{sub}</p>}
+  <form class="askbox" data-ask>
+    <label class="sr" for="askq">Your question</label>
+    <input id="askq" name="question" maxlength="500" required placeholder="Why do we yawn when others yawn?" autocomplete="off" />
+    <button type="submit">Send</button>
+  </form>
+  <details class="more">
+    <summary>Add your email if you'd like a reply</summary>
+    <input class="mail" type="email" name="email" form="" placeholder="you@example.com" aria-label="Your email (optional)" />
+  </details>
+  <p class="status" role="status" aria-live="polite"></p>
+</div>
+
+<style>
+  .askcard { width: min(580px, 100%); text-align: center; color: #f4f9fa; }
+  .askcard h2 { color: #fff; text-shadow: 0 2px 24px #0007; font-size: clamp(32px, 5vw, 52px); }
+  .sub { margin: 10px auto 20px; color: #d8eef3; text-shadow: 0 1px 10px #0008; max-width: 460px; font-size: 18px; }
+  .askbox { display: flex; gap: 8px; background: #ffffffeb; border-radius: 999px; padding: 6px 6px 6px 22px; box-shadow: 0 10px 30px #0003; }
+  .askbox input { flex: 1; min-width: 0; border: 0; background: none; font: 17px var(--body); color: var(--star); outline: none; }
+  .askbox button { min-height: 46px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--star); color: #fff; font: 600 16px var(--body); cursor: pointer; }
+  .askbox button:hover { background: var(--amber); }
+  .askbox:focus-within { box-shadow: 0 0 0 3px var(--lane), 0 10px 30px #0003; }
+  .more { margin-top: 12px; font-size: 15px; color: #d8eef3; text-shadow: 0 1px 8px #0008; }
+  .more summary { cursor: pointer; }
+  .mail { margin-top: 8px; width: min(320px, 100%); border: 0; border-radius: 999px; padding: 10px 18px; font: 16px var(--body); color: var(--star); }
+  .status { min-height: 1.5em; margin: 12px 0 0; font-size: 16px; color: #fff; text-shadow: 0 1px 8px #0009; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 480px) { .askbox { flex-direction: column; border-radius: 22px; padding: 10px; } .askbox input { padding: 8px 10px; } }
+</style>
+
+<script>
+  const FORMSPREE_ID = 'xdezodjb';
+  document.querySelectorAll<HTMLFormElement>('form[data-ask]').forEach((f) => {
+    const card = f.closest('.askcard')!;
+    const status = card.querySelector('.status')!;
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const q = (f.querySelector('input[name=question]') as HTMLInputElement).value.trim();
+      const email = (card.querySelector('.mail') as HTMLInputElement).value.trim();
+      if (!q) return;
+      status.textContent = 'Sending…';
+      const pool = document.querySelector('canvas.poolc') as any;
+      pool?.ripple?.(true);
+      try {
+        const r = await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ question: q, email: email || undefined, page: location.pathname, _subject: 'Pool of Curiosity: new question' }),
+        });
+        status.textContent = r.ok ? 'Sent. It\'s in the pool now, and I\'ll read it.' : 'That didn\'t send. Check your connection and try again.';
+        if (r.ok) f.reset();
+      } catch { status.textContent = 'That didn\'t send. Check your connection and try again.'; }
+    });
+  });
+</script>

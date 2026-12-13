@@ -1,138 +1,121 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import StarChart from '../components/StarChart.astro';
+import PoolHero from '../components/PoolHero.astro';
+import AskBox from '../components/AskBox.astro';
 import investigations from '../data/investigations.json';
 import questions from '../data/questions.json';
 import errata from '../data/errata.json';
-import concepts from '../data/concepts.json';
-import del from '../data/delimitation.json';
-import para from '../data/parasocial.json';
-import cov from '../data/covering.json';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p) => base + p;
-const open = questions.filter((q) => q.status === 'open' || q.status === 'investigating');
-const fmt = (d) => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+
+const notes = await getCollection('notes', ({ data }) => !data.draft);
+const posts = [
+  ...investigations.filter((i) => i.slug).map((i) => ({
+    kind: 'Deep dive', date: new Date(i.started + 'T00:00:00'), title: i.title, dek: i.dek, spark: i.spark,
+    href: u(`/investigations/${i.slug}/`), extra: `${i.stats.sources} sources, ${i.stats.claims} claims`, field: i.field,
+  })),
+  ...notes.map((n) => ({
+    kind: 'Note', date: n.data.date, title: n.data.title, dek: n.data.dek, spark: n.data.spark,
+    href: u(`/notes/${n.id}/`), extra: 'Short read', field: '',
+  })),
+].sort((a, b) => b.date - a.date);
+
+const open = questions.filter((q) => q.status === 'open');
 const latest = errata[0];
-const stats = [
-  [investigations.length, 'Investigations'],
-  [del.sources.length + para.sources.length + cov.sources.length, 'Sources read'],
-  [del.claims.length + para.claims.length + cov.claims.length, 'Claims tracked'],
-  [concepts.length, 'Concepts'],
-  [open.length, 'Open questions'],
-];
+const day = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const yr = (d) => d.getFullYear();
 ---
 <Base active="/">
-  <section class="hero">
-    <StarChart />
-    <div class="hero-text wrap">
-      <div class="meta kicker"><span class="n">Vol. 01</span><span>Observation log · since Nov 2026</span></div>
-      <h1>Things I am trying <em>to understand.</em></h1>
-      <p class="lede">An independent research archive. Politics, technology, science, systems — and the occasional rabbit hole. Every star is something I'm investigating; every faint line is a concept connecting them.</p>
-    </div>
+  <section class="wrap hero">
+    <PoolHero>
+      <div class="hero-in">
+        <h1>Pool of Curiosity</h1>
+        <p class="tag">Questions I fall into, and what I find at the bottom.</p>
+        <AskBox title="" sub="" compact />
+        <p class="hint">Ask me anything. Questions go to my inbox, and the good ones become posts.</p>
+      </div>
+    </PoolHero>
   </section>
 
-  <section class="wrap stats">
-    {stats.map(([n, l]) => (<div><div class="num">{n}</div><div class="meta">{l}</div></div>))}
-  </section>
-
-  <section class="wrap section">
-    <div class="section-head">
-      <h2>Investigations</h2>
-      <span class="meta">Sorted by last observation</span>
+  <section class="wrap feed-wrap">
+    <div class="feed-head">
+      <h2>Posts</h2>
+      <p class="muted">{posts.length} so far. Deep dives take a few days; notes are quick.</p>
     </div>
-    <ol class="inv-list">
-      {investigations.map((i) => (
-        <li class:list={['inv', { queued: !i.slug }]}>
-          <a href={i.slug ? u(`/investigations/${i.slug}`) : undefined}>
-            <span class="meta id">{i.id}</span>
-            <span class="body">
-              <span class="meta">{i.field}</span>
-              <span class="t">{i.title}</span>
-              <span class="d">{i.dek}</span>
-              {i.spark && <span class="sp"><b>How it started{i.spark.where ? ` · ${i.spark.where}` : ''}</b>{i.spark.story[0]}</span>}
-            </span>
-            <span class="side">
-              <span class={`pill s-${i.status}`}><i></i>{i.status}</span>
-              {i.slug ? (
-                <span class="meta">{i.stats.sources} sources · {i.stats.claims} claims · {i.stats.tools} tools</span>
-              ) : <span class="meta">Not started</span>}
-              {i.updated && <span class="meta">Updated {fmt(i.updated)}</span>}
-            </span>
+    <ol class="feed">
+      {posts.map((p) => (
+        <li>
+          <hr class="lane" />
+          <a class="post" href={p.href}>
+            <time class="when" datetime={p.date.toISOString().slice(0, 10)}><span>{day(p.date)}</span><span class="y">{yr(p.date)}</span></time>
+            <div class="what">
+              <p class="kind"><span class:list={['k', { deep: p.kind === 'Deep dive' }]}>{p.kind}</span>{p.field && <span>{p.field}</span>}<span>{p.extra}</span></p>
+              <h3 class="t">{p.title}</h3>
+              <p class="d">{p.dek}</p>
+              {p.spark && (
+                <blockquote class="sp">
+                  <span>How it started{p.spark.where ? `, ${p.spark.where}` : ''}</span>
+                  {p.spark.story[0]}
+                </blockquote>
+              )}
+            </div>
           </a>
         </li>
       ))}
     </ol>
   </section>
 
-  <section class="wrap section two">
+  <section class="wrap side">
     <div>
-      <div class="section-head"><h3>Open questions</h3><a class="meta" href={u('/questions')}>All questions →</a></div>
-      <ul class="qs">
-        {open.slice(0, 4).map((q) => (
-          <li><span class={`pill s-${q.status}`}><i></i>{q.status}</span><p>{q.q}</p></li>
-        ))}
-      </ul>
+      <h3>Still in the pool</h3>
+      <p class="muted small">Questions I haven't answered yet. <a href={u('/questions')}>All of them</a></p>
+      <ul class="qs">{open.slice(0, 5).map((q) => <li>{q.q}</li>)}</ul>
     </div>
     <div>
-      <div class="section-head"><h3>Latest correction</h3><a class="meta" href={u('/errata')}>What I got wrong →</a></div>
+      <h3>Latest correction</h3>
+      <p class="muted small">When I get something wrong, it stays on the record. <a href={u('/errata')}>All corrections</a></p>
       <div class="card errata">
-        <div class="meta">{fmt(latest.date)} · Investigation {latest.inv}</div>
-        <span class="meta">I thought</span><p class="before">{latest.before}</p>
-        <span class="meta lbl2">Now I think</span><p class="after">{latest.after}</p>
+        <p class="lbl">I thought</p><p class="before">{latest.before}</p>
+        <p class="lbl">Now I think</p><p class="after">{latest.after}</p>
       </div>
     </div>
-  </section>
-
-  <section class="wrap section manifesto">
-    <p class="meta">How this works</p>
-    <p class="big">Source → Extract → Understand → <em>Create</em> → Archive.</p>
-    <p class="muted read">I don't summarise things here. I take one question, read the sources, separate what's verified from what's claimed from what I think, and build something you can poke at. When I'm wrong, the correction stays on the record. <a href={u('/method')}>Read the method →</a></p>
   </section>
 </Base>
 
 <style>
-  .hero { position: relative; }
-  .hero-text { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
-  .hero-text > * { max-width: 560px; pointer-events: auto; }
-  .hero-text h1 { margin-bottom: 22px; font-size: clamp(48px, 6.4vw, 88px); }
-  .hero-text h1 em { color: var(--amber); }
-  @media (max-width: 720px) {
-    .hero-text { position: relative; padding-top: 32px; }
-    .hero :global(.chart) { height: 300px; }
-    .hero { display: flex; flex-direction: column-reverse; }
-  }
-  .stats { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--line); }
-  .stats > div { padding: 26px 0; border-right: 1px solid var(--line); padding-left: 20px; }
-  .stats > div:first-child { padding-left: 0; }
-  .stats > div:last-child { border-right: 0; }
-  .num { font-family: var(--serif); font-size: 44px; line-height: 1; margin-bottom: 6px; }
-  @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } .stats > div { padding-left: 0; border-right: 0; border-bottom: 1px solid var(--line); } }
+  .hero { padding-top: 28px; }
+  .hero-in { width: min(640px, 100%); text-align: center; color: #fff; }
+  .hero-in h1 { color: #fff; text-shadow: 0 3px 30px #0008; font-size: clamp(46px, 8vw, 96px); line-height: 1; }
+  .tag { margin: 14px auto 26px; font-size: clamp(18px, 2.2vw, 23px); color: #e2f4f7; text-shadow: 0 1px 12px #0009; font-style: italic; }
+  .hint { margin: 14px 0 0; font-size: 15px; color: #d0ecf1; text-shadow: 0 1px 8px #0009; }
 
-  .inv-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-  .inv a { display: grid; grid-template-columns: 70px 1fr 260px; gap: 24px; padding: 30px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: background .2s; }
-  .inv a[href]:hover { background: linear-gradient(90deg, var(--amber-soft), transparent 70%); }
-  .inv a[href]:hover .t { color: var(--amber); }
-  .inv .id { color: var(--amber); padding-top: 4px; }
-  .inv.queued .id { color: var(--dim); }
-  .inv .body { display: flex; flex-direction: column; gap: 6px; }
-  .inv .t { font-family: var(--serif); font-size: 40px; line-height: 1.05; transition: color .2s; }
-  .inv.queued .t { color: var(--star-2); }
-  .inv .d { color: var(--mute); font-size: 18px; }
-  .inv .sp { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--star-2); border-left: 2px solid var(--amber); padding-left: 14px; margin-top: 8px; max-width: 640px; }
-  .inv .sp b { display: block; font-family: var(--mono); font-style: normal; font-weight: 400; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); margin-bottom: 4px; }
-  .inv .side { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding-top: 4px; }
-  @media (max-width: 820px) { .inv a { grid-template-columns: 1fr; gap: 10px; } .inv .t { font-size: 32px; } }
+  .feed-wrap { padding-top: 80px; }
+  .feed-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+  .feed { list-style: none; padding: 0; margin: 0; }
+  .post { display: grid; grid-template-columns: 120px 1fr; gap: 28px; padding: 34px 0 40px; text-decoration: none; color: var(--star); }
+  .post:hover { color: var(--star); }
+  .post:hover .t { color: var(--amber); }
+  .when { display: flex; flex-direction: column; font-family: var(--serif); font-size: 26px; line-height: 1.1; color: var(--star); padding-top: 4px; }
+  .when .y { font-family: var(--body); font-size: 15px; color: var(--mute); margin-top: 4px; }
+  .kind { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 8px; font-size: 14.5px; color: var(--mute); }
+  .k { font-weight: 600; color: var(--star-2); }
+  .k.deep { color: var(--amber); }
+  .t { font-size: clamp(30px, 3.6vw, 42px); transition: color .15s; }
+  .d { margin: 10px 0 0; color: var(--star-2); font-size: 19px; max-width: 680px; }
+  .sp { margin: 18px 0 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--lane); font-style: italic; color: var(--star-2); max-width: 640px; font-size: 18px; }
+  .sp span { display: block; font-style: normal; font-size: 14px; color: var(--mute); margin-bottom: 2px; }
+  @media (max-width: 680px) { .post { grid-template-columns: 1fr; gap: 10px; } .when { flex-direction: row; gap: 8px; align-items: baseline; font-size: 20px; } .when .y { margin: 0; } }
 
-  .two { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; }
-  @media (max-width: 820px) { .two { grid-template-columns: 1fr; } }
+  .side { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; padding-top: 70px; }
+  @media (max-width: 820px) { .side { grid-template-columns: 1fr; } }
+  .small { font-size: 16px; margin: 6px 0 16px; }
   .qs { list-style: none; padding: 0; margin: 0; }
-  .qs li { padding: 16px 0; border-top: 1px solid var(--line); }
-  .qs p { margin: 8px 0 0; font-size: 18px; }
-  .errata { padding: 24px; }
-  .errata p { margin: 4px 0 0; font-size: 18px; }
-  .errata .lbl2 { margin-top: 16px; }
-  .errata .meta { display: block; margin-bottom: 4px; }
-  .errata .before { color: var(--mute); text-decoration: line-through; text-decoration-color: var(--rose); }
-  .manifesto .big { font-family: var(--serif); font-size: clamp(32px, 5vw, 60px); line-height: 1.1; margin: 10px 0 18px; }
-  .manifesto .big em { color: var(--amber); }
+  .qs li { padding: 14px 0 14px 22px; border-top: 1px solid var(--line); position: relative; font-size: 18px; }
+  .qs li::before { content: ''; position: absolute; left: 0; top: 24px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--amber); }
+  .errata { padding: 22px 24px; }
+  .errata p { margin: 2px 0 0; font-size: 17.5px; }
+  .lbl { font-size: 14px !important; color: var(--mute); margin-top: 14px !important; }
+  .lbl:first-child { margin-top: 0 !important; }
+  .before { color: var(--mute); text-decoration: line-through; text-decoration-color: var(--rose); }
 </style>

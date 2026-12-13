@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Spark from '../../components/Spark.astro';
+import inv from '../../data/investigations.json';
+export async function getStaticPaths() {
+  const notes = await getCollection('notes', ({ data }) => !data.draft);
+  return notes.map((n) => ({ params: { slug: n.id }, props: { n } }));
+}
+const { n } = Astro.props;
+const { Content } = await render(n);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const rel = n.data.related ? inv.find((i) => i.slug === n.data.related) : null;
+const date = n.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={n.data.title} description={n.data.dek}>
+  <article class="wrap note">
+    <p class="meta"><a href={base + '/'}>Posts</a> / Note, {date}</p>
+    <h1>{n.data.title}</h1>
+    <p class="lede">{n.data.dek}</p>
+    <Spark spark={n.data.spark} />
+    <div class="body"><Content /></div>
+    {rel && <p class="rel card"><span class="meta">Goes deeper in</span><a href={`${base}/investigations/${rel.slug}/`}>{rel.title}</a></p>}
+    <p class="ask"><a href={base + '/pool/'}>Know something about this? Drop it in the pool.</a></p>
+  </article>
+</Base>
+<style>
+  .note { max-width: calc(var(--read) + 56px); padding-top: 64px; }
+  .note h1 { font-size: clamp(38px, 6vw, 64px); margin: 14px 0 18px; }
+  .note .lede { margin: 0 0 30px; }
+  .body { font-size: 20px; line-height: 1.7; }
+  .body :global(p) { margin: 0 0 1.1em; }
+  .body :global(strong) { font-weight: 650; color: var(--star); }
+  .body :global(a) { color: var(--amber); }
+  .rel { padding: 18px 22px; margin: 36px 0 0; display: flex; flex-direction: column; gap: 4px; font-family: var(--serif); font-size: 22px; }
+  .rel a { text-decoration: none; }
+  .ask { margin-top: 28px; font-style: italic; }
+</style>

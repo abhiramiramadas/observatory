@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import PoolHero from '../components/PoolHero.astro';
+import AskBox from '../components/AskBox.astro';
+import questions from '../data/questions.json';
+import investigations from '../data/investigations.json';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const inv = Object.fromEntries(investigations.map((i) => [i.id, i]));
+const open = questions.filter((q) => q.status === 'open');
+// Public questions use giscus (GitHub Discussions). Fill these in after installing giscus on the repo: https://giscus.app
+const GISCUS = { repo: 'abhiramiramadas/observatory', repoId: '', category: 'The pool', categoryId: '' };
+const publicOn = Boolean(GISCUS.repoId && GISCUS.categoryId);
+---
+<Base title="Ask me" description="Drop a question in the pool: privately to my inbox, or in public for everyone to see." active="/pool">
+  <section class="wrap" style="padding-top:28px">
+    <PoolHero height="clamp(440px, 64vh, 600px)">
+      <AskBox />
+    </PoolHero>
+  </section>
+
+  <section class="wrap two">
+    <div>
+      <h2>Ask in public</h2>
+      {publicOn ? (
+        <>
+          <p class="muted">Questions here are visible to everyone. Sign in with GitHub to post, and react to the ones you want answered too.</p>
+          <div class="giscus"></div>
+          <script is:inline src="https://giscus.app/client.js" data-repo={GISCUS.repo} data-repo-id={GISCUS.repoId} data-category={GISCUS.category} data-category-id={GISCUS.categoryId} data-mapping="specific" data-term="The pool" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="light" data-lang="en" crossorigin="anonymous" async></script>
+        </>
+      ) : (
+        <p class="muted">Public questions open soon. For now, use the box above and I'll reply by email if you leave one.</p>
+      )}
+    </div>
+    <div>
+      <h2>Already in the pool</h2>
+      <p class="muted">Questions I'm sitting with. If you know something, send it.</p>
+      <ul class="qs">{open.map((q) => <li><p>{q.q}</p>{inv[q.inv]?.slug && <a class="from" href={`${base}/investigations/${inv[q.inv].slug}/`}>From {inv[q.inv].title}</a>}</li>)}</ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding-top: 72px; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+  .two h2 { font-size: 34px; margin-bottom: 8px; }
+  .qs { list-style: none; padding: 0; margin: 18px 0 0; }
+  .qs li { padding: 14px 0 14px 22px; border-top: 1px solid var(--line); position: relative; }
+  .qs li::before { content: ''; position: absolute; left: 0; top: 24px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--amber); }
+  .qs p { margin: 0; font-size: 18px; }
+  .from { font-size: 14.5px; color: var(--mute); }
+</style>

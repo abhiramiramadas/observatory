@@ -1,0 +1,68 @@
+---
+// The pool: tiled floor, moving caustic light, ripples where you touch. Shader adapted from Abhi's koi portfolio "ask me" pool.
+// Props: height (css), slot = what floats on the water.
+const { height = 'clamp(460px, 74vh, 680px)', label = 'Swimming pool: move or tap to make ripples' } = Astro.props;
+---
+<div class="poolwrap">
+  <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="pool" style={`height:${height}`}>
+    <canvas class="poolc" aria-label={label}></canvas>
+    <div class="float"><slot /></div>
+  </div>
+</div>
+
+<style>
+  .poolwrap { background: #4a4b4f; padding: clamp(12px, 2.6vw, 30px); border-radius: 28px; position: relative; box-shadow: inset 0 2px 0 #ffffff14, 0 30px 60px rgba(15, 46, 56, .18); }
+  .pool { position: relative; border-radius: 12px; overflow: hidden; background: linear-gradient(#2a8fae, #1d6f8a); box-shadow: inset 0 0 0 10px #3a3b3e, inset 0 0 60px #0007; }
+  .poolc { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+  .float { position: absolute; inset: 0; display: grid; place-items: center; padding: 28px; pointer-events: none; background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(6, 40, 52, .42), transparent 75%); }
+  .float > :global(*) { pointer-events: auto; }
+  .lights { position: absolute; left: 12%; right: 12%; top: clamp(4px, 1.2vw, 13px); display: flex; justify-content: space-between; pointer-events: none; }
+  .lights i { width: 40px; height: 3px; border-radius: 3px; background: #cfe9ef; box-shadow: 0 0 14px 3px #9fdcec99; }
+</style>
+
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLCanvasElement>('canvas.poolc').forEach((pc) => {
+    const gl = pc.getContext('webgl', { antialias: false, premultipliedAlpha: false });
+    if (!gl) return;
+    const ripples: number[][] = [];
+    const add = (x: number, y: number, big: boolean) => {
+      const b = pc.getBoundingClientRect();
+      ripples.push([(x - b.left) / b.height, 1 - (y - b.top) / b.height, performance.now() / 1000, big ? 1 : 0.45]);
+      if (ripples.length > 8) ripples.shift();
+      if (still) requestAnimationFrame(draw);
+    };
+    (pc as any).ripple = (big = true) => { const b = pc.getBoundingClientRect(); add(b.left + b.width / 2, b.top + b.height * 0.62, big); };
+    let last = 0;
+    pc.addEventListener('pointermove', (e) => { const t = performance.now(); if (t - last > 120) { last = t; add(e.clientX, e.clientY, false); } });
+    pc.addEventListener('pointerdown', (e) => add(e.clientX, e.clientY, true));
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}';
+    const fs = `precision highp float;uniform vec2 R;uniform float T;uniform vec4 rp[8];
+    float caus(vec2 uv,float t){vec2 p=mod(uv*6.28318,6.28318)-250.;vec2 i=p;float c=1.;for(int n=0;n<5;n++){float tt=t*(1.-(3.5/float(n+1)));i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));c+=1./length(vec2(p.x/(sin(i.x+tt)/.005),p.y/(cos(i.y+tt)/.005)));}c/=5.;c=1.17-pow(c,1.4);return pow(abs(c),8.);}
+    void main(){vec2 uv=gl_FragCoord.xy/R.y;vec2 off=vec2(0.);
+     for(int k=0;k<8;k++){vec4 r=rp[k];float age=T-r.z;if(r.w>0.&&age>0.&&age<4.){vec2 d=uv-r.xy;float L=length(d);float w=sin(L*70.-age*9.)*exp(-age*1.1)*exp(-abs(L-age*.28)*14.)*.014*r.w;off+=d/(L+.001)*w;}}
+     vec2 q=uv+off+vec2(sin(uv.y*9.+T*.6),cos(uv.x*8.+T*.5))*.0035;
+     vec2 g=fract(q*9.);float grout=smoothstep(0.,.05,g.x)*smoothstep(0.,.05,g.y)*smoothstep(1.,.95,g.x)*smoothstep(1.,.95,g.y);
+     vec3 col=mix(vec3(.08,.36,.47),vec3(.16,.56,.68),grout*.9+.1);
+     float c=caus(q*.55,T*.35)+caus(q*.55+.31,T*.3+2.)*.6;col+=vec3(.75,.95,1.)*c*.55;
+     float edge=min(min(gl_FragCoord.x,R.x-gl_FragCoord.x),min(gl_FragCoord.y,R.y-gl_FragCoord.y))/R.y;col*=mix(.55,1.,smoothstep(0.,.18,edge));
+     col+=vec3(1.)*length(off)*18.;
+     gl_FragColor=vec4(col,1.);}`;
+    const sh = (t: number, s: string) => { const o = gl.createShader(t)!; gl.shaderSource(o, s); gl.compileShader(o); return o; };
+    const pr = gl.createProgram()!;
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const uR = gl.getUniformLocation(pr, 'R'), uT = gl.getUniformLocation(pr, 'T'), uP = gl.getUniformLocation(pr, 'rp');
+    const size = () => { const d = Math.min(devicePixelRatio || 1, 1.5); pc.width = pc.clientWidth * d; pc.height = pc.clientHeight * d; gl.viewport(0, 0, pc.width, pc.height); draw(performance.now()); };
+    let on = false, raf = 0;
+    function draw(ms: number) {
+      const arr = new Float32Array(32); ripples.forEach((r, i) => arr.set(r, i * 4));
+      gl!.uniform2f(uR, pc.width, pc.height); gl!.uniform1f(uT, ms / 1000); gl!.uniform4fv(uP, arr); gl!.drawArrays(gl!.TRIANGLE_STRIP, 0, 4);
+      if (on && !still) raf = requestAnimationFrame(draw);
+    }
+    new ResizeObserver(size).observe(pc);
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); } }).observe(pc);
+  });
+</script>
