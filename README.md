@@ -53,3 +53,9 @@ Astro 5 · vanilla JS · Canvas · no UI framework · fonts: Instrument Serif, N
 - [ ] V3: a full research graph page
 - [ ] V4: an AI that red-teams a draft instead of summarising it
 - [ ] V5: a source importer
+
+## What I learned
+
+**Keep the words in data files and the design in components.** All content lives in JSON files in `src/data/`. Adding a question, concept or correction means editing data, not code, and the star chart updates itself. Every claim also gets a label (verified, reported, disputed, computed, interpretation), which keeps me honest about what I actually know.
+
+More on [View Source](https://abhiramiramadas.github.io/view-source/projects/observatory.html), where I explain the tech behind my projects in plain words.
