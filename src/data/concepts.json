@@ -279,5 +279,54 @@
       "student": "Joseph Walther (1996): senders self-present selectively, receivers idealise from few cues, the delay lets you edit, and feedback makes it spiral.",
       "deep": "Adding a photo can reduce text-built intimacy, and performing an edited self can shift how you see yourself (identity shift)."
     }
+  },
+  {
+    "slug": "gatekeeping",
+    "term": "Gatekeeping",
+    "field": "Media",
+    "investigations": [
+      "008"
+    ],
+    "related": [
+      "news-values",
+      "agenda-setting"
+    ],
+    "levels": {
+      "simple": "The people (and now algorithms) who decide which stories get through to you and which get dropped.",
+      "student": "David Manning White's 1950 'Mr. Gates' study found one wire editor rejected about 90% of incoming stories, often for lack of space.",
+      "deep": "Later work moved from one editor's taste to the whole system: newsroom policy (Breed, 1955), routines, owners, and today platform ranking."
+    }
+  },
+  {
+    "slug": "news-values",
+    "term": "News values",
+    "field": "Media",
+    "investigations": [
+      "008"
+    ],
+    "related": [
+      "gatekeeping"
+    ],
+    "levels": {
+      "simple": "The unwritten checklist that makes something 'news': is it bad, surprising, about someone famous, close to us, big?",
+      "student": "Galtung and Ruge listed twelve factors in 1965; Harcup and O'Neill updated it to fifteen in 2017, adding shareability and audio-visuals.",
+      "deep": "News values describe what gets picked, not what should. They tilt coverage toward events with a moment and a face, and away from slow trends."
+    }
+  },
+  {
+    "slug": "agenda-setting",
+    "term": "Agenda-setting",
+    "field": "Media",
+    "investigations": [
+      "008"
+    ],
+    "related": [
+      "gatekeeping"
+    ],
+    "levels": {
+      "simple": "The news doesn't tell you what to think, but it does tell you what to think about.",
+      "student": "McCombs and Shaw (1972) matched what Chapel Hill voters called the top issues with what local media covered most, and found a close match.",
+      "deep": "Agenda-setting works on attention and importance rather than opinions. Hundreds of later studies have tested it across countries and media."
+    }
   }
 ]

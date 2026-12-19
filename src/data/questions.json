@@ -1,5 +1,23 @@
 [
   {
+    "q": "Out of everything that happens in a day, how does a newspaper decide what's news?",
+    "status": "investigating",
+    "inv": "008",
+    "opened": "2026-12-20"
+  },
+  {
+    "q": "Do Indian and Malayalam papers use the same news values as the UK papers that were studied?",
+    "status": "open",
+    "inv": "008",
+    "opened": "2026-12-20"
+  },
+  {
+    "q": "When an algorithm picks your news, who is the gatekeeper?",
+    "status": "open",
+    "inv": "008",
+    "opened": "2026-12-20"
+  },
+  {
     "q": "Online, are we connecting with each other, or with the versions of ourselves we painted for each other?",
     "status": "investigating",
     "inv": "007",

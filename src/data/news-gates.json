@@ -1,0 +1,266 @@
+{
+  "sources": [
+    {
+      "id": "S1",
+      "title": "The 'gatekeeper': a case study in the selection of news",
+      "who": "David Manning White",
+      "type": "Case study, Journalism Quarterly 27(4)",
+      "date": "1950",
+      "url": "https://doi.org/10.1177/107769905002700403"
+    },
+    {
+      "id": "S2",
+      "title": "The roots of a sociology of news: remembering Mr. Gates and social control in the newsroom",
+      "who": "Stephen D. Reese and Jane Ballinger",
+      "type": "Review, Journalism and Mass Communication Quarterly 78(4)",
+      "date": "2001",
+      "url": "https://eclass.uoa.gr/modules/document/file.php/MEDIA266/The_roots_of_a_sociology_of_news.pdf"
+    },
+    {
+      "id": "S3",
+      "title": "Gatekeeping in the Nigerian press (reviews White 1950 and Snider 1967)",
+      "who": "Charles Okigbo",
+      "type": "Journal article, Africa Media Review",
+      "date": "1985",
+      "url": "https://d.lib.msu.edu/jamr/149/FULL_TEXT/view"
+    },
+    {
+      "id": "S4",
+      "title": "The structure of foreign news",
+      "who": "Johan Galtung and Mari Holmboe Ruge",
+      "type": "Journal article, Journal of Peace Research 2(1)",
+      "date": "1965",
+      "url": "https://doi.org/10.1177/002234336500200104"
+    },
+    {
+      "id": "S5",
+      "title": "What is news? News values revisited (again)",
+      "who": "Tony Harcup and Deirdre O'Neill",
+      "type": "Content analysis, Journalism Studies 18(12)",
+      "date": "2017",
+      "url": "https://eprints.whiterose.ac.uk/id/eprint/95423/"
+    },
+    {
+      "id": "S6",
+      "title": "The agenda-setting function of mass media",
+      "who": "Maxwell E. McCombs and Donald L. Shaw",
+      "type": "Survey and content analysis, Public Opinion Quarterly 36(2)",
+      "date": "1972",
+      "url": "https://fbaum.unc.edu/teaching/articles/POQ-1972-McCOMBS-176-87.pdf"
+    },
+    {
+      "id": "S7",
+      "title": "Social control in the newsroom: a functional analysis",
+      "who": "Warren Breed",
+      "type": "Interview study, Social Forces 33(4)",
+      "date": "1955",
+      "url": "https://doi.org/10.2307/2573002"
+    },
+    {
+      "id": "S8",
+      "title": "Overview and key findings of the 2025 Digital News Report",
+      "who": "Reuters Institute for the Study of Journalism",
+      "type": "Survey of almost 100,000 people in 48 markets",
+      "date": "2025-06-17",
+      "url": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/overview-and-key-findings-2025-digital-news-report"
+    },
+    {
+      "id": "S9",
+      "title": "Reuters Institute report finds 52% of those surveyed in India avoid news, 58% rely on YouTube",
+      "who": "The Wire",
+      "type": "News report on the 2026 Digital News Report",
+      "date": "2026-06-18",
+      "url": "https://m.thewire.in/article/media/digital-news-report-by-the-reuters-institute-avoid-news-digital-youtube-social-media-report"
+    },
+    {
+      "id": "S10",
+      "title": "Ten talking points from the Reuters Institute Digital News Report 2025",
+      "who": "journalism.co.uk",
+      "type": "Analysis",
+      "date": "2025-06",
+      "url": "https://www.journalism.co.uk/ten-talking-points-from-the-reuters-institute-digital-news-report-2025/"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "status": "verified",
+      "text": "In 1950 a wire editor nicknamed 'Mr. Gates' kept every story he rejected for a week. He rejected about nine in ten.",
+      "src": [
+        "S1",
+        "S3"
+      ]
+    },
+    {
+      "id": "C2",
+      "status": "verified",
+      "text": "About a third of Mr. Gates's rejections were because he judged the story not worth printing; about two-thirds were because there was no room.",
+      "src": [
+        "S1"
+      ]
+    },
+    {
+      "id": "C3",
+      "status": "verified",
+      "text": "White called the editor's choices 'highly subjective', based on his own experiences, attitudes and expectations.",
+      "src": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "C4",
+      "status": "verified",
+      "text": "In 1949 human interest was the biggest category of wire stories Mr. Gates printed (23.2%), ahead of national politics (15.8%).",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "C5",
+      "status": "verified",
+      "text": "Warren Breed found reporters learn a paper's unwritten policy on the job, and that policy can screen out events that clash with the publisher's leanings.",
+      "src": [
+        "S7",
+        "S2"
+      ]
+    },
+    {
+      "id": "C6",
+      "status": "verified",
+      "text": "Galtung and Ruge (1965) proposed twelve factors that make an event newsworthy, and argued the more factors an event has, the likelier it is printed.",
+      "src": [
+        "S4"
+      ]
+    },
+    {
+      "id": "C7",
+      "status": "verified",
+      "text": "Harcup and O'Neill's 2017 update lists fifteen news values, including shareability, audio-visuals and the news organisation's own agenda.",
+      "src": [
+        "S5"
+      ]
+    },
+    {
+      "id": "C8",
+      "status": "verified",
+      "text": "In 711 front-page-lead stories from ten UK papers (2014), bad news was the most common news value (442), followed by surprise and entertainment.",
+      "src": [
+        "S5"
+      ]
+    },
+    {
+      "id": "C9",
+      "status": "verified",
+      "text": "Among the 25 most-shared UK news stories on social media in the same study, entertainment was the most common value (17 of 25).",
+      "src": [
+        "S5"
+      ]
+    },
+    {
+      "id": "C10",
+      "status": "verified",
+      "text": "In 1968, McCombs and Shaw found the issues 100 undecided Chapel Hill voters rated most important closely matched what local news covered most.",
+      "src": [
+        "S6"
+      ]
+    },
+    {
+      "id": "C11",
+      "status": "verified",
+      "text": "Agenda-setting is about attention, not opinion: news shapes what people think about more than what they think.",
+      "src": [
+        "S6"
+      ]
+    },
+    {
+      "id": "C12",
+      "status": "verified",
+      "text": "The 2025 Digital News Report found falling engagement with TV, print and news websites, and rising dependence on social media, video platforms and aggregators.",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "C13",
+      "status": "verified",
+      "text": "In the US in 2025, social media and video networks (54%) overtook TV news (50%) and news websites (48%) as news sources for the first time.",
+      "src": [
+        "S10"
+      ]
+    },
+    {
+      "id": "C14",
+      "status": "reported",
+      "text": "In India, 52% of those surveyed in 2026 said they avoid the news and about 58% rely on YouTube for it; trust in news was 39%.",
+      "src": [
+        "S9"
+      ],
+      "note": "The India sample is online and mostly English-speaking, so it likely understates TV and print."
+    },
+    {
+      "id": "C15",
+      "status": "interpretation",
+      "text": "The news-values checklist favours stories with a moment, a face and a picture. Slow, large problems, like falling groundwater or a fishing catch shrinking year after year, score low even when they affect the most people.",
+      "src": [
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "id": "C16",
+      "status": "interpretation",
+      "text": "On feeds, the gatekeeper is now partly an algorithm ranking for clicks and shares, which pushes the 'shareability' and 'entertainment' values even higher.",
+      "src": [
+        "S5",
+        "S8"
+      ]
+    }
+  ],
+  "debate": {
+    "for": {
+      "title": "Give people what they need",
+      "points": [
+        "News decides what the public thinks about [S6], so editors have a duty to put important things first, even dull ones.",
+        "Left to clicks, entertainment wins: it led the most-shared stories [S5].",
+        "Slow problems (water, climate, jobs) need steady coverage or they never reach the agenda.",
+        "Readers already avoid news in large numbers [S9]; chasing drama hasn't fixed that."
+      ]
+    },
+    "against": {
+      "title": "Give people what they want",
+      "points": [
+        "A paper nobody reads informs nobody. Human interest led Mr. Gates's page in 1949 too [S3].",
+        "Editors deciding what's 'important' is itself subjective [S1], and can follow the owner's leanings [S7].",
+        "Audiences have moved to feeds and video [S8]; papers that ignore that lose them entirely.",
+        "Bad news and conflict dominate partly because readers respond to them [S5]."
+      ]
+    },
+    "alternatives": [
+      "Tell readers why a story is on the front page: show the editor's reasoning.",
+      "'Solutions journalism': cover slow problems through people trying to fix them.",
+      "Keep one fixed slot each day for an important, undramatic story.",
+      "Let readers see what was left out: a public 'spike' of rejected stories."
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-20",
+      "text": "Opened this investigation: how a paper is made, who picks the stories, the checklist they use, and what it does to what we think matters."
+    }
+  ],
+  "predictions": [
+    {
+      "text": "The 2027 Digital News Report shows news avoidance in India at or above 50% again.",
+      "confidence": 65,
+      "resolves": "2027-07-31",
+      "outcome": null
+    },
+    {
+      "text": "A major Indian English daily publishes a regular note explaining why its front-page stories were chosen by the end of 2028.",
+      "confidence": 10,
+      "resolves": "2028-12-31",
+      "outcome": null
+    }
+  ]
+}

@@ -1,0 +1,475 @@
+---
+import Base from '../../layouts/Base.astro';
+import Spark from '../../components/Spark.astro';
+import d from '../../data/news-gates.json';
+import inv from '../../data/investigations.json';
+const meta = inv.find((i) => i.id === '008');
+const u = (p) => import.meta.env.BASE_URL.replace(/\/$/, '') + p;
+const fmt = (s) => new Date(s + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const statuses = [
+  ['verified', 'Checked against an official or primary source'],
+  ['reported', 'From a credible source, not yet independently confirmed'],
+  ['disputed', 'Sources or evidence disagree'],
+  ['computed', 'My own calculation from cited data'],
+  ['interpretation', 'My opinion — argue with it'],
+];
+const counts = Object.fromEntries(statuses.map(([s]) => [s, d.claims.filter((c) => c.status === s).length]));
+const toc = [
+  ['question', 'The question'], ['day', "A paper's day"], ['game', 'Editor for a day'], ['gates', 'Mr. Gates'], ['values', 'The checklist'],
+  ['agenda', 'What it does to us'], ['now', 'The new gatekeepers'], ['claims', 'Claims ledger'], ['debate', 'The debate'], ['understanding', 'My understanding'], ['sources', 'Sources'],
+];
+const V = {
+  bad: 'Bad news', conflict: 'Conflict', surprise: 'Surprise', av: 'Pictures', share: 'Shareable', ent: 'Entertainment', drama: 'Drama',
+  follow: 'Follow-up', power: 'Power elite', rel: 'Relevance', mag: 'Magnitude', celeb: 'Celebrity', good: 'Good news', excl: 'Exclusive', agenda: "Paper's own agenda",
+};
+// imp: my rough guess at how many lives it touches and how much (0-3)
+const stories = [
+  ['Bus overturns on the highway: 3 dead, 20 injured', ['bad', 'drama', 'mag', 'av'], 2],
+  ["Film star's surprise wedding photos", ['celeb', 'ent', 'av', 'share'], 0],
+  ['State budget adds ₹2 cess on fuel; opposition walks out', ['power', 'mag', 'rel', 'conflict'], 3],
+  ['Report quietly released: groundwater unsafe in 40 villages', ['mag', 'rel', 'bad'], 3],
+  ['Chief Minister and opposition leader trade insults in the assembly', ['conflict', 'power', 'follow', 'drama'], 1],
+  ['Local girl tops a national exam', ['good', 'rel', 'ent'], 1],
+  ['Leopard spotted near a school; children sent home', ['surprise', 'drama', 'av', 'share'], 1],
+  ['Our investigation: hospital billed insurers for patients who had died', ['excl', 'bad', 'power', 'agenda'], 3],
+  ['State cricket team reaches the Ranji final', ['ent', 'good', 'rel'], 1],
+  ['Three-year data: more girls dropping out of school', ['mag', 'bad'], 3],
+  ['Viral video: a cat riding a scooter', ['ent', 'share', 'surprise', 'av'], 0],
+  ['Auto strike, day three: drivers block main roads', ['conflict', 'follow', 'drama', 'rel'], 2],
+  ['Earthquake abroad: 800 dead', ['bad', 'mag', 'av'], 2],
+  ['New rules for loan apps take effect today', ['rel', 'power'], 2],
+  ['Verdict due tomorrow in a murder trial', ['drama', 'follow', 'bad'], 1],
+  ['Study: monsoon rainfall pattern is shifting', ['mag', 'rel'], 3],
+  ["Billionaire buys a stake in the city's football club", ['celeb', 'power', 'ent'], 1],
+  ["Fishermen's catch down 30% for a second year", ['bad', 'rel', 'follow'], 3],
+  ["New mall opens (it's a big advertiser of ours)", ['agenda', 'good', 'ent'], 0],
+  ['New lizard species found in the hills', ['surprise', 'good', 'av'], 1],
+];
+const SLOTS = 6;
+---
+<Base title={meta.title} description={meta.dek}>
+  <header class="wrap head">
+    <div class="meta kicker"><span class="n">Investigation {meta.id}</span><span>{meta.field}</span><span class={`pill s-${meta.status}`}><i></i>{meta.status}</span></div>
+    <h1>{meta.title}</h1>
+    <p class="lede read">{meta.dek}</p>
+    <div class="meta facts">
+      <span>Opened <b>{fmt(meta.started)}</b></span>
+      <span>Last observation <b>{fmt(meta.updated)}</b></span>
+      <span><b>{d.sources.length}</b> sources</span>
+      <span><b>{d.claims.length}</b> claims</span>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <aside class="toc">
+      <div class="meta">Contents</div>
+      <ol>{toc.map(([id, l], k) => <li><a href={`#${id}`}><span>{String(k + 1).padStart(2, '0')}</span>{l}</a></li>)}</ol>
+    </aside>
+
+    <article>
+      <section id="question" class="sec">
+        <div class="meta sn">The question</div>
+        <p class="q">Out of everything that happens in a day, how does a newspaper decide what's news?</p>
+        <Spark spark={meta.spark} />
+        <p class="read">A newspaper isn't a mirror of the day. It's a selection, made fast, by a few people, with limited space. In the most famous study of how that selection works, one editor threw away about nine in every ten stories that reached him <a class="sref" href="#S1">[S1]</a>.</p>
+        <p class="read small"><a href="https://github.com/abhiramiramadas/observatory/blob/main/research/008-who-decides-the-news.md" target="_blank" rel="noopener">Read the full research notes</a></p>
+      </section>
+
+      <section id="day" class="sec">
+        <div class="meta sn">A paper's day</div>
+        <h2>From everything to page one</h2>
+        <ol class="timeline">
+          <li><span class="meta">All day</span><p><b>Stories pour in</b> from the paper's reporters, from news agencies like PTI, Reuters and AP that sell the same stories to every paper, and from press releases, police, courts and readers.</p></li>
+          <li><span class="meta">Morning</span><p><b>The news meeting.</b> Desk editors pitch what they have. Some stories get a reporter, most get nothing.</p></li>
+          <li><span class="meta">Evening</span><p><b>The page meeting.</b> Senior editors decide the front page, what goes inside, and what gets "spiked" (dropped).</p></li>
+          <li><span class="meta">Night</span><p><b>Subeditors</b> cut the copy to fit, write headlines and lay out the pages around the ads.</p></li>
+          <li class="now"><span class="meta">Midnight–6 a.m.</span><p><b>Print and deliver.</b> Presses run, trucks leave, and the paper is on your doorstep by morning. Everything that didn't fit is gone.</p></li>
+        </ol>
+      </section>
+
+      <section id="game" class="sec">
+        <div class="meta sn">Editor for a day</div>
+        <h2>You have 20 stories and room for 6</h2>
+        <p class="read">It's 9 p.m. These 20 made-up stories reached your desk today. Pick the six you'd put on page one, then send the page to print.</p>
+        <div class="card game">
+          <div class="gbar"><span class="meta" id="count">0 of {SLOTS} picked</span><button class="btn go" id="print" disabled>Send to print</button><button class="btn" id="reset" hidden>Start again</button></div>
+          <ul class="stories">
+            {stories.map(([t, v, imp], k) => (
+              <li><button class="story" data-k={k} data-v={v.join(' ')} data-imp={imp} aria-pressed="false">
+                <span class="st">{t}</span>
+                <span class="tags">{v.map((x) => <i>{V[x]}</i>)}</span>
+              </button></li>
+            ))}
+          </ul>
+          <div id="out" class="out" hidden aria-live="polite">
+            <h3>Your front page</h3>
+            <p id="o1"></p>
+            <div class="vals" id="vals"></div>
+            <div class="pages">
+              <div><h4>What the checklist predicts</h4><p class="meta">The 6 stories with the most news values</p><ol id="pv"></ol></div>
+              <div><h4>What affects the most people</h4><p class="meta">My rough guess at impact</p><ol id="pi"></ol></div>
+            </div>
+            <p id="o2"></p>
+          </div>
+        </div>
+        <p class="read muted small">The stories are invented. The tags use Harcup and O'Neill's list of news values <a class="sref" href="#S5">[S5]</a>. The "impact" ranking is my own judgment of how many people a story affects and how much (an <span class="s-interpretation">interpretation</span>), so argue with it.</p>
+      </section>
+
+      <section id="gates" class="sec">
+        <div class="meta sn">Mr. Gates</div>
+        <h2>One man, one week, nine in ten rejected</h2>
+        <p class="read">In 1949 researcher David Manning White asked the wire editor of a small Midwest US morning paper, whom he called "Mr. Gates", to keep every agency story he rejected for a week and note why. He rejected about 90% <a class="sref" href="#S1">[S1]</a> <a class="sref" href="#S3">[S3]</a>. About a third were "not worth printing"; about two-thirds simply didn't fit <a class="sref" href="#S1">[S1]</a>. White called the choices "highly subjective" <a class="sref" href="#S2">[S2]</a>. The category Mr. Gates printed most was human interest (23.2%), ahead of national politics (15.8%) <a class="sref" href="#S3">[S3]</a>.</p>
+        <p class="read">Five years later, Warren Breed asked a different question: why do reporters write the way their paper wants without being told? His answer was that they learn the paper's unwritten policy on the job, and that policy can quietly keep out events the owner wouldn't like <a class="sref" href="#S7">[S7]</a> <a class="sref" href="#S2">[S2]</a>. So the gate isn't one person's taste. It's the editor, the owner, the space and the clock.</p>
+      </section>
+
+      <section id="values" class="sec">
+        <div class="meta sn">The checklist</div>
+        <h2>What makes something "news"</h2>
+        <p class="read">In 1965 Galtung and Ruge proposed that events become news when they tick certain boxes, and the more boxes, the better the chance <a class="sref" href="#S4">[S4]</a>. Harcup and O'Neill tested and updated the list in 2017 <a class="sref" href="#S5">[S5]</a>:</p>
+        <ul class="vlist">{Object.values(V).map((x) => <li>{x}</li>)}</ul>
+        <div class="tiles3">
+          <div><div class="meta">Front-page leads studied</div><div class="tn">711</div><div class="meta">ten UK papers, 2014 <a class="sref" href="#S5">[S5]</a></div></div>
+          <div><div class="meta">Leads with bad news</div><div class="tn">442</div><div class="meta">the most common value <a class="sref" href="#S5">[S5]</a></div></div>
+          <div><div class="meta">Most-shared stories that were entertainment</div><div class="tn">17 of 25</div><div class="meta">on social media <a class="sref" href="#S5">[S5]</a></div></div>
+        </div>
+        <p class="read">My reading (an <span class="s-interpretation">interpretation</span>): the checklist loves a moment, a face and a picture. A bus crash has all three. Groundwater getting worse in 40 villages has none, even though it affects more people. Slow problems lose.</p>
+      </section>
+
+      <section id="agenda" class="sec">
+        <div class="meta sn">What it does to us</div>
+        <h2>Not what to think, but what to think about</h2>
+        <p class="read">In the 1968 US election, McCombs and Shaw asked 100 undecided voters in Chapel Hill which issues mattered most, then counted what the local news covered. The two lists closely matched <a class="sref" href="#S6">[S6]</a>. This is <b>agenda-setting</b>: the news may not change your opinions much, but it decides which topics you have opinions about <a class="sref" href="#S6">[S6]</a>.</p>
+        <p class="read">That's why the 9-in-10 that gets thrown away matters. A story that never makes the page never makes your list of things to worry about.</p>
+      </section>
+
+      <section id="now" class="sec">
+        <div class="meta sn">The new gatekeepers</div>
+        <h2>From the editor's desk to the feed</h2>
+        <p class="read">Most people no longer get the editor's page as one package. In 2025, engagement with TV, print and news websites kept falling while dependence on social media, video platforms and aggregators grew <a class="sref" href="#S8">[S8]</a>. In the US, social and video networks overtook TV as a news source for the first time <a class="sref" href="#S10">[S10]</a>.</p>
+        <div class="tiles3">
+          <div><div class="meta">Indians surveyed who avoid news</div><div class="tn">52%</div><div class="meta">2026 <a class="sref" href="#S9">[S9]</a></div></div>
+          <div><div class="meta">Rely on YouTube for news</div><div class="tn">~58%</div><div class="meta">India, 2026 <a class="sref" href="#S9">[S9]</a></div></div>
+          <div><div class="meta">Trust news most of the time</div><div class="tn">39%</div><div class="meta">India, down 4 points <a class="sref" href="#S9">[S9]</a></div></div>
+        </div>
+        <p class="read muted small">The India figures come from an online, mostly English-speaking sample, so they likely understate TV and print <a class="sref" href="#S9">[S9]</a>.</p>
+        <p class="read">My reading (an <span class="s-interpretation">interpretation</span>): the gate hasn't gone, it has moved. On a feed, an algorithm ranks stories by what you'll click and share, which pushes "shareable" and "entertainment" even higher up the checklist.</p>
+      </section>
+
+      <section id="claims" class="sec">
+        <div class="meta sn">Claims ledger</div>
+        <h2>What I'm claiming, and how sure</h2>
+        <div class="filters" role="group" aria-label="Filter claims">
+          <button class="btn" data-f="all" aria-pressed="true">All {d.claims.length}</button>
+          {statuses.filter(([s]) => counts[s] > 0).map(([s]) => <button class="btn" data-f={s} aria-pressed="false"><span class={`s-${s}`}>●</span> {s} {counts[s]}</button>)}
+        </div>
+        <ol class="claims">
+          {d.claims.map((c) => (
+            <li data-status={c.status}>
+              <span class="meta cid">{c.id}</span>
+              <div>
+                <p>{c.text}</p>
+                {c.note && <p class="note">{c.note}</p>}
+                <div class="cmeta">
+                  <span class={`pill s-${c.status}`}><i></i>{c.status}</span>
+                  {c.src.map((s) => <a class="meta" href={`#${s}`}>[{s}]</a>)}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <dl class="key">{statuses.map(([s, l]) => <div><dt class={`s-${s}`}>● {s}</dt><dd>{l}</dd></div>)}</dl>
+      </section>
+
+      <section id="debate" class="sec">
+        <div class="meta sn">The debate</div>
+        <h2>What people want, or what they need?</h2>
+        <p class="read">I've tried to write each side the way its best advocates would. Toggle between them.</p>
+        <div class="toggle" role="tablist">
+          <button class="btn" role="tab" data-side="for" aria-pressed="true">{d.debate.for.title}</button>
+          <button class="btn" role="tab" data-side="against" aria-pressed="false">{d.debate.against.title}</button>
+        </div>
+        {['for', 'against'].map((k) => (
+          <div class="side-panel" data-panel={k} hidden={k !== 'for'}>
+            <ol>{d.debate[k].points.map((p) => <li>{p}</li>)}</ol>
+          </div>
+        ))}
+        <h3 class="alt-h">Middle paths people suggest</h3>
+        <ul class="alts">{d.debate.alternatives.map((a, k) => <li><span class="meta">{String.fromCharCode(65 + k)}</span>{a}</li>)}</ul>
+      </section>
+
+      <section id="understanding" class="sec">
+        <div class="meta sn">My understanding</div>
+        <div class="two">
+          <div>
+            <h3>Belief changelog</h3>
+            <ol class="log">{d.changelog.map((e) => <li><span class="meta">{fmt(e.date)}</span><p>{e.text}</p></li>)}</ol>
+          </div>
+          <div>
+            <h3>Predictions</h3>
+            <p class="muted small">Written down so I can be checked.</p>
+            <ul class="preds">
+              {d.predictions.map((p) => (
+                <li class="card">
+                  <p>{p.text}</p>
+                  <div class="pbar"><span style={`width:${p.confidence}%`}></span></div>
+                  <div class="meta prow"><span><b>{p.confidence}%</b> confident</span><span>Resolves {fmt(p.resolves)}</span><span class={p.outcome === null ? 's-open' : p.outcome ? 's-answered' : 's-disputed'}>{p.outcome === null ? 'pending' : p.outcome ? 'right' : 'wrong'}</span></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="sources" class="sec">
+        <div class="meta sn">Sources</div>
+        <ol class="sources">
+          {d.sources.map((s) => (
+            <li id={s.id}>
+              <span class="meta sid">{s.id}</span>
+              <div><a href={s.url} rel="noopener" target="_blank">{s.title}</a><div class="meta">{s.who}, {s.type}, {s.date}</div></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </article>
+  </div>
+</Base>
+
+<script is:inline define:vars={{ V, SLOTS }}>window.__V = V; window.__SLOTS = SLOTS;</script>
+
+<style>
+  .head { padding-top: 72px; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
+  .head h1 em { color: inherit; font-style: normal; }
+  .head .lede { margin: 22px 0 28px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+  .layout { display: grid; grid-template-columns: 200px 1fr; gap: 56px; }
+  .layout > article { min-width: 0; }
+  .toc { position: sticky; top: 90px; align-self: start; padding-top: 72px; }
+  .toc ol { list-style: none; padding: 0; margin: 12px 0 0; }
+  .toc a { display: flex; gap: 10px; padding: 5px 0; font-size: 15px; color: var(--mute); text-decoration: none; }
+  .toc a span { font-family: var(--mono); font-size: 11px; color: var(--dim); padding-top: 3px; }
+  .toc a:hover, .toc a.on { color: var(--star); }
+  .toc a.on span { color: var(--amber); }
+  @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } .toc { display: none; } }
+
+  .sec { padding-top: 80px; scroll-margin-top: 70px; }
+  .sn { color: var(--amber); margin-bottom: 16px; }
+  .asof { color: var(--mute); margin-left: 10px; }
+  .sec h2 { margin-bottom: 16px; }
+  .small { font-size: 16px; }
+  .q { font-family: var(--serif); font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; margin: 0 0 24px; }
+  .hl { color: inherit; }
+
+  .timeline { list-style: none; padding: 0; margin: 0 0 8px; border-left: 1px solid var(--line-2); }
+  .timeline li { position: relative; padding: 0 0 22px 28px; display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
+  .timeline li::before { content: ''; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--star-2); }
+  .timeline li.now::before { background: var(--amber); box-shadow: 0 0 0 5px var(--amber-soft); }
+  .timeline p { margin: 0; font-size: 17.5px; }
+  .timeline .meta { padding-top: 3px; }
+  @media (max-width: 600px) { .timeline li { grid-template-columns: 1fr; gap: 2px; } }
+
+  .levers { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 0; }
+  .levers.three { grid-template-columns: repeat(3, 1fr); }
+  .lever { padding: 24px; }
+  .lever h3 { margin: 10px 0 10px; }
+  .lever p { margin: 0 0 16px; font-size: 17px; color: var(--star-2); }
+  @media (max-width: 900px) { .levers.three { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) { .levers { grid-template-columns: 1fr; } }
+
+  .cmp { padding: 22px 24px; }
+  .cases { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .cases .btn { font-size: 13px; }
+  .zone { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .rule { display: inline-block; padding: 6px 12px; border-radius: 6px; font-size: 15.5px; border: 1px solid var(--line-2); width: max-content; }
+  .r-c { background: var(--amber-soft); border-color: var(--amber); color: var(--star); }
+  .r-f { background: rgba(240, 100, 100, .14); border-color: #e06c6c; color: var(--star); }
+  .r-o { background: rgba(110, 190, 220, .12); border-color: var(--cyan); color: var(--star); }
+  .r-b { color: var(--mute); }
+  .cnote { margin: 16px 0 6px; font-size: 16.5px; color: var(--star-2); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--line-2); display: inline-block; }
+  .dot.r-c { background: var(--amber); } .dot.r-f { background: #e06c6c; } .dot.r-o { background: var(--cyan); }
+
+  .claims { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .claims li { display: grid; grid-template-columns: 54px 1fr; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .claims li[hidden] { display: none; }
+  .claims p { margin: 0; font-size: 18px; }
+  .claims .note { margin-top: 8px; font-size: 15.5px; color: var(--mute); border-left: 2px solid var(--line-2); padding-left: 12px; }
+  .cid { padding-top: 4px; }
+  .cmeta { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  .cmeta a { text-decoration: none; color: var(--cyan); }
+  .key { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 26px 0 0; }
+  .key dt { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; }
+  .key dd { margin: 4px 0 0; font-size: 14.5px; color: var(--mute); }
+
+  .side-panel ol { padding-left: 22px; margin: 8px 0 0; }
+  .side-panel li { margin-bottom: 14px; padding-left: 6px; }
+  .side-panel li::marker { font-family: var(--mono); color: var(--amber); font-size: 13px; }
+  .alt-h { margin: 40px 0 14px; font-size: 26px; }
+  .alts { list-style: none; padding: 0; margin: 0; }
+  .alts li { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 17.5px; }
+  .alts .meta { color: var(--amber); padding-top: 3px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+  .two h3 { margin-bottom: 14px; }
+  .log { list-style: none; padding: 0; margin: 0; }
+  .log li { padding: 14px 0; border-top: 1px solid var(--line); }
+  .log p { margin: 6px 0 0; font-size: 16.5px; color: var(--star-2); }
+  .preds { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 12px; }
+  .preds li { padding: 18px; }
+  .preds p { margin: 0 0 14px; font-size: 17px; }
+  .pbar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .pbar span { display: block; height: 100%; background: var(--amber); }
+  .prow { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+
+  .sources { list-style: none; padding: 0; margin: 0; }
+  .sources li { display: grid; grid-template-columns: 54px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); scroll-margin-top: 80px; font-size: 17px; }
+  .sources li:target { background: var(--amber-soft); }
+  .sources a { overflow-wrap: anywhere; }
+  .sid { color: var(--cyan); padding-top: 4px; }
+
+  .tiles3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 22px 0; }
+  .tiles3 > div { background: var(--ink-2); padding: 16px; }
+  .tn { font-family: var(--serif); font-size: 38px; line-height: 1.1; }
+  @media (max-width: 600px) { .tiles3 { grid-template-columns: 1fr; } }
+  .sref { color: var(--cyan); text-decoration: none; margin-left: 2px; font-family: var(--mono); font-size: 12px; }
+
+  .tracker { padding: 22px 24px; }
+  .tracker svg { width: 100%; height: auto; display: block; margin: 8px 0 18px; }
+  .tracker .ax { font: 12px var(--body); fill: var(--mute); }
+  .tracker circle { transition: opacity .15s; }
+  .tracker circle.dim { opacity: .12; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+  .dlist { list-style: none; padding: 0; margin: 0; max-height: 360px; overflow: auto; border-top: 1px solid var(--line); }
+  .dlist li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 16.5px; }
+  .dlist li[hidden] { display: none; }
+  .lenses { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 18px; }
+  .lens { padding: 20px 22px; }
+  .lens h3 { font-size: 21px; margin-bottom: 8px; }
+  .lens p { margin: 0; font-size: 16.5px; color: var(--star-2); }
+  .alts i { font-style: italic; }
+
+  .quiz { padding: 22px 24px; }
+  .who { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+  .who input { font: 17px var(--body); padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--star); max-width: 320px; }
+  .qs { list-style: none; padding: 0; margin: 0; counter-reset: q; }
+  .qs li { padding: 14px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 10px 18px; align-items: center; }
+  .qs p { margin: 0; font-size: 17px; }
+  @media (max-width: 640px) { .qs li { grid-template-columns: 1fr; } }
+  .opts { display: flex; gap: 6px; }
+  .opts label { cursor: pointer; }
+  .opts input { position: absolute; opacity: 0; pointer-events: none; }
+  .opts span { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 14.5px; background: #fff; }
+  .opts input:checked + span { background: var(--star); color: #fff; border-color: var(--star); }
+  .opts input:focus-visible + span { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .result { margin-top: 18px; padding-top: 18px; border-top: 2px solid var(--star); }
+  .result h3 { font-size: 24px; margin-bottom: 12px; }
+  .bars { display: grid; gap: 10px; margin-bottom: 12px; }
+  .bars > div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; }
+  .bar { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--amber); transition: width .3s; }
+  .bar i[data-b="strong"] { background: #c0392f; }
+  .result p { margin: 0; font-size: 17px; color: var(--star-2); }
+  .hint { margin-top: 12px; }
+  .loop { counter-reset: l; list-style: none; padding: 0; margin: 18px 0 22px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 600px) { .loop { grid-template-columns: 1fr; } }
+  .loop li { counter-increment: l; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; font-size: 16.5px; background: var(--ink-2); }
+  .loop li::before { content: counter(l); display: block; font-family: var(--serif); font-size: 26px; color: var(--amber); line-height: 1; margin-bottom: 6px; }
+
+  .game { padding: 20px 22px; }
+  .gbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; position: sticky; top: 64px; background: var(--ink-2); padding: 8px 0 12px; z-index: 2; }
+  .gbar .meta { margin-right: auto; font-size: 15px; }
+  .go:not([disabled]) { background: var(--star); color: #fff; border-color: var(--star); }
+  .go[disabled] { opacity: .45; cursor: not-allowed; }
+  .stories { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 640px) { .stories { grid-template-columns: 1fr; } }
+  .story { width: 100%; text-align: left; font: inherit; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; height: 100%; }
+  .story:hover { border-color: var(--amber); }
+  .story:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .story[aria-pressed="true"] { border-color: var(--star); box-shadow: inset 0 0 0 1px var(--star); background: #eaf3f4; }
+  .story[aria-pressed="true"] .st::before { content: "✓ "; color: var(--amber); }
+  .story[disabled] { cursor: default; }
+  .story.cut { opacity: .45; }
+  .st { font-size: 16.5px; line-height: 1.35; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tags i { font-style: normal; font-size: 12.5px; padding: 2px 7px; border-radius: 999px; background: var(--line); color: var(--star-2); }
+  .out { margin-top: 22px; padding-top: 18px; border-top: 2px solid var(--star); }
+  .out h3 { font-size: 24px; margin-bottom: 8px; }
+  .out p { font-size: 17px; }
+  .vals { display: grid; gap: 6px; margin: 12px 0 20px; }
+  .vals :global(div) { display: grid; grid-template-columns: 130px 1fr 24px; gap: 10px; align-items: center; font-size: 14.5px; }
+  .vals :global(.bar) { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; }
+  .vals :global(.bar i) { display: block; height: 100%; background: var(--amber); }
+  .pages { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 12px; }
+  @media (max-width: 640px) { .pages { grid-template-columns: 1fr; } }
+  .pages h4 { margin: 0 0 2px; font-size: 18px; }
+  .pages ol { margin: 8px 0 0; padding-left: 20px; font-size: 15.5px; }
+  .pages :global(li) { margin-bottom: 4px; }
+  .pages :global(li.mine) { font-weight: 600; }
+  .vlist { list-style: none; padding: 0; margin: 14px 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .vlist li { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 14.5px; background: #fff; }
+</style>
+
+<script>
+  // ---------- claims filter ----------
+  document.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.f;
+    document.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('.claims li').forEach((li) => { li.hidden = f !== 'all' && li.dataset.status !== f; });
+  }));
+
+  // ---------- debate toggle ----------
+  document.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-side]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== b.dataset.side; });
+  }));
+
+  // ---------- toc highlight ----------
+  const links = [...document.querySelectorAll('.toc a')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('.sec').forEach((s) => io.observe(s));
+
+  
+  // ---------- editor for a day ----------
+  const V = window.__V, SLOTS = window.__SLOTS;
+  const cards = [...document.querySelectorAll('.story')];
+  const countEl = document.getElementById('count'), printB = document.getElementById('print'), resetB = document.getElementById('reset'), out = document.getElementById('out');
+  const picked = () => cards.filter((c) => c.getAttribute('aria-pressed') === 'true');
+  const refresh = () => { const n = picked().length; countEl.textContent = `${n} of ${SLOTS} picked`; printB.disabled = n !== SLOTS; };
+  cards.forEach((c) => c.addEventListener('click', () => {
+    if (c.disabled) return;
+    const on = c.getAttribute('aria-pressed') === 'true';
+    if (!on && picked().length >= SLOTS) return;
+    c.setAttribute('aria-pressed', String(!on)); refresh();
+  }));
+  const title = (c) => c.querySelector('.st').textContent;
+  const top = (score) => cards.map((c, k) => ({ c, k, s: score(c) })).sort((a, b) => b.s - a.s || a.k - b.k).slice(0, SLOTS).map((x) => x.c);
+  printB.addEventListener('click', () => {
+    const mine = picked();
+    const tally = {};
+    mine.forEach((c) => c.dataset.v.split(' ').forEach((v) => { tally[v] = (tally[v] || 0) + 1; }));
+    const rows = Object.entries(tally).sort((a, b) => b[1] - a[1]);
+    document.getElementById('vals').innerHTML = rows.map(([v, n]) => `<div><span>${V[v]}</span><span class="bar"><i style="width:${n / SLOTS * 100}%"></i></span><span>${n}</span></div>`).join('');
+    const byVals = top((c) => c.dataset.v.split(' ').length);
+    const byImp = top((c) => Number(c.dataset.imp) * 10 + c.dataset.v.split(' ').length / 10);
+    const list = (arr) => arr.map((c) => `<li class="${mine.includes(c) ? 'mine' : ''}">${title(c)}</li>`).join('');
+    document.getElementById('pv').innerHTML = list(byVals);
+    document.getElementById('pi').innerHTML = list(byImp);
+    const ov = (arr) => arr.filter((c) => mine.includes(c)).length;
+    const impSum = mine.reduce((s, c) => s + Number(c.dataset.imp), 0), maxImp = byImp.reduce((s, c) => s + Number(c.dataset.imp), 0);
+    document.getElementById('o1').textContent = `You spiked ${cards.length - SLOTS} of ${cards.length} stories (${Math.round((cards.length - SLOTS) / cards.length * 100)}%). Mr. Gates spiked about 90%. Your page leaned most on: ${rows.slice(0, 3).map(([v]) => V[v].toLowerCase()).join(', ')}.`;
+    const missed = byImp.filter((c) => !mine.includes(c) && c.dataset.v.split(' ').length <= 2).map(title);
+    document.getElementById('o2').textContent = `${ov(byVals)} of your 6 match the checklist's page, and ${ov(byImp)} of them match the impact page (your page scores ${impSum} of a possible ${maxImp} on impact). ` + (missed.length ? `Left off your page, with almost no news values but big impact: "${missed.join('", "')}". That's the slow-news problem.` : 'You kept the quiet, high-impact stories, which most news values would have dropped.');
+    cards.forEach((c) => { c.disabled = true; if (!mine.includes(c)) c.classList.add('cut'); });
+    out.hidden = false; printB.hidden = true; resetB.hidden = false;
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  resetB.addEventListener('click', () => {
+    cards.forEach((c) => { c.disabled = false; c.classList.remove('cut'); c.setAttribute('aria-pressed', 'false'); });
+    out.hidden = true; printB.hidden = false; resetB.hidden = true; refresh();
+  });
+</script>

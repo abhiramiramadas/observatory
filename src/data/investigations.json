@@ -1,5 +1,21 @@
 [
   {
+    "id": "008",
+    "slug": "who-decides-the-news",
+    "title": "Who decides what's news?",
+    "dek": "Millions of things happen every day and a newspaper prints a few hundred. How they get chosen, who chooses, and what it does to what we think matters.",
+    "field": "Media · Sociology",
+    "status": "investigating",
+    "started": "2026-12-20",
+    "updated": "2026-12-20",
+    "stats": {
+      "sources": 10,
+      "claims": 16,
+      "tools": 1
+    },
+    "spark": null
+  },
+  {
     "id": "007",
     "slug": "friends-who-dont-know-you",
     "title": "Friends who don't know you exist",
