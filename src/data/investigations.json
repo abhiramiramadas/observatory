@@ -1,5 +1,21 @@
 [
   {
+    "id": "007",
+    "slug": "friends-who-dont-know-you",
+    "title": "Friends who don't know you exist",
+    "dek": "Why a stranger on a screen can feel like a friend, what it does for loneliness, and why it hurts when they're gone.",
+    "field": "Psychology · Media",
+    "status": "investigating",
+    "started": "2026-12-19",
+    "updated": "2026-12-19",
+    "stats": {
+      "sources": 16,
+      "claims": 18,
+      "tools": 1
+    },
+    "spark": null
+  },
+  {
     "id": "006",
     "slug": "one-door-at-a-time",
     "title": "One door at a time",

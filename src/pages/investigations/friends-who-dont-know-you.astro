@@ -1,0 +1,408 @@
+---
+import Base from '../../layouts/Base.astro';
+import Spark from '../../components/Spark.astro';
+import d from '../../data/screen-friends.json';
+import inv from '../../data/investigations.json';
+const meta = inv.find((i) => i.id === '007');
+const u = (p) => import.meta.env.BASE_URL.replace(/\/$/, '') + p;
+const fmt = (s) => new Date(s + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const statuses = [
+  ['verified', 'Checked against an official or primary source'],
+  ['reported', 'From a credible source, not yet independently confirmed'],
+  ['disputed', 'Sources or evidence disagree'],
+  ['computed', 'My own calculation from cited data'],
+  ['interpretation', 'My opinion — argue with it'],
+];
+const counts = Object.fromEntries(statuses.map(([s]) => [s, d.claims.filter((c) => c.status === s).length]));
+const toc = [
+  ['question', 'The question'], ['history', 'From TV hosts to streamers'], ['tricks', 'Why the screen works'], ['check', 'Check your own'],
+  ['numbers', 'The numbers'], ['lonely', 'Is it a loneliness thing?'], ['ending', 'When they leave'], ['claims', 'Claims ledger'], ['debate', 'The debate'], ['understanding', 'My understanding'], ['sources', 'Sources'],
+];
+const items = [
+  ['enjoy', 'My friends and I talk about what they post or do.'],
+  ['enjoy', 'I put them on when I am bored, tired or eating alone.'],
+  ['enjoy', 'Learning about their life is just fun.'],
+  ['close', 'It feels like I actually know them.'],
+  ['close', 'I think we would get along if we met.'],
+  ['close', 'When they have a bad day, it changes my mood.'],
+  ['strong', 'I would feel hurt if they ignored me or my comment.'],
+  ['strong', 'I check on what they are doing many times a day.'],
+  ['strong', 'I spend money or time on them that I later regret.'],
+];
+---
+<Base title={meta.title} description={meta.dek}>
+  <header class="wrap head">
+    <div class="meta kicker"><span class="n">Investigation {meta.id}</span><span>{meta.field}</span><span class={`pill s-${meta.status}`}><i></i>{meta.status}</span></div>
+    <h1>{meta.title}</h1>
+    <p class="lede read">{meta.dek}</p>
+    <div class="meta facts">
+      <span>Opened <b>{fmt(meta.started)}</b></span>
+      <span>Last observation <b>{fmt(meta.updated)}</b></span>
+      <span><b>{d.sources.length}</b> sources</span>
+      <span><b>{d.claims.length}</b> claims</span>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <aside class="toc">
+      <div class="meta">Contents</div>
+      <ol>{toc.map(([id, l], k) => <li><a href={`#${id}`}><span>{String(k + 1).padStart(2, '0')}</span>{l}</a></li>)}</ol>
+    </aside>
+
+    <article>
+      <section id="question" class="sec">
+        <div class="meta sn">The question</div>
+        <p class="q">How can we feel close to someone we only ever see on a screen?</p>
+        <Spark spark={meta.spark} />
+        <p class="read">You know their dog's name, their breakup, how they sound when they're tired. They don't know you exist. Psychologists have a word for this, and it turned 70 this year: parasocial <a class="sref" href="#S1">[S1]</a>.</p>
+        <p class="read">This post is about real people on screens: YouTubers, streamers, actors, podcast voices. My earlier post, <a href={u('/investigations/intimacy-at-a-distance/')}>Intimacy at a distance</a>, looked at the same feeling with AI companions.</p>
+        <p class="read small"><a href="https://github.com/abhiramiramadas/observatory/blob/main/research/007-friends-who-dont-know-you.md" target="_blank" rel="noopener">Read the full research notes</a></p>
+      </section>
+
+      <section id="history" class="sec">
+        <div class="meta sn">From TV hosts to streamers</div>
+        <h2>An old feeling with new tools</h2>
+        <ol class="timeline">
+          <li><span class="meta">1956</span><p><b>Horton and Wohl</b> watch TV hosts talk to the camera as if to a friend, and call the audience's bond "para-social": intimacy at a distance <a class="sref" href="#S1">[S1]</a>.</p></li>
+          <li><span class="meta">2002</span><p><b>The Celebrity Attitude Scale</b> sorts fan feelings into three levels, from fun and gossip to something compulsive <a class="sref" href="#S10">[S10]</a>.</p></li>
+          <li><span class="meta">2004</span><p><b>Friends ends.</b> Researchers measure fans' "parasocial breakup" and find it behaves like a real one <a class="sref" href="#S7">[S7]</a>.</p></li>
+          <li><span class="meta">2009</span><p><b>Social surrogacy:</b> favourite shows give people a feeling of belonging <a class="sref" href="#S5">[S5]</a>.</p></li>
+          <li><span class="meta">2021</span><p><b>Live streaming</b> lets the creator answer back sometimes, making it "one-and-a-half sided" <a class="sref" href="#S9">[S9]</a>.</p></li>
+          <li class="now"><span class="meta">2025</span><p><b>"Parasocial"</b> is Cambridge Dictionary's Word of the Year, now defined to include AI <a class="sref" href="#S14">[S14]</a>.</p></li>
+        </ol>
+      </section>
+
+      <section id="tricks" class="sec">
+        <div class="meta sn">Why the screen works</div>
+        <h2>Five things that make a stranger feel close</h2>
+        <div class="lenses">
+          <div class="card lens"><h3>They look at you</h3><p>In an experiment, viewers felt more mutual contact when a performer faced the camera and spoke to them <a class="sref" href="#S3">[S3]</a>. Your brain reads eye contact as eye contact.</p></div>
+          <div class="card lens"><h3>They talk to you</h3><p>"Hey guys", "you", "let me tell you something". Being addressed directly was the other half of that effect <a class="sref" href="#S3">[S3]</a>.</p></div>
+          <div class="card lens"><h3>They're always there</h3><p>The same time every week, or every day. Friendships grow from repeated time together; so do these <a class="sref" href="#S2">[S2]</a>.</p></div>
+          <div class="card lens"><h3>They tell you things</h3><p>Their breakups, their bad days. You get the closeness of hearing secrets with none of the risk of telling yours.</p></div>
+          <div class="card lens"><h3>Sometimes they answer</h3><p>A reply in chat, a heart on a comment. The small chance of being noticed makes it "one-and-a-half sided" <a class="sref" href="#S9">[S9]</a>.</p></div>
+        </div>
+        <p class="read muted small">Researchers separate two things: feeling it <em>during</em> a video (parasocial interaction) and the lasting bond (parasocial relationship). They're related, but only moderately <a class="sref" href="#S2">[S2]</a> <a class="sref" href="#S4">[S4]</a>.</p>
+      </section>
+
+      <section id="check" class="sec">
+        <div class="meta sn">Check your own</div>
+        <h2>Think of one person you watch</h2>
+        <p class="read">Pick a creator, actor or streamer, then answer honestly. Nothing leaves your browser.</p>
+        <div class="card quiz">
+          <label class="who"><span class="meta">Who are you thinking of? (optional)</span><input id="who" type="text" maxlength="40" placeholder="Their name" autocomplete="off" /></label>
+          <ol class="qs">
+            {items.map(([t, s], k) => (
+              <li data-tier={t}>
+                <p>{s}</p>
+                <div class="opts" role="radiogroup" aria-label={s}>
+                  {['Never', 'Sometimes', 'Often'].map((o, v) => <label><input type="radio" name={`q${k}`} value={v} /><span>{o}</span></label>)}
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div id="result" class="result" aria-live="polite" hidden>
+            <h3 id="rh"></h3>
+            <div class="bars">
+              <div><span class="meta">Enjoying</span><div class="bar"><i data-b="enjoy"></i></div></div>
+              <div><span class="meta">Feeling close</span><div class="bar"><i data-b="close"></i></div></div>
+              <div><span class="meta">Strong pull</span><div class="bar"><i data-b="strong"></i></div></div>
+            </div>
+            <p id="rt"></p>
+          </div>
+          <p class="meta hint" id="hint">Answer all nine to see your result.</p>
+        </div>
+        <p class="read muted small">I wrote these nine statements myself, loosely following the three levels of the Celebrity Attitude Scale <a class="sref" href="#S10">[S10]</a>. It's a way to notice your own feelings, not a validated test or a diagnosis.</p>
+      </section>
+
+      <section id="numbers" class="sec">
+        <div class="meta sn">The numbers</div>
+        <h2>What the research adds up to</h2>
+        <div class="tiles3">
+          <div><div class="meta">Studies in the biggest meta-analysis</div><div class="tn">120</div><div class="meta">four decades of research <a class="sref" href="#S2">[S2]</a></div></div>
+          <div><div class="meta">Link with loneliness in those studies</div><div class="tn">None</div><div class="meta">not statistically significant <a class="sref" href="#S2">[S2]</a></div></div>
+          <div><div class="meta">Influencer bonds and good outcomes</div><div class="tn">r 0.38</div><div class="meta">and bad outcomes r 0.24 <a class="sref" href="#S12">[S12]</a></div></div>
+          <div><div class="meta">Strongest link, in teenagers</div><div class="tn">r 0.44</div><div class="meta">vs 0.15 in adults <a class="sref" href="#S12">[S12]</a></div></div>
+          <div><div class="meta">Studies now about social media</div><div class="tn">40%</div><div class="meta">up from 17% before 2016 <a class="sref" href="#S13">[S13]</a></div></div>
+          <div><div class="meta">Neighbours fans surveyed on grief</div><div class="tn">~1,300</div><div class="meta">after the 2022 finale <a class="sref" href="#S8">[S8]</a></div></div>
+        </div>
+        <p class="read muted small">An r of 0.38 is a moderate link, not proof of cause. Most of these studies ask people once, at one moment, and the samples skew young, female and university-educated <a class="sref" href="#S13">[S13]</a>.</p>
+      </section>
+
+      <section id="lonely" class="sec">
+        <div class="meta sn">Is it a loneliness thing?</div>
+        <h2>Not caused by it, but used for it</h2>
+        <p class="read">The stereotype is that only lonely people get attached to someone on a screen. Across 120 studies, that link didn't show up <a class="sref" href="#S2">[S2]</a>. People with full social lives have these bonds too.</p>
+        <p class="read">But loneliness changes when we reach for them. Students said they put on favourite shows when lonely and felt less lonely watching. In a lab, just thinking about a favourite show softened the hit to mood and self-esteem after recalling a fight with someone close <a class="sref" href="#S5">[S5]</a>.</p>
+        <p class="read">My reading (an <span class="s-interpretation">interpretation</span>): both are true at once. Having a favourite creator is normal. Needing them most on lonely nights is also normal. The question is whether they sit beside your people or stand in for them. In my AI-companion reanalysis, that kind of relief was real but reset by the next day.</p>
+      </section>
+
+      <section id="ending" class="sec">
+        <div class="meta sn">When they leave</div>
+        <h2>Breakups with people who never knew you</h2>
+        <p class="read">When Friends ended, the stronger a fan's bond with their favourite character, the more upset they were <a class="sref" href="#S7">[S7]</a>. Just imagining losing a favourite character, people expected reactions like a real breakup, and anxiously attached people expected the worst, the same pattern as in real relationships <a class="sref" href="#S6">[S6]</a>. When Neighbours ended after 37 years, fans described grief, loss and no sense of closure <a class="sref" href="#S8">[S8]</a>.</p>
+        <p class="read">It can also sour while they're still here. Most fans stay at the fun-and-gossip level; a smaller group feels it as intense and personal, and that level goes with poorer mental health <a class="sref" href="#S11">[S11]</a>. In June 2025, searches for "parasocial" spiked after streamer IShowSpeed blocked a fan who called himself his "number 1 parasocial" <a class="sref" href="#S15">[S15]</a>.</p>
+      </section>
+
+      <section id="claims" class="sec">
+        <div class="meta sn">Claims ledger</div>
+        <h2>What I'm claiming, and how sure</h2>
+        <div class="filters" role="group" aria-label="Filter claims">
+          <button class="btn" data-f="all" aria-pressed="true">All {d.claims.length}</button>
+          {statuses.filter(([s]) => counts[s] > 0).map(([s]) => <button class="btn" data-f={s} aria-pressed="false"><span class={`s-${s}`}>●</span> {s} {counts[s]}</button>)}
+        </div>
+        <ol class="claims">
+          {d.claims.map((c) => (
+            <li data-status={c.status}>
+              <span class="meta cid">{c.id}</span>
+              <div>
+                <p>{c.text}</p>
+                {c.note && <p class="note">{c.note}</p>}
+                <div class="cmeta">
+                  <span class={`pill s-${c.status}`}><i></i>{c.status}</span>
+                  {c.src.map((s) => <a class="meta" href={`#${s}`}>[{s}]</a>)}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <dl class="key">{statuses.map(([s, l]) => <div><dt class={`s-${s}`}>● {s}</dt><dd>{l}</dd></div>)}</dl>
+      </section>
+
+      <section id="debate" class="sec">
+        <div class="meta sn">The debate</div>
+        <h2>Is it good for us?</h2>
+        <p class="read">I've tried to write each side the way its best advocates would. Toggle between them.</p>
+        <div class="toggle" role="tablist">
+          <button class="btn" role="tab" data-side="for" aria-pressed="true">{d.debate.for.title}</button>
+          <button class="btn" role="tab" data-side="against" aria-pressed="false">{d.debate.against.title}</button>
+        </div>
+        {['for', 'against'].map((k) => (
+          <div class="side-panel" data-panel={k} hidden={k !== 'for'}>
+            <ol>{d.debate[k].points.map((p) => <li>{p}</li>)}</ol>
+          </div>
+        ))}
+        <h3 class="alt-h">Middle paths people suggest</h3>
+        <ul class="alts">{d.debate.alternatives.map((a, k) => <li><span class="meta">{String.fromCharCode(65 + k)}</span>{a}</li>)}</ul>
+      </section>
+
+      <section id="understanding" class="sec">
+        <div class="meta sn">My understanding</div>
+        <div class="two">
+          <div>
+            <h3>Belief changelog</h3>
+            <ol class="log">{d.changelog.map((e) => <li><span class="meta">{fmt(e.date)}</span><p>{e.text}</p></li>)}</ol>
+          </div>
+          <div>
+            <h3>Predictions</h3>
+            <p class="muted small">Written down so I can be checked.</p>
+            <ul class="preds">
+              {d.predictions.map((p) => (
+                <li class="card">
+                  <p>{p.text}</p>
+                  <div class="pbar"><span style={`width:${p.confidence}%`}></span></div>
+                  <div class="meta prow"><span><b>{p.confidence}%</b> confident</span><span>Resolves {fmt(p.resolves)}</span><span class={p.outcome === null ? 's-open' : p.outcome ? 's-answered' : 's-disputed'}>{p.outcome === null ? 'pending' : p.outcome ? 'right' : 'wrong'}</span></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="sources" class="sec">
+        <div class="meta sn">Sources</div>
+        <ol class="sources">
+          {d.sources.map((s) => (
+            <li id={s.id}>
+              <span class="meta sid">{s.id}</span>
+              <div><a href={s.url} rel="noopener" target="_blank">{s.title}</a><div class="meta">{s.who}, {s.type}, {s.date}</div></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .head { padding-top: 72px; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
+  .head h1 em { color: inherit; font-style: normal; }
+  .head .lede { margin: 22px 0 28px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+  .layout { display: grid; grid-template-columns: 200px 1fr; gap: 56px; }
+  .layout > article { min-width: 0; }
+  .toc { position: sticky; top: 90px; align-self: start; padding-top: 72px; }
+  .toc ol { list-style: none; padding: 0; margin: 12px 0 0; }
+  .toc a { display: flex; gap: 10px; padding: 5px 0; font-size: 15px; color: var(--mute); text-decoration: none; }
+  .toc a span { font-family: var(--mono); font-size: 11px; color: var(--dim); padding-top: 3px; }
+  .toc a:hover, .toc a.on { color: var(--star); }
+  .toc a.on span { color: var(--amber); }
+  @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } .toc { display: none; } }
+
+  .sec { padding-top: 80px; scroll-margin-top: 70px; }
+  .sn { color: var(--amber); margin-bottom: 16px; }
+  .asof { color: var(--mute); margin-left: 10px; }
+  .sec h2 { margin-bottom: 16px; }
+  .small { font-size: 16px; }
+  .q { font-family: var(--serif); font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; margin: 0 0 24px; }
+  .hl { color: inherit; }
+
+  .timeline { list-style: none; padding: 0; margin: 0 0 8px; border-left: 1px solid var(--line-2); }
+  .timeline li { position: relative; padding: 0 0 22px 28px; display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
+  .timeline li::before { content: ''; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--star-2); }
+  .timeline li.now::before { background: var(--amber); box-shadow: 0 0 0 5px var(--amber-soft); }
+  .timeline p { margin: 0; font-size: 17.5px; }
+  .timeline .meta { padding-top: 3px; }
+  @media (max-width: 600px) { .timeline li { grid-template-columns: 1fr; gap: 2px; } }
+
+  .levers { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 0; }
+  .levers.three { grid-template-columns: repeat(3, 1fr); }
+  .lever { padding: 24px; }
+  .lever h3 { margin: 10px 0 10px; }
+  .lever p { margin: 0 0 16px; font-size: 17px; color: var(--star-2); }
+  @media (max-width: 900px) { .levers.three { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) { .levers { grid-template-columns: 1fr; } }
+
+  .cmp { padding: 22px 24px; }
+  .cases { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .cases .btn { font-size: 13px; }
+  .zone { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .rule { display: inline-block; padding: 6px 12px; border-radius: 6px; font-size: 15.5px; border: 1px solid var(--line-2); width: max-content; }
+  .r-c { background: var(--amber-soft); border-color: var(--amber); color: var(--star); }
+  .r-f { background: rgba(240, 100, 100, .14); border-color: #e06c6c; color: var(--star); }
+  .r-o { background: rgba(110, 190, 220, .12); border-color: var(--cyan); color: var(--star); }
+  .r-b { color: var(--mute); }
+  .cnote { margin: 16px 0 6px; font-size: 16.5px; color: var(--star-2); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--line-2); display: inline-block; }
+  .dot.r-c { background: var(--amber); } .dot.r-f { background: #e06c6c; } .dot.r-o { background: var(--cyan); }
+
+  .claims { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .claims li { display: grid; grid-template-columns: 54px 1fr; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .claims li[hidden] { display: none; }
+  .claims p { margin: 0; font-size: 18px; }
+  .claims .note { margin-top: 8px; font-size: 15.5px; color: var(--mute); border-left: 2px solid var(--line-2); padding-left: 12px; }
+  .cid { padding-top: 4px; }
+  .cmeta { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  .cmeta a { text-decoration: none; color: var(--cyan); }
+  .key { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 26px 0 0; }
+  .key dt { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; }
+  .key dd { margin: 4px 0 0; font-size: 14.5px; color: var(--mute); }
+
+  .side-panel ol { padding-left: 22px; margin: 8px 0 0; }
+  .side-panel li { margin-bottom: 14px; padding-left: 6px; }
+  .side-panel li::marker { font-family: var(--mono); color: var(--amber); font-size: 13px; }
+  .alt-h { margin: 40px 0 14px; font-size: 26px; }
+  .alts { list-style: none; padding: 0; margin: 0; }
+  .alts li { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 17.5px; }
+  .alts .meta { color: var(--amber); padding-top: 3px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+  .two h3 { margin-bottom: 14px; }
+  .log { list-style: none; padding: 0; margin: 0; }
+  .log li { padding: 14px 0; border-top: 1px solid var(--line); }
+  .log p { margin: 6px 0 0; font-size: 16.5px; color: var(--star-2); }
+  .preds { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 12px; }
+  .preds li { padding: 18px; }
+  .preds p { margin: 0 0 14px; font-size: 17px; }
+  .pbar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .pbar span { display: block; height: 100%; background: var(--amber); }
+  .prow { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+
+  .sources { list-style: none; padding: 0; margin: 0; }
+  .sources li { display: grid; grid-template-columns: 54px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); scroll-margin-top: 80px; font-size: 17px; }
+  .sources li:target { background: var(--amber-soft); }
+  .sources a { overflow-wrap: anywhere; }
+  .sid { color: var(--cyan); padding-top: 4px; }
+
+  .tiles3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 22px 0; }
+  .tiles3 > div { background: var(--ink-2); padding: 16px; }
+  .tn { font-family: var(--serif); font-size: 38px; line-height: 1.1; }
+  @media (max-width: 600px) { .tiles3 { grid-template-columns: 1fr; } }
+  .sref { color: var(--cyan); text-decoration: none; margin-left: 2px; font-family: var(--mono); font-size: 12px; }
+
+  .tracker { padding: 22px 24px; }
+  .tracker svg { width: 100%; height: auto; display: block; margin: 8px 0 18px; }
+  .tracker .ax { font: 12px var(--body); fill: var(--mute); }
+  .tracker circle { transition: opacity .15s; }
+  .tracker circle.dim { opacity: .12; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+  .dlist { list-style: none; padding: 0; margin: 0; max-height: 360px; overflow: auto; border-top: 1px solid var(--line); }
+  .dlist li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 16.5px; }
+  .dlist li[hidden] { display: none; }
+  .lenses { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 18px; }
+  .lens { padding: 20px 22px; }
+  .lens h3 { font-size: 21px; margin-bottom: 8px; }
+  .lens p { margin: 0; font-size: 16.5px; color: var(--star-2); }
+  .alts i { font-style: italic; }
+
+  .quiz { padding: 22px 24px; }
+  .who { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+  .who input { font: 17px var(--body); padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--star); max-width: 320px; }
+  .qs { list-style: none; padding: 0; margin: 0; counter-reset: q; }
+  .qs li { padding: 14px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 10px 18px; align-items: center; }
+  .qs p { margin: 0; font-size: 17px; }
+  @media (max-width: 640px) { .qs li { grid-template-columns: 1fr; } }
+  .opts { display: flex; gap: 6px; }
+  .opts label { cursor: pointer; }
+  .opts input { position: absolute; opacity: 0; pointer-events: none; }
+  .opts span { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 14.5px; background: #fff; }
+  .opts input:checked + span { background: var(--star); color: #fff; border-color: var(--star); }
+  .opts input:focus-visible + span { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .result { margin-top: 18px; padding-top: 18px; border-top: 2px solid var(--star); }
+  .result h3 { font-size: 24px; margin-bottom: 12px; }
+  .bars { display: grid; gap: 10px; margin-bottom: 12px; }
+  .bars > div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; }
+  .bar { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--amber); transition: width .3s; }
+  .bar i[data-b="strong"] { background: #c0392f; }
+  .result p { margin: 0; font-size: 17px; color: var(--star-2); }
+  .hint { margin-top: 12px; }
+</style>
+
+<script>
+  // ---------- claims filter ----------
+  document.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.f;
+    document.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('.claims li').forEach((li) => { li.hidden = f !== 'all' && li.dataset.status !== f; });
+  }));
+
+  // ---------- debate toggle ----------
+  document.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-side]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== b.dataset.side; });
+  }));
+
+  // ---------- toc highlight ----------
+  const links = [...document.querySelectorAll('.toc a')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('.sec').forEach((s) => io.observe(s));
+
+  // ---------- self-check ----------
+  const qs = [...document.querySelectorAll('.qs li')];
+  const res = document.getElementById('result'), hint = document.getElementById('hint');
+  const who = document.getElementById('who');
+  const update = () => {
+    const ans = qs.map((li) => li.querySelector('input:checked'));
+    if (ans.some((a) => !a)) { res.hidden = true; hint.hidden = false; return; }
+    const sum = { enjoy: 0, close: 0, strong: 0 };
+    qs.forEach((li, k) => { sum[li.dataset.tier] += Number(ans[k].value); });
+    Object.entries(sum).forEach(([t, v]) => { document.querySelector(`[data-b="${t}"]`).style.width = (v / 6 * 100) + '%'; });
+    const name = who.value.trim() || 'them';
+    let h, t;
+    if (sum.strong >= 4) { h = `${name} has a strong pull on you`; t = 'Hurt, checking often, regret about time or money: this is the level researchers link with poorer well-being. Worth asking whether they sit beside your people or stand in for them.'; }
+    else if (sum.close >= 4) { h = `${name} feels like a friend`; t = 'You feel you know them and their mood reaches you. That is the ordinary parasocial bond most people have with someone. It tends to hurt when they leave.'; }
+    else if (sum.enjoy + sum.close >= 3) { h = `${name} is good company`; t = 'Fun, background comfort, something to talk about with friends. This is where most fans stay.'; }
+    else { h = `${name} is just someone you watch`; t = 'Not much of a bond here. Try thinking of the person you would miss most if they quit.'; }
+    document.getElementById('rh').textContent = h;
+    document.getElementById('rt').textContent = t;
+    res.hidden = false; hint.hidden = true;
+  };
+  document.querySelectorAll('.qs input').forEach((i) => i.addEventListener('change', update));
+  who.addEventListener('input', update);
+</script>

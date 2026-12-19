@@ -1,0 +1,332 @@
+{
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Mass communication and para-social interaction: observations on intimacy at a distance",
+      "who": "Donald Horton and R. Richard Wohl",
+      "type": "Journal article, Psychiatry 19(3)",
+      "date": "1956",
+      "url": "https://doi.org/10.1080/00332747.1956.11023049"
+    },
+    {
+      "id": "S2",
+      "title": "Antecedents and effects of parasocial relationships: a meta-analysis",
+      "who": "Riva Tukachinsky, Nathan Walter, Camille J. Saucier",
+      "type": "Meta-analysis, Journal of Communication 70(6)",
+      "date": "2020",
+      "url": "https://doi.org/10.1093/joc/jqaa034"
+    },
+    {
+      "id": "S3",
+      "title": "Horton and Wohl revisited: exploring viewers' experience of parasocial interaction",
+      "who": "Tilo Hartmann and Charlotte Goldhoorn",
+      "type": "Experiment, Journal of Communication 61(6)",
+      "date": "2011",
+      "url": "https://doi.org/10.1111/j.1460-2466.2011.01595.x"
+    },
+    {
+      "id": "S4",
+      "title": "Parasocial interaction and parasocial relationship: conceptual clarification and a critical assessment of measures",
+      "who": "Jayson L. Dibble, Tilo Hartmann, Sarah F. Rosaen",
+      "type": "Experiment, Human Communication Research 42(1)",
+      "date": "2016",
+      "url": "https://doi.org/10.1111/hcre.12063"
+    },
+    {
+      "id": "S5",
+      "title": "Social surrogacy: how favored television programs provide the experience of belonging",
+      "who": "Jaye L. Derrick, Shira Gabriel, Kurt Hugenberg",
+      "type": "Four studies, Journal of Experimental Social Psychology 45(2)",
+      "date": "2009",
+      "url": "https://doi.org/10.1016/j.jesp.2008.12.003"
+    },
+    {
+      "id": "S6",
+      "title": "Parasocial break-up from favorite television characters: the role of attachment styles and relationship intensity",
+      "who": "Jonathan Cohen",
+      "type": "Survey, Journal of Social and Personal Relationships 21(2)",
+      "date": "2004",
+      "url": "https://doi.org/10.1177/0265407504041374"
+    },
+    {
+      "id": "S7",
+      "title": "When good Friends say goodbye: a parasocial breakup study",
+      "who": "Keren Eyal and Jonathan Cohen",
+      "type": "Survey, Journal of Broadcasting and Electronic Media",
+      "date": "2006",
+      "url": "https://cris.haifa.ac.il/en/publications/when-good-friends-say-goodbye-a-parasocial-breakup-study/"
+    },
+    {
+      "id": "S8",
+      "title": "When TV neighbours become good friends: understanding Neighbours fans' feelings of grief and loss at the end of the series",
+      "who": "Adam Gerace",
+      "type": "Survey, PLOS ONE 19(6)",
+      "date": "2024",
+      "url": "https://doi.org/10.1371/journal.pone.0302160"
+    },
+    {
+      "id": "S9",
+      "title": "The one-and-a-half sided parasocial relationship: the curious case of live streaming",
+      "who": "Rachel Kowert and Emory Daniel Jr.",
+      "type": "Theory paper, Computers in Human Behavior Reports 4",
+      "date": "2021",
+      "url": "https://doi.org/10.1016/j.chbr.2021.100150"
+    },
+    {
+      "id": "S10",
+      "title": "Conceptualization and measurement of celebrity worship",
+      "who": "Lynn McCutcheon, Rense Lange, James Houran",
+      "type": "Scale development, British Journal of Psychology 93(1)",
+      "date": "2002",
+      "url": "https://doi.org/10.1348/000712602162454"
+    },
+    {
+      "id": "S11",
+      "title": "Celebrity worship: review of the levels and what they relate to",
+      "who": "Sheridan, Maltby and colleagues, summarised in SAGE Open",
+      "type": "Study and review, SAGE Open",
+      "date": "2013",
+      "url": "https://journals.sagepub.com/doi/full/10.1177/2158244013494221"
+    },
+    {
+      "id": "S12",
+      "title": "Parasocial engagement with social media influencers and mental health outcomes: systematic review and meta-analysis",
+      "who": "Yixuan Li, Zihao Liu, Fangqing Liu",
+      "type": "Meta-analysis, JMIR Mental Health",
+      "date": "2026",
+      "url": "https://mental.jmir.org/2026/1/e96331"
+    },
+    {
+      "id": "S13",
+      "title": "Research trends on parasocial interactions and relationships with media characters: a review of 281 studies from 2016 to 2020",
+      "who": "Holger Schramm, Nicole Liebers, Laurenz Biniak, Franca Dettmar",
+      "type": "Review, Frontiers in Psychology 15",
+      "date": "2024",
+      "url": "https://doi.org/10.3389/fpsyg.2024.1418564"
+    },
+    {
+      "id": "S14",
+      "title": "Cambridge Dictionary reveals Word of the Year 2025: parasocial",
+      "who": "University of Cambridge",
+      "type": "News release",
+      "date": "2025-11-18",
+      "url": "https://www.cam.ac.uk/news/cambridge-dictionary-reveals-word-of-the-year-2025"
+    },
+    {
+      "id": "S15",
+      "title": "What does parasocial mean? Cambridge Dictionary coins term as Word of the Year",
+      "who": "The Nightly",
+      "type": "News",
+      "date": "2025-11",
+      "url": "https://thenightly.com.au/society/what-does-parasocial-mean-cambridge-dictionary-coins-term-as-word-of-the-year-c-20723621"
+    },
+    {
+      "id": "S16",
+      "title": "Live streams on Twitch help viewers cope with difficult periods in life",
+      "who": "Jan de Wit, Alicia van der Kraan, Joep Theeuwes",
+      "type": "Interview study, Frontiers in Psychology 11",
+      "date": "2020",
+      "url": "https://doi.org/10.3389/fpsyg.2020.586975"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "status": "verified",
+      "text": "The word 'parasocial' was coined in 1956 by two University of Chicago sociologists describing how TV viewers felt a face-to-face bond with on-screen hosts.",
+      "src": [
+        "S1",
+        "S14"
+      ]
+    },
+    {
+      "id": "C2",
+      "status": "verified",
+      "text": "In an experiment with 198 viewers, people felt a stronger sense of mutual contact when a TV performer looked at the camera and spoke to them directly.",
+      "src": [
+        "S3"
+      ]
+    },
+    {
+      "id": "C3",
+      "status": "verified",
+      "text": "Feeling it during one video (parasocial interaction) and feeling a lasting bond (parasocial relationship) are different things, and only moderately related.",
+      "src": [
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "id": "C4",
+      "status": "verified",
+      "text": "A meta-analysis of 120 studies found no significant link between social shortcomings, like loneliness, and having parasocial relationships.",
+      "src": [
+        "S2"
+      ],
+      "note": "The authors read this as parasocial bonds extending a social life rather than replacing one."
+    },
+    {
+      "id": "C5",
+      "status": "verified",
+      "text": "Students reported turning to favourite shows when lonely and feeling less lonely while watching them.",
+      "src": [
+        "S5"
+      ]
+    },
+    {
+      "id": "C6",
+      "status": "verified",
+      "text": "Thinking about a favourite show protected people's mood and self-esteem after they were reminded of a threat to a close relationship.",
+      "src": [
+        "S5"
+      ]
+    },
+    {
+      "id": "C7",
+      "status": "verified",
+      "text": "Viewers imagining the loss of a favourite character expected reactions like those after a real breakup, and anxiously attached people expected the worst.",
+      "src": [
+        "S6"
+      ]
+    },
+    {
+      "id": "C8",
+      "status": "verified",
+      "text": "After the Friends finale, how strong someone's bond was with their favourite character was the best predictor of their distress.",
+      "src": [
+        "S7"
+      ]
+    },
+    {
+      "id": "C9",
+      "status": "verified",
+      "text": "Neighbours fans surveyed after it ended in 2022 reported grief, loss and sometimes no sense of closure, strongest in those with empathic bonds to a character.",
+      "src": [
+        "S8"
+      ]
+    },
+    {
+      "id": "C10",
+      "status": "reported",
+      "text": "Live streaming makes the bond 'one-and-a-half sided': viewers can sometimes get a reply, which deepens the feeling.",
+      "src": [
+        "S9"
+      ],
+      "note": "This is a theory paper, not a measured result."
+    },
+    {
+      "id": "C11",
+      "status": "reported",
+      "text": "Some viewers say Twitch streams helped them get through hard periods of their lives.",
+      "src": [
+        "S16"
+      ]
+    },
+    {
+      "id": "C12",
+      "status": "verified",
+      "text": "A 2026 meta-analysis found parasocial bonds with influencers linked to both better outcomes (r = 0.38) and worse ones (r = 0.24), with the strongest links in teenagers.",
+      "src": [
+        "S12"
+      ]
+    },
+    {
+      "id": "C13",
+      "status": "verified",
+      "text": "Most fans stay at an 'entertainment and social' level of interest; a more intense, personal level is linked to poorer mental health.",
+      "src": [
+        "S10",
+        "S11"
+      ]
+    },
+    {
+      "id": "C14",
+      "status": "verified",
+      "text": "Social and new media were 40% of parasocial studies in 2016–2020, up from 17% before; TV and film fell from about half to a quarter.",
+      "src": [
+        "S13"
+      ]
+    },
+    {
+      "id": "C15",
+      "status": "disputed",
+      "text": "Whether parasocial bonds are mostly good or mostly bad for people is unsettled. Most studies are one-off surveys of young, female university students.",
+      "src": [
+        "S12",
+        "S13"
+      ]
+    },
+    {
+      "id": "C16",
+      "status": "verified",
+      "text": "Cambridge Dictionary made 'parasocial' its 2025 Word of the Year, and widened the definition to include AI.",
+      "src": [
+        "S14"
+      ]
+    },
+    {
+      "id": "C17",
+      "status": "interpretation",
+      "text": "Loneliness doesn't seem to cause parasocial bonds, but lonely moments are when people lean on them. That is how C4 and C5 can both be true.",
+      "src": [
+        "S2",
+        "S5"
+      ]
+    },
+    {
+      "id": "C18",
+      "status": "interpretation",
+      "text": "Creators now use, on purpose, almost every cue that makes closeness feel real: looking into the lens, daily uploads, personal confessions, replying to comments. Part of the feeling is designed.",
+      "src": [
+        "S3",
+        "S9"
+      ]
+    }
+  ],
+  "debate": {
+    "for": {
+      "title": "Mostly healthy",
+      "points": [
+        "Parasocial bonds extend a social life rather than replace it; across 120 studies they aren't a sign of loneliness [S2].",
+        "A favourite show or creator can protect mood and self-esteem on a bad day [S5].",
+        "The positive links with well-being are stronger than the negative ones [S12].",
+        "Grieving a show or a creator is normal: it shows the bond mattered, like any loss [S8]."
+      ]
+    },
+    "against": {
+      "title": "Lopsided by design",
+      "points": [
+        "Platforms earn money from fans who feel like friends: memberships, donations, the fan who calls himself someone's 'number 1 parasocial' [S9] [S15].",
+        "The strongest links, including the harmful ones, are in teenagers [S12].",
+        "Intense personal attachment is tied to poorer mental health [S11].",
+        "The research is too young, too female and too survey-based to call any of this harmless [S13]."
+      ]
+    },
+    "alternatives": [
+      "Treat it like a snack, not a meal: fine alongside real relationships, a problem instead of them.",
+      "Creators being open about the limits: 'I don't know you, and that's okay.'",
+      "Teaching teenagers how closeness cues on camera work, the way ads are taught.",
+      "Studies that follow the same people for years, instead of one-off surveys."
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-19",
+      "text": "Opened this investigation with the research notes: where the word came from, what makes a screen feel close, what it does to loneliness, and how it ends."
+    }
+  ],
+  "predictions": [
+    {
+      "text": "A study that follows the same people for at least a year, on influencer bonds and mental health, is published by the end of 2027.",
+      "confidence": 60,
+      "resolves": "2027-12-31",
+      "outcome": null
+    },
+    {
+      "text": "YouTube, Twitch or Instagram adds a well-being nudge about time or money spent on a single creator by the end of 2028.",
+      "confidence": 15,
+      "resolves": "2028-12-31",
+      "outcome": null
+    }
+  ]
+}
