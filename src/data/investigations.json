@@ -1,5 +1,21 @@
 [
   {
+    "id": "006",
+    "slug": "one-door-at-a-time",
+    "title": "One door at a time",
+    "dek": "How women in Afghanistan lost almost every public right in five years, decree by decree, and why the world adjusted.",
+    "field": "Politics · Human rights",
+    "status": "investigating",
+    "started": "2026-12-19",
+    "updated": "2026-12-19",
+    "stats": {
+      "sources": 20,
+      "claims": 16,
+      "tools": 1
+    },
+    "spark": null
+  },
+  {
     "id": "005",
     "slug": "why-we-cover",
     "title": "Why we cover what we cover",

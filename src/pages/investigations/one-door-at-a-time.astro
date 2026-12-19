@@ -1,0 +1,376 @@
+---
+import Base from '../../layouts/Base.astro';
+import Spark from '../../components/Spark.astro';
+import d from '../../data/afghanistan.json';
+import inv from '../../data/investigations.json';
+const meta = inv.find((i) => i.id === '006');
+const fmt = (s) => new Date(s + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const mon = (s) => new Date(s + '-01T00:00:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+const statuses = [
+  ['verified', 'Checked against an official or primary source'],
+  ['reported', 'From a credible source, not yet independently confirmed'],
+  ['disputed', 'Sources or evidence disagree'],
+  ['computed', 'My own calculation from cited data'],
+  ['interpretation', 'My opinion — argue with it'],
+];
+const counts = Object.fromEntries(statuses.map(([s]) => [s, d.claims.filter((c) => c.status === s).length]));
+const toc = [
+  ['question', 'The question'], ['history', 'A century of swings'], ['tracker', 'One door at a time'], ['numbers', 'The numbers'],
+  ['why', 'How it gets explained'], ['resist', 'Resistance'], ['books', 'Books'], ['claims', 'Claims ledger'], ['debate', 'The debate'], ['understanding', 'My understanding'], ['sources', 'Sources'],
+];
+const cats = { school: 'School', work: 'Work', movement: 'Movement and public space', dress: 'Dress and voice', health: 'Health', rights: 'Institutions' };
+const catColor = { school: '#0a7c8c', work: '#c0392f', movement: '#6247b8', dress: '#9a6a00', health: '#2c7d3c', rights: '#587680' };
+// tracker chart geometry: months from Aug 2021 to Feb 2026
+const mIdx = (s) => (Number(s.slice(0, 4)) - 2021) * 12 + Number(s.slice(5, 7)) - 8;
+const last = mIdx('2026-02');
+const W = 720, H = 240, L = 40, R = 16, T = 18, B = 34;
+const X = (m) => L + (m / last) * (W - L - R);
+const n = d.decrees.length;
+const Y = (k) => H - B - (k / n) * (H - T - B);
+const pts = d.decrees.map((x, i) => ({ ...x, m: mIdx(x.date), k: i + 1 }));
+let path = `M${X(0)} ${Y(0)}`;
+pts.forEach((p) => { path += ` H${X(p.m).toFixed(1)} V${Y(p.k).toFixed(1)}`; });
+path += ` H${X(last)}`;
+const years = [2022, 2023, 2024, 2025, 2026];
+const catCount = Object.fromEntries(Object.keys(cats).map((c) => [c, d.decrees.filter((x) => x.cat === c).length]));
+---
+<Base title={meta.title} description={meta.dek}>
+  <header class="wrap head">
+    <div class="meta kicker"><span class="n">Investigation {meta.id}</span><span>{meta.field}</span><span class={`pill s-${meta.status}`}><i></i>{meta.status}</span></div>
+    <h1>{meta.title}</h1>
+    <p class="lede read">{meta.dek}</p>
+    <div class="meta facts">
+      <span>Opened <b>{fmt(meta.started)}</b></span>
+      <span>Last observation <b>{fmt(meta.updated)}</b></span>
+      <span><b>{d.sources.length}</b> sources</span>
+      <span><b>{d.claims.length}</b> claims</span>
+      <span><b>{n}</b> decrees tracked</span>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <aside class="toc">
+      <div class="meta">Contents</div>
+      <ol>{toc.map(([id, l], k) => <li><a href={`#${id}`}><span>{String(k + 1).padStart(2, '0')}</span>{l}</a></li>)}</ol>
+    </aside>
+
+    <article>
+      <section id="question" class="sec">
+        <div class="meta sn">The question</div>
+        <p class="q">How did women in Afghanistan lose almost every public right in five years, and how did the world let it become normal?</p>
+        <Spark spark={meta.spark} />
+        <p class="read">Afghanistan is now the only country in the world that formally bans girls and women from secondary school and university <a class="sref" href="#S2">[S2]</a>. It didn't happen in one go. More than 100 decrees did it, one door at a time <a class="sref" href="#S1">[S1]</a>.</p>
+        <p class="read small"><a href="https://github.com/abhiramiramadas/observatory/blob/main/research/006-one-door-at-a-time.md" target="_blank" rel="noopener">Read the full research notes</a></p>
+      </section>
+
+      <section id="history" class="sec">
+        <div class="meta sn">A century of swings</div>
+        <h2>It has happened before, both ways</h2>
+        <p class="read">Rights pushed forward from Kabul, then pulled back by force, at least four times in 100 years <a class="sref" href="#S5">[S5]</a> <a class="sref" href="#S6">[S6]</a>.</p>
+        <ol class="timeline">
+          <li><span class="meta">1919–1929</span><p><b>King Amanullah and Queen Soraya</b> open Kabul's first girls' school; the queen unveils in public. Uprisings follow and they go into exile in 1929.</p></li>
+          <li><span class="meta">1959–1964</span><p><b>Voluntary unveiling</b>, then a constitution, which women helped draft, giving them the vote. Real change stays mostly in Kabul.</p></li>
+          <li><span class="meta">1978–1992</span><p><b>Communist government</b> pushes literacy and marriage reforms, often by force. They become tied to the Soviet occupation.</p></li>
+          <li><span class="meta">1996–2001</span><p><b>First Taliban rule:</b> girls out of school, women out of most work.</p></li>
+          <li><span class="meta">2001–2021</span><p><b>The Republic:</b> girls in primary school go from almost none to 2.5 million <a class="sref" href="#S4">[S4]</a>. Gains are real but concentrated in cities.</p></li>
+          <li class="now"><span class="meta">Aug 2021</span><p><b>The Taliban return.</b> The decrees begin.</p></li>
+        </ol>
+      </section>
+
+      <section id="tracker" class="sec">
+        <div class="meta sn">One door at a time</div>
+        <h2>24 decrees, one step each</h2>
+        <p class="read">Each step on the line is one decree that closed a door for women. Pick a kind of restriction to see where it fell. These are 24 key decrees from public trackers; the full count is over 100 <a class="sref" href="#S7">[S7]</a> <a class="sref" href="#S8">[S8]</a>.</p>
+        <div class="card tracker">
+          <div class="cases" role="group" aria-label="Filter decrees by kind">
+            <button class="btn" data-cat="all" aria-pressed="true">All {n}</button>
+            {Object.entries(cats).map(([c, l]) => <button class="btn" data-cat={c} aria-pressed="false"><i class="sw" style={`background:${catColor[c]}`}></i>{l} {catCount[c]}</button>)}
+          </div>
+          <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Cumulative count of decrees restricting women, August 2021 to 2026">
+            {[0, 6, 12, 18, 24].map((k) => <g><line x1={L} x2={W - R} y1={Y(k)} y2={Y(k)} stroke="var(--line)" /><text x={L - 8} y={Y(k) + 4} text-anchor="end" class="ax">{k}</text></g>)}
+            {years.map((y) => <g><line x1={X(mIdx(`${y}-01`))} x2={X(mIdx(`${y}-01`))} y1={T} y2={H - B} stroke="var(--line)" stroke-dasharray="2 4" /><text x={X(mIdx(`${y}-01`))} y={H - B + 20} text-anchor="middle" class="ax">{y}</text></g>)}
+            <path d={path} fill="none" stroke="var(--star)" stroke-width="2" />
+            {pts.map((p) => <circle data-dcat={p.cat} cx={X(p.m)} cy={Y(p.k)} r="5.5" fill={catColor[p.cat]} stroke="#fff" stroke-width="1.5"><title>{mon(p.date)}: {p.text}</title></circle>)}
+          </svg>
+          <ol class="dlist">
+            {pts.slice().reverse().map((p) => (
+              <li data-dcat={p.cat}>
+                <span class="meta">{mon(p.date)}</span>
+                <span><i class="sw" style={`background:${catColor[p.cat]}`}></i>{p.text} <a class="sref" href={`#${p.src}`}>[{p.src}]</a></span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <p class="read muted small">The line never goes down. Several bans began as "temporary", and others closed loopholes women had found, like training as midwives after universities shut. My reading (an <span class="s-interpretation">interpretation</span>): because each step looked small, the world kept adjusting instead of reacting.</p>
+      </section>
+
+      <section id="numbers" class="sec">
+        <div class="meta sn">The numbers</div>
+        <h2>What five years did</h2>
+        <div class="tiles3">
+          <div><div class="meta">Girls barred from secondary school</div><div class="tn">2.4M</div><div class="meta">close to 4M by 2030 if it continues <a class="sref" href="#S2">[S2]</a></div></div>
+          <div><div class="meta">Women employed</div><div class="tn">7%</div><div class="meta">against 84% of men <a class="sref" href="#S1">[S1]</a></div></div>
+          <div><div class="meta">Women and girls needing aid</div><div class="tn">10.7M</div><div class="meta">in 2026 <a class="sref" href="#S1">[S1]</a></div></div>
+          <div><div class="meta">Leave home twice a month or less</div><div class="tn">Over half</div><div class="meta">of women surveyed <a class="sref" href="#S1">[S1]</a></div></div>
+          <div><div class="meta">Mental health bad or very bad</div><div class="tn">7 in 10</div><div class="meta">women surveyed <a class="sref" href="#S1">[S1]</a></div></div>
+          <div><div class="meta">Midwives in training when it stopped</div><div class="tn">36,000</div><div class="meta">plus 3,000 nurses <a class="sref" href="#S10">[S10]</a></div></div>
+        </div>
+        <p class="read muted small">Almost all of these come from UN agencies. Surveys inside Afghanistan are hard to run and women can't always speak freely, so treat exact figures as estimates. The direction is the same in every source.</p>
+      </section>
+
+      <section id="why" class="sec">
+        <div class="meta sn">How it gets explained</div>
+        <h2>Five lenses</h2>
+        <div class="lenses">
+          <div class="card lens"><h3>"Sharia, and an internal matter"</h3><p>The Taliban's own line. The Supreme Leader has never given a detailed religious justification for the school ban.</p></div>
+          <div class="card lens"><h3>Religion or village custom?</h3><p>Most Muslim scholars, the OIC and even a Taliban deputy minister reject the ban on Islamic grounds. Experts split on whether it comes from Pashtun custom or a few ideologues <a class="sref" href="#S15">[S15]</a> <a class="sref" href="#S16">[S16]</a>.</p></div>
+          <div class="card lens"><h3>Patriarchy plus a weak state</h3><p>Tribal leaders have defeated reforms that threatened their authority over women, again and again <a class="sref" href="#S5">[S5]</a>.</p></div>
+          <div class="card lens"><h3>"Gender apartheid"</h3><p>A UN rapporteur calls it an institutionalised system and wants it made a crime <a class="sref" href="#S11">[S11]</a>. The ICC used "gender persecution" instead <a class="sref" href="#S12">[S12]</a>.</p></div>
+          <div class="card lens"><h3>"Do Muslim women need saving?"</h3><p>Abu-Lughod warns that rescue talk justified a war and can drown out what Afghan women want <a class="sref" href="#S13">[S13]</a>. Kandiyoti adds that donor-given rights were fragile <a class="sref" href="#S14">[S14]</a>.</p></div>
+        </div>
+      </section>
+
+      <section id="resist" class="sec">
+        <div class="meta sn">Resistance</div>
+        <h2>Quiet, because loud got people arrested</h2>
+        <p class="read">Women teach girls in their homes, often disguised as sewing circles. Afghan-led online schools teach thousands more; the Afghanistan Analysts Network documents girls attending grade 11 online six days a week <a class="sref" href="#S17">[S17]</a>. Street protesters report arrests and torture, so many groups now document abuses for the UN and the ICC instead.</p>
+        <p class="read">Two findings cut against "this is just the culture": Afghans of every gender and background almost all support girls' schooling <a class="sref" href="#S19">[S19]</a>, and 68% of women surveyed in 2025 were still hopeful about their goals <a class="sref" href="#S18">[S18]</a>. The limits are real: online school needs a phone, data and privacy, and a 2025 internet shutdown and aid cuts closed many classes.</p>
+      </section>
+
+      <section id="books" class="sec">
+        <div class="meta sn">Books</div>
+        <h2>Read Afghan women first</h2>
+        <ul class="alts">
+          <li><span class="meta">Now</span><i>My Dear Kabul</i> (2024): a year inside a secret online writing group of 21 Afghan women.</li>
+          <li><span class="meta">Fiction</span><i>My Pen Is the Wing of a Bird</i> (2022): stories by 18 women inside Afghanistan.</li>
+          <li><span class="meta">Memoir</span><i>Zarifa</i> (2022), Zarifa Ghafari, the country's youngest female mayor; <i>Dancing in the Mosque</i> (2020), Homeira Qaderi.</li>
+          <li><span class="meta">Then</span><i>My Forbidden Face</i> (2001), Latifa: a Kabul teenager in 1996. Same decrees, 25 years apart.</li>
+          <li><span class="meta">Critique</span><i>Do Muslim Women Need Saving?</i> (2013), Lila Abu-Lughod.</li>
+          <li><span class="meta">Compare</span><i>Reading Lolita in Tehran</i> (2003), Azar Nafisi, is about Iran, where women face strict rules but still go to university. The contrast shows an Islamic government doesn't automatically mean banning girls' school.</li>
+        </ul>
+      </section>
+
+      <section id="claims" class="sec">
+        <div class="meta sn">Claims ledger</div>
+        <h2>What I'm claiming, and how sure</h2>
+        <div class="filters" role="group" aria-label="Filter claims">
+          <button class="btn" data-f="all" aria-pressed="true">All {d.claims.length}</button>
+          {statuses.filter(([s]) => counts[s] > 0).map(([s]) => <button class="btn" data-f={s} aria-pressed="false"><span class={`s-${s}`}>●</span> {s} {counts[s]}</button>)}
+        </div>
+        <ol class="claims">
+          {d.claims.map((c) => (
+            <li data-status={c.status}>
+              <span class="meta cid">{c.id}</span>
+              <div>
+                <p>{c.text}</p>
+                {c.note && <p class="note">{c.note}</p>}
+                <div class="cmeta">
+                  <span class={`pill s-${c.status}`}><i></i>{c.status}</span>
+                  {c.src.map((s) => <a class="meta" href={`#${s}`}>[{s}]</a>)}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <dl class="key">{statuses.map(([s, l]) => <div><dt class={`s-${s}`}>● {s}</dt><dd>{l}</dd></div>)}</dl>
+      </section>
+
+      <section id="debate" class="sec">
+        <div class="meta sn">The debate</div>
+        <h2>What should outsiders do?</h2>
+        <p class="read">I've tried to write each side the way its best advocates would. Toggle between them.</p>
+        <div class="toggle" role="tablist">
+          <button class="btn" role="tab" data-side="for" aria-pressed="true">{d.debate.for.title}</button>
+          <button class="btn" role="tab" data-side="against" aria-pressed="false">{d.debate.against.title}</button>
+        </div>
+        {['for', 'against'].map((k) => (
+          <div class="side-panel" data-panel={k} hidden={k !== 'for'}>
+            <ol>{d.debate[k].points.map((p) => <li>{p}</li>)}</ol>
+          </div>
+        ))}
+        <h3 class="alt-h">Ways out that people have proposed</h3>
+        <ul class="alts">{d.debate.alternatives.map((a, k) => <li><span class="meta">{String.fromCharCode(65 + k)}</span>{a}</li>)}</ul>
+      </section>
+
+      <section id="understanding" class="sec">
+        <div class="meta sn">My understanding</div>
+        <div class="two">
+          <div>
+            <h3>Belief changelog</h3>
+            <ol class="log">{d.changelog.map((e) => <li><span class="meta">{fmt(e.date)}</span><p>{e.text}</p></li>)}</ol>
+          </div>
+          <div>
+            <h3>Predictions</h3>
+            <p class="muted small">Written down so I can be checked.</p>
+            <ul class="preds">
+              {d.predictions.map((p) => (
+                <li class="card">
+                  <p>{p.text}</p>
+                  <div class="pbar"><span style={`width:${p.confidence}%`}></span></div>
+                  <div class="meta prow"><span><b>{p.confidence}%</b> confident</span><span>Resolves {fmt(p.resolves)}</span><span class={p.outcome === null ? 's-open' : p.outcome ? 's-answered' : 's-disputed'}>{p.outcome === null ? 'pending' : p.outcome ? 'right' : 'wrong'}</span></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="sources" class="sec">
+        <div class="meta sn">Sources</div>
+        <ol class="sources">
+          {d.sources.map((s) => (
+            <li id={s.id}>
+              <span class="meta sid">{s.id}</span>
+              <div><a href={s.url} rel="noopener" target="_blank">{s.title}</a><div class="meta">{s.who}, {s.type}, {s.date}</div></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .head { padding-top: 72px; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
+  .head h1 em { color: inherit; font-style: normal; }
+  .head .lede { margin: 22px 0 28px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+  .layout { display: grid; grid-template-columns: 200px 1fr; gap: 56px; }
+  .layout > article { min-width: 0; }
+  .toc { position: sticky; top: 90px; align-self: start; padding-top: 72px; }
+  .toc ol { list-style: none; padding: 0; margin: 12px 0 0; }
+  .toc a { display: flex; gap: 10px; padding: 5px 0; font-size: 15px; color: var(--mute); text-decoration: none; }
+  .toc a span { font-family: var(--mono); font-size: 11px; color: var(--dim); padding-top: 3px; }
+  .toc a:hover, .toc a.on { color: var(--star); }
+  .toc a.on span { color: var(--amber); }
+  @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } .toc { display: none; } }
+
+  .sec { padding-top: 80px; scroll-margin-top: 70px; }
+  .sn { color: var(--amber); margin-bottom: 16px; }
+  .asof { color: var(--mute); margin-left: 10px; }
+  .sec h2 { margin-bottom: 16px; }
+  .small { font-size: 16px; }
+  .q { font-family: var(--serif); font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; margin: 0 0 24px; }
+  .hl { color: inherit; }
+
+  .timeline { list-style: none; padding: 0; margin: 0 0 8px; border-left: 1px solid var(--line-2); }
+  .timeline li { position: relative; padding: 0 0 22px 28px; display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
+  .timeline li::before { content: ''; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--star-2); }
+  .timeline li.now::before { background: var(--amber); box-shadow: 0 0 0 5px var(--amber-soft); }
+  .timeline p { margin: 0; font-size: 17.5px; }
+  .timeline .meta { padding-top: 3px; }
+  @media (max-width: 600px) { .timeline li { grid-template-columns: 1fr; gap: 2px; } }
+
+  .levers { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 0; }
+  .levers.three { grid-template-columns: repeat(3, 1fr); }
+  .lever { padding: 24px; }
+  .lever h3 { margin: 10px 0 10px; }
+  .lever p { margin: 0 0 16px; font-size: 17px; color: var(--star-2); }
+  @media (max-width: 900px) { .levers.three { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) { .levers { grid-template-columns: 1fr; } }
+
+  .cmp { padding: 22px 24px; }
+  .cases { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .cases .btn { font-size: 13px; }
+  .zone { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .rule { display: inline-block; padding: 6px 12px; border-radius: 6px; font-size: 15.5px; border: 1px solid var(--line-2); width: max-content; }
+  .r-c { background: var(--amber-soft); border-color: var(--amber); color: var(--star); }
+  .r-f { background: rgba(240, 100, 100, .14); border-color: #e06c6c; color: var(--star); }
+  .r-o { background: rgba(110, 190, 220, .12); border-color: var(--cyan); color: var(--star); }
+  .r-b { color: var(--mute); }
+  .cnote { margin: 16px 0 6px; font-size: 16.5px; color: var(--star-2); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--line-2); display: inline-block; }
+  .dot.r-c { background: var(--amber); } .dot.r-f { background: #e06c6c; } .dot.r-o { background: var(--cyan); }
+
+  .claims { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .claims li { display: grid; grid-template-columns: 54px 1fr; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .claims li[hidden] { display: none; }
+  .claims p { margin: 0; font-size: 18px; }
+  .claims .note { margin-top: 8px; font-size: 15.5px; color: var(--mute); border-left: 2px solid var(--line-2); padding-left: 12px; }
+  .cid { padding-top: 4px; }
+  .cmeta { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  .cmeta a { text-decoration: none; color: var(--cyan); }
+  .key { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 26px 0 0; }
+  .key dt { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; }
+  .key dd { margin: 4px 0 0; font-size: 14.5px; color: var(--mute); }
+
+  .side-panel ol { padding-left: 22px; margin: 8px 0 0; }
+  .side-panel li { margin-bottom: 14px; padding-left: 6px; }
+  .side-panel li::marker { font-family: var(--mono); color: var(--amber); font-size: 13px; }
+  .alt-h { margin: 40px 0 14px; font-size: 26px; }
+  .alts { list-style: none; padding: 0; margin: 0; }
+  .alts li { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 17.5px; }
+  .alts .meta { color: var(--amber); padding-top: 3px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+  .two h3 { margin-bottom: 14px; }
+  .log { list-style: none; padding: 0; margin: 0; }
+  .log li { padding: 14px 0; border-top: 1px solid var(--line); }
+  .log p { margin: 6px 0 0; font-size: 16.5px; color: var(--star-2); }
+  .preds { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 12px; }
+  .preds li { padding: 18px; }
+  .preds p { margin: 0 0 14px; font-size: 17px; }
+  .pbar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .pbar span { display: block; height: 100%; background: var(--amber); }
+  .prow { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+
+  .sources { list-style: none; padding: 0; margin: 0; }
+  .sources li { display: grid; grid-template-columns: 54px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); scroll-margin-top: 80px; font-size: 17px; }
+  .sources li:target { background: var(--amber-soft); }
+  .sources a { overflow-wrap: anywhere; }
+  .sid { color: var(--cyan); padding-top: 4px; }
+
+  .tiles3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 22px 0; }
+  .tiles3 > div { background: var(--ink-2); padding: 16px; }
+  .tn { font-family: var(--serif); font-size: 38px; line-height: 1.1; }
+  @media (max-width: 600px) { .tiles3 { grid-template-columns: 1fr; } }
+  .sref { color: var(--cyan); text-decoration: none; margin-left: 2px; font-family: var(--mono); font-size: 12px; }
+
+  .tracker { padding: 22px 24px; }
+  .tracker svg { width: 100%; height: auto; display: block; margin: 8px 0 18px; }
+  .tracker .ax { font: 12px var(--body); fill: var(--mute); }
+  .tracker circle { transition: opacity .15s; }
+  .tracker circle.dim { opacity: .12; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+  .dlist { list-style: none; padding: 0; margin: 0; max-height: 360px; overflow: auto; border-top: 1px solid var(--line); }
+  .dlist li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 16.5px; }
+  .dlist li[hidden] { display: none; }
+  .lenses { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 18px; }
+  .lens { padding: 20px 22px; }
+  .lens h3 { font-size: 21px; margin-bottom: 8px; }
+  .lens p { margin: 0; font-size: 16.5px; color: var(--star-2); }
+  .alts i { font-style: italic; }
+</style>
+
+<script>
+  // ---------- decree tracker ----------
+  document.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => {
+    const c = b.dataset.cat;
+    document.querySelectorAll('[data-cat]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('[data-dcat]').forEach((el) => { el.classList.toggle('dim', c !== 'all' && el.dataset.dcat !== c); });
+    document.querySelectorAll('.dlist li').forEach((li) => { li.hidden = c !== 'all' && li.dataset.dcat !== c; });
+  }));
+
+  // ---------- claims filter ----------
+  document.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.f;
+    document.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('.claims li').forEach((li) => { li.hidden = f !== 'all' && li.dataset.status !== f; });
+  }));
+
+  // ---------- debate toggle ----------
+  document.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-side]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== b.dataset.side; });
+  }));
+
+  // ---------- toc highlight ----------
+  const links = [...document.querySelectorAll('.toc a')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('.sec').forEach((s) => io.observe(s));
+</script>

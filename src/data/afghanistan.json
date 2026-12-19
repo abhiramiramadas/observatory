@@ -1,0 +1,500 @@
+{
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Five years after the Taliban takeover: the normalization of the exclusion of women and girls in Afghanistan",
+      "who": "UN Women",
+      "type": "Press release · survey data",
+      "date": "2026-08-12",
+      "url": "https://www.unwomen.org/en/news-stories/press-release/2026/08/five-years-after-the-taliban-takeover-the-normalization-of-the-exclusion-of-women-and-girls-in-afghanistan"
+    },
+    {
+      "id": "S2",
+      "title": "2.4 million girls barred from secondary school; only country with a formal ban",
+      "who": "UNESCO (via Dhaka Tribune / Al Jazeera)",
+      "type": "UN data",
+      "date": "2026-08-12",
+      "url": "https://www.dhakatribune.com/world/middle-east/417291/unesco-2.4-million-girls-barred-from-school-in"
+    },
+    {
+      "id": "S3",
+      "title": "More than 2.6 million girls in Afghanistan have been denied a secondary education since 2021",
+      "who": "UNICEF",
+      "type": "Press release",
+      "date": "2026-08-14",
+      "url": "https://www.unicef.org/press-releases/more-26-million-girls-afghanistan-have-been-denied-secondary-education-2021"
+    },
+    {
+      "id": "S4",
+      "title": "Afghanistan: education progress 2001–2018",
+      "who": "UNESCO",
+      "type": "Report",
+      "date": "2021",
+      "url": "https://webarchive.unesco.org/web/20210921213823/https://en.unesco.org/sites/default/files/afghanistan_v11.pdf"
+    },
+    {
+      "id": "S5",
+      "title": "A history of women in Afghanistan: lessons learnt for the future (Journal of International Women's Studies 4(3), 1–14)",
+      "who": "Huma Ahmed-Ghosh",
+      "type": "Journal article · open access",
+      "date": "2003",
+      "url": "https://vc.bridgew.edu/jiws/vol4/iss3/1/"
+    },
+    {
+      "id": "S6",
+      "title": "Women's rights in Afghanistan: background (1919–2001)",
+      "who": "Human Rights Watch",
+      "type": "Backgrounder",
+      "date": "2004",
+      "url": "https://www.hrw.org/legacy/backgrounder/asia/afghanistan1004/2.htm"
+    },
+    {
+      "id": "S7",
+      "title": "Tracking the Taliban's (mis)treatment of women",
+      "who": "US Institute of Peace",
+      "type": "Decree tracker",
+      "date": "updated 2025",
+      "url": "https://www.usip.org/node/155191"
+    },
+    {
+      "id": "S8",
+      "title": "Afghanistan country focus, annex 3: lists of decrees and instructions",
+      "who": "European Union Agency for Asylum",
+      "type": "Country report",
+      "date": "2026",
+      "url": "https://www.euaa.europa.eu/coi-report-afghanistan-country-focus/annex-3-lists-decrees-and-instructions"
+    },
+    {
+      "id": "S9",
+      "title": "5 years of Taliban rule: generations of progress erased for women and girls",
+      "who": "Equality Now",
+      "type": "Report",
+      "date": "2026-08-14",
+      "url": "https://equalitynow.org/news/news-and-insights/5-years-of-taliban-rule-generations-of-progress-erased-for-women-and-girls/"
+    },
+    {
+      "id": "S10",
+      "title": "Human rights situation in Afghanistan, October–December 2024",
+      "who": "UNAMA",
+      "type": "UN report",
+      "date": "2025",
+      "url": "https://unama.unmissions.org/sites/default/files/human_rights_situation_in_afghanistan_october_-_december_2024_-_english.pdf"
+    },
+    {
+      "id": "S11",
+      "title": "The phenomenon of an institutionalized system of discrimination, segregation, disrespect for human dignity and exclusion of women and girls (A/HRC/56/25)",
+      "who": "Richard Bennett, UN Special Rapporteur",
+      "type": "UN Human Rights Council report",
+      "date": "2024-05",
+      "url": "https://ecoi.net/en/file/local/2110831/g2407500.pdf"
+    },
+    {
+      "id": "S12",
+      "title": "Situation in Afghanistan: arrest warrants for Haibatullah Akhundzada and Abdul Hakim Haqqani",
+      "who": "International Criminal Court",
+      "type": "Press release",
+      "date": "2025-07-08",
+      "url": "https://www.icc-cpi.int/news/situation-afghanistan-icc-pre-trial-chamber-ii-issues-arrest-warrants-haibatullah-akhundzada"
+    },
+    {
+      "id": "S13",
+      "title": "Do Muslim women really need saving? (American Anthropologist 104(3), 783–790)",
+      "who": "Lila Abu-Lughod",
+      "type": "Journal article",
+      "date": "2002",
+      "url": "https://humangeography.commons.gc.cuny.edu/wp-content/blogs.dir/3585/files/2018/01/Abu-Lughod.saving.pdf"
+    },
+    {
+      "id": "S14",
+      "title": "Between the hammer and the anvil: post-conflict reconstruction, Islam and women's rights (Third World Quarterly 28(3)); and Gender in Afghanistan: pragmatic activism (openDemocracy)",
+      "who": "Deniz Kandiyoti",
+      "type": "Journal article · essay",
+      "date": "2007 · 2009",
+      "url": "https://www.opendemocracy.net/en/gender-in-afghanistan-pragmatic-activism/"
+    },
+    {
+      "id": "S15",
+      "title": "Islam does not ban girls' education. So why does the Taliban?",
+      "who": "RFE/RL",
+      "type": "Analysis",
+      "date": "2023",
+      "url": "https://www.rferl.org/amp/taliban-girls-education-islam-takeover-anniversary/32546094.html"
+    },
+    {
+      "id": "S16",
+      "title": "Girls' education and divisions within the Afghan Taliban",
+      "who": "Imran Ahmed & Tanujja Dadlani, ISAS",
+      "type": "Policy brief",
+      "date": "2025",
+      "url": "https://www.isas.nus.edu.sg/wp-content/uploads/2025/04/ISAS-Brief-1231-ISAS.docx.pdf"
+    },
+    {
+      "id": "S17",
+      "title": "Beyond the ban: older girls finding alternative forms of education",
+      "who": "Afghanistan Analysts Network",
+      "type": "Field research",
+      "date": "2026",
+      "url": "https://www.afghanistan-analysts.org/en/reports/rights-freedom/beyond-the-ban-older-girls-finding-alternative-forms-of-education/"
+    },
+    {
+      "id": "S18",
+      "title": "Five years on: Afghan women's futures at a crossroads",
+      "who": "UN Women",
+      "type": "Thematic brief · surveys",
+      "date": "2026",
+      "url": "https://asiapacific.unwomen.org/sites/default/files/2026-08/af-20260500219-thematic_brief_five_years_on_afghan_womens_futures_at_a_crossroads-r02.pdf"
+    },
+    {
+      "id": "S19",
+      "title": "Four years after Taliban takeover, Afghans overwhelmingly back girls' education",
+      "who": "UN Women",
+      "type": "Survey release",
+      "date": "2025-08",
+      "url": "https://www.unwomen.org/en/news-stories/press-release/2025/08/four-years-after-taliban-takeover-afghans-overwhelmingly-back-girls-education"
+    },
+    {
+      "id": "S20",
+      "title": "Taking stock of the proposal to codify gender apartheid in the Crimes against Humanity Convention",
+      "who": "Opinio Juris",
+      "type": "Legal analysis",
+      "date": "2026-03-10",
+      "url": "https://opiniojuris.org/2026/03/10/taking-stock-of-the-proposal-to-codify-gender-apartheid-in-the-crimes-against-humanity-convention/"
+    }
+  ],
+  "decrees": [
+    {
+      "date": "2021-08",
+      "cat": "movement",
+      "text": "Women told to stay home \"temporarily\", because fighters were not trained to respect them",
+      "src": "S9"
+    },
+    {
+      "date": "2021-08",
+      "cat": "school",
+      "text": "Co-education banned; men no longer allowed to teach girls",
+      "src": "S7"
+    },
+    {
+      "date": "2021-09",
+      "cat": "school",
+      "text": "Girls above grade 6 kept out of school",
+      "src": "S7"
+    },
+    {
+      "date": "2021-09",
+      "cat": "rights",
+      "text": "Ministry of Women's Affairs replaced by the Ministry for the Propagation of Virtue and Prevention of Vice",
+      "src": "S9"
+    },
+    {
+      "date": "2021-09",
+      "cat": "movement",
+      "text": "Women banned from all sports",
+      "src": "S9"
+    },
+    {
+      "date": "2021-09",
+      "cat": "school",
+      "text": "Women barred from attending or teaching at Kabul University",
+      "src": "S7"
+    },
+    {
+      "date": "2022-03",
+      "cat": "school",
+      "text": "Promised reopening of girls' secondary schools cancelled",
+      "src": "S8"
+    },
+    {
+      "date": "2022-03",
+      "cat": "work",
+      "text": "Women barred from most office jobs",
+      "src": "S8"
+    },
+    {
+      "date": "2022-05",
+      "cat": "dress",
+      "text": "Full face and body covering ordered in public",
+      "src": "S9"
+    },
+    {
+      "date": "2022-08",
+      "cat": "dress",
+      "text": "Female university students must cover their faces in class",
+      "src": "S7"
+    },
+    {
+      "date": "2022-10",
+      "cat": "school",
+      "text": "Women barred from applying for subjects like journalism, engineering and economics",
+      "src": "S8"
+    },
+    {
+      "date": "2022-11",
+      "cat": "movement",
+      "text": "Women banned from parks, gyms and public baths",
+      "src": "S8"
+    },
+    {
+      "date": "2022-12",
+      "cat": "school",
+      "text": "Women banned from university",
+      "src": "S8"
+    },
+    {
+      "date": "2022-12",
+      "cat": "work",
+      "text": "Women banned from working for national and international NGOs",
+      "src": "S8"
+    },
+    {
+      "date": "2023-03",
+      "cat": "school",
+      "text": "No transcripts or certificates for female graduates",
+      "src": "S7"
+    },
+    {
+      "date": "2023-04",
+      "cat": "work",
+      "text": "Afghan women banned from working for the UN",
+      "src": "S8"
+    },
+    {
+      "date": "2023-06",
+      "cat": "work",
+      "text": "Beauty salons ordered to close within a month",
+      "src": "S8"
+    },
+    {
+      "date": "2024-08",
+      "cat": "dress",
+      "text": "Vice and Virtue law: full covering, and a woman's voice in public treated as something to hide",
+      "src": "S9"
+    },
+    {
+      "date": "2024-12",
+      "cat": "health",
+      "text": "Women banned from medical institutes: midwifery, nursing, dentistry, lab work",
+      "src": "S10"
+    },
+    {
+      "date": "2024-12",
+      "cat": "work",
+      "text": "All female administrative staff at universities dismissed",
+      "src": "S7"
+    },
+    {
+      "date": "2024-12",
+      "cat": "movement",
+      "text": "New buildings may not have windows overlooking places women use",
+      "src": "S8"
+    },
+    {
+      "date": "2025-09",
+      "cat": "school",
+      "text": "Books written by women removed from university curricula",
+      "src": "S8"
+    },
+    {
+      "date": "2025-09",
+      "cat": "work",
+      "text": "Women, including UN staff, barred from entering UN offices",
+      "src": "S18"
+    },
+    {
+      "date": "2026-01",
+      "cat": "work",
+      "text": "Women civil servants lose the reduced pay they had received since 2021 for staying home",
+      "src": "S18"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "status": "verified",
+      "text": "Afghanistan is the only country in the world that formally bans girls and women from secondary and higher education.",
+      "src": [
+        "S2"
+      ]
+    },
+    {
+      "id": "C2",
+      "status": "verified",
+      "text": "Since August 2021, the Taliban have issued more than 100 decrees targeting women and girls.",
+      "src": [
+        "S1"
+      ]
+    },
+    {
+      "id": "C3",
+      "status": "verified",
+      "text": "About 2.4 million girls are barred from secondary school; UNESCO projects close to 4 million by 2030 if the ban continues.",
+      "note": "UNICEF counts 2.6 million denied since 2021. The number grows every year as another group finishes grade 6.",
+      "src": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "C4",
+      "status": "verified",
+      "text": "Girls in primary school went from almost none in 2001 to 2.5 million in 2018, and female literacy rose from 17% to 30% between 2011 and 2018.",
+      "src": [
+        "S4"
+      ]
+    },
+    {
+      "id": "C5",
+      "status": "verified",
+      "text": "Women's rights in Afghanistan have been pushed forward from Kabul and pulled back at least four times in a century: the 1920s, 1960s, late 1970s and 2001–2021.",
+      "note": "King Amanullah and Queen Soraya were driven out in 1929, partly over their reforms for women.",
+      "src": [
+        "S5",
+        "S6"
+      ]
+    },
+    {
+      "id": "C6",
+      "status": "verified",
+      "text": "Only 7% of Afghan women are employed, against 84% of men.",
+      "src": [
+        "S1"
+      ]
+    },
+    {
+      "id": "C7",
+      "status": "reported",
+      "text": "More than half of Afghan women leave home twice a month or less, and seven in ten describe their mental health as bad or very bad.",
+      "note": "UN Women survey; the press release gives no sample size or method.",
+      "src": [
+        "S1"
+      ]
+    },
+    {
+      "id": "C8",
+      "status": "verified",
+      "text": "When medical institutes closed to women in December 2024, about 36,000 midwives and 3,000 nurses were in training.",
+      "src": [
+        "S10"
+      ]
+    },
+    {
+      "id": "C9",
+      "status": "verified",
+      "text": "In July 2025 the International Criminal Court issued arrest warrants for the Taliban's Supreme Leader and Chief Justice for gender persecution, a crime against humanity: its first warrants on that charge.",
+      "src": [
+        "S12"
+      ]
+    },
+    {
+      "id": "C10",
+      "status": "disputed",
+      "text": "Islam requires these restrictions.",
+      "note": "Rejected by most Muslim scholars, nearly 50 Muslim-majority countries that educate girls, the OIC, and even a Taliban deputy foreign minister in January 2025.",
+      "src": [
+        "S15",
+        "S16"
+      ]
+    },
+    {
+      "id": "C11",
+      "status": "disputed",
+      "text": "The bans come mainly from Pashtun village customs rather than religious ideology.",
+      "note": "Experts are split.",
+      "src": [
+        "S15"
+      ]
+    },
+    {
+      "id": "C12",
+      "status": "disputed",
+      "text": "What is happening should be named \"gender apartheid\" and made a new crime under international law.",
+      "note": "Argued by the UN Special Rapporteur and Afghan women activists; critics say existing law (gender persecution) already covers it, or call the campaign Western-imposed.",
+      "src": [
+        "S11",
+        "S20"
+      ]
+    },
+    {
+      "id": "C13",
+      "status": "reported",
+      "text": "Afghans across genders and backgrounds almost universally support girls' right to learn.",
+      "src": [
+        "S19"
+      ]
+    },
+    {
+      "id": "C14",
+      "status": "reported",
+      "text": "Secret home schools and Afghan-led online schools now teach thousands of girls, but reach only those with a phone, data and a safe space.",
+      "src": [
+        "S17",
+        "S18"
+      ]
+    },
+    {
+      "id": "C15",
+      "status": "interpretation",
+      "text": "The restrictions worked partly because they came one at a time. Each decree looked narrow, temporary or \"protective\" on its own, so the world kept adjusting instead of reacting.",
+      "src": [
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "id": "C16",
+      "status": "interpretation",
+      "text": "Rights handed down from Kabul or from donors, without rural support, have collapsed every time. That doesn't make the Taliban's rules Afghan \"culture\": the surveys say most Afghans want girls in school.",
+      "src": [
+        "S5",
+        "S14",
+        "S19"
+      ]
+    }
+  ],
+  "debate": {
+    "for": {
+      "title": "Name it and punish it",
+      "points": [
+        "The system is institutional and deliberate, so it deserves its own name: gender apartheid [S11].",
+        "The ICC has already found reasonable grounds for gender persecution [S12]. Recognition and legitimacy should depend on reversing the bans.",
+        "Afghan women activists themselves lead the campaign to codify gender apartheid [S20].",
+        "Five years of engagement have produced more decrees, not fewer [S1]."
+      ]
+    },
+    "against": {
+      "title": "Engage, carefully",
+      "points": [
+        "Isolation and aid cuts hit Afghan women hardest: women-led organisations are closing for lack of money [S1].",
+        "\"Saving Afghan women\" has been used before to justify war, echoing colonial rescue talk [S13].",
+        "Rights imposed from outside on an aid-dependent state proved fragile [S14].",
+        "Afghan women surveyed ask for principled, conditional engagement, not walking away [S18]."
+      ]
+    },
+    "alternatives": [
+      "Keep the pressure and the warrants, but fund women-led groups and online schools directly.",
+      "Make any recognition of the Taliban conditional on reopening schools.",
+      "Work through Muslim-majority states and scholars, whose arguments the Taliban can't dismiss as Western.",
+      "Accept that outsiders can't change the decrees, and focus on Afghan women abroad and in exile."
+    ]
+  },
+  "changelog": [
+    {
+      "date": "2026-12-19",
+      "text": "Opened this investigation with the research notes: a century of history, 24 key decrees since 2021, the numbers, five ways scholars explain it, and how women are resisting."
+    }
+  ],
+  "predictions": [
+    {
+      "text": "Girls' secondary schools reopen nationwide in Afghanistan by the end of 2027.",
+      "confidence": 10,
+      "resolves": "2027-12-31",
+      "outcome": null
+    },
+    {
+      "text": "The final UN Crimes Against Humanity treaty text names gender apartheid as a crime by the end of 2029.",
+      "confidence": 30,
+      "resolves": "2029-12-31",
+      "outcome": null
+    }
+  ]
+}

@@ -106,5 +106,23 @@
       "student": "Also called the Channar revolt or Maru Marakkal Samaram. Between 1812 and 1859, Nadar women won the right to cover in stages, still not in the Nair style.",
       "deep": "It shows covering working as a caste privilege. Missionaries framed it as Christian decency; Nadars wanted the same cloth as Nairs. The famous 'breast tax' was the women's form of a caste poll tax, and the Nangeli story is contested."
     }
+  },
+  {
+    "slug": "gender-apartheid", "term": "Gender apartheid", "field": "Law", "investigations": ["006"],
+    "related": ["bacha-posh"],
+    "levels": {
+      "simple": "A system where a government separates and shuts out people because of their sex, the way apartheid in South Africa did by race.",
+      "student": "The UN Special Rapporteur on Afghanistan argued in 2024 that the Taliban run an institutionalised system of discrimination, segregation and exclusion of women, and that 'gender apartheid' names it best.",
+      "deep": "It isn't yet a crime in international law. Afghan women activists want it added to the UN Crimes Against Humanity treaty; critics say gender persecution, which the ICC used in 2025, already covers it."
+    }
+  },
+  {
+    "slug": "bacha-posh", "term": "Bacha posh", "field": "Anthropology", "investigations": ["006"],
+    "related": ["gender-apartheid"],
+    "levels": {
+      "simple": "Dari for 'dressed up like a boy': Afghan girls raised as boys, usually for a few years.",
+      "student": "Families without a son sometimes dress a daughter as one, for status, for help with outside work, or from a belief it brings a real son. Jenny Nordberg's 2014 book documents it.",
+      "deep": "It shows how much of a person's freedom in Afghanistan depends on being seen as male, and how families work around gender rules quietly rather than openly."
+    }
   }
 ]
