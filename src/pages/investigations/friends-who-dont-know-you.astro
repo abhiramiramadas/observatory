@@ -16,7 +16,7 @@ const statuses = [
 const counts = Object.fromEntries(statuses.map(([s]) => [s, d.claims.filter((c) => c.status === s).length]));
 const toc = [
   ['question', 'The question'], ['history', 'From TV hosts to streamers'], ['tricks', 'Why the screen works'], ['check', 'Check your own'],
-  ['numbers', 'The numbers'], ['lonely', 'Is it a loneliness thing?'], ['ending', 'When they leave'], ['claims', 'Claims ledger'], ['debate', 'The debate'], ['understanding', 'My understanding'], ['sources', 'Sources'],
+  ['numbers', 'The numbers'], ['lonely', 'Is it a loneliness thing?'], ['ending', 'When they leave'], ['painted', 'Both sides are painting'], ['claims', 'Claims ledger'], ['debate', 'The debate'], ['understanding', 'My understanding'], ['sources', 'Sources'],
 ];
 const items = [
   ['enjoy', 'My friends and I talk about what they post or do.'],
@@ -142,6 +142,21 @@ const items = [
         <h2>Breakups with people who never knew you</h2>
         <p class="read">When Friends ended, the stronger a fan's bond with their favourite character, the more upset they were <a class="sref" href="#S7">[S7]</a>. Just imagining losing a favourite character, people expected reactions like a real breakup, and anxiously attached people expected the worst, the same pattern as in real relationships <a class="sref" href="#S6">[S6]</a>. When Neighbours ended after 37 years, fans described grief, loss and no sense of closure <a class="sref" href="#S8">[S8]</a>.</p>
         <p class="read">It can also sour while they're still here. Most fans stay at the fun-and-gossip level; a smaller group feels it as intense and personal, and that level goes with poorer mental health <a class="sref" href="#S11">[S11]</a>. In June 2025, searches for "parasocial" spiked after streamer IShowSpeed blocked a fan who called himself his "number 1 parasocial" <a class="sref" href="#S15">[S15]</a>.</p>
+      </section>
+
+      <section id="painted" class="sec">
+        <div class="meta sn">Both sides are painting</div>
+        <h2>Even two-sided screens are a painting</h2>
+        <p class="read">Not every screen bond is one-sided. With a partner far away or a friend in another city, both people send and both reply. Sociologist Christian Licoppe called this <b>connected presence</b>: phones stopped being only a way to make up for absence and became a steady stream of small contacts that keeps the other person in your day <a class="sref" href="#S17">[S17]</a>. "Good morning" before you're out of bed, a photo of a dog they'd love, their voice in your pocket at 3 a.m. The gesture matters at least as much as the words <a class="sref" href="#S18">[S18]</a>.</p>
+        <p class="read">But a screen is a frame, and we choose what goes in it. Joseph Walther's <b>hyperpersonal model</b> describes what happens next <a class="sref" href="#S19">[S19]</a> <a class="sref" href="#S21">[S21]</a>:</p>
+        <ol class="loop">
+          <li><b>You paint.</b> With time to edit, you send your best, most considered self.</li>
+          <li><b>They fill in.</b> With so few cues, they imagine the gaps generously.</li>
+          <li><b>They answer the painting.</b> Their reply is to the version you sent.</li>
+          <li><b>You become it a little.</b> Performing an edited self, and being praised for it, can shift how you see yourself <a class="sref" href="#S20">[S20]</a>.</li>
+        </ol>
+        <p class="read">In one study of long-term online teams, adding a partner's photo could actually reduce the closeness that text alone had built <a class="sref" href="#S21">[S21]</a>. The less you see, the more you paint.</p>
+        <p class="read">So: are we connecting with each other, or with the versions we painted for each other? My reading (an <span class="s-interpretation">interpretation</span>): both. There is a real person on the other end, but you meet them through a frame both of you keep repainting. A parasocial bond is just the extreme case, where only one side holds the brush.</p>
       </section>
 
       <section id="claims" class="sec">
@@ -360,6 +375,10 @@ const items = [
   .bar i[data-b="strong"] { background: #c0392f; }
   .result p { margin: 0; font-size: 17px; color: var(--star-2); }
   .hint { margin-top: 12px; }
+  .loop { counter-reset: l; list-style: none; padding: 0; margin: 18px 0 22px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 600px) { .loop { grid-template-columns: 1fr; } }
+  .loop li { counter-increment: l; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; font-size: 16.5px; background: var(--ink-2); }
+  .loop li::before { content: counter(l); display: block; font-family: var(--serif); font-size: 26px; color: var(--amber); line-height: 1; margin-bottom: 6px; }
 </style>
 
 <script>

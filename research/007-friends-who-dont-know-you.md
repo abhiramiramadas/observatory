@@ -71,3 +71,11 @@ Nine statements I wrote, loosely following the three Celebrity Attitude Scale le
 ## Sources
 
 Horton and Wohl (1956); Tukachinsky, Walter and Saucier (2020); Hartmann and Goldhoorn (2011); Dibble, Hartmann and Rosaen (2016); Derrick, Gabriel and Hugenberg (2009); Cohen (2004); Eyal and Cohen (2006); Gerace (2024); Kowert and Daniel (2021); McCutcheon, Lange and Houran (2002); SAGE Open (2013); Li, Liu and Liu (2026); Schramm et al. (2024); University of Cambridge (2025); The Nightly (2025); de Wit et al. (2020). Full links in `src/data/screen-friends.json`.
+
+## Added: both sides are painting
+
+- **Connected presence** (Licoppe, 2004; Licoppe and Smoreda, 2005): phones, texts and calls became a continuous stream of small contacts that keeps absent people present. Small gestures matter at least as much as content.
+- **Hyperpersonal model** (Walther, 1996): senders self-present selectively; receivers idealise from few cues; asynchronous channels allow editing; feedback makes it spiral.
+- Adding a partner's photo could undercut text-built intimacy in long-term online teams (Walther, Slovacek and Tidwell, 2001).
+- **Identity shift** (Walther et al., 2011): selective self-presentation plus feedback can change self-perception.
+- My reading: we connect with a real person through a frame both sides keep repainting; parasocial is the case where only one side paints.

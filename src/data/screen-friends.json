@@ -127,6 +127,46 @@
       "type": "Interview study, Frontiers in Psychology 11",
       "date": "2020",
       "url": "https://doi.org/10.3389/fpsyg.2020.586975"
+    },
+    {
+      "id": "S17",
+      "title": "'Connected' presence: the emergence of a new repertoire for managing social relationships in a changing communication technoscape",
+      "who": "Christian Licoppe",
+      "type": "Journal article, Environment and Planning D: Society and Space 22(1)",
+      "date": "2004",
+      "url": "https://researchportal.ip-paris.fr/en/publications/connected-presence-the-emergence-of-a-new-repertoire-for-managing/"
+    },
+    {
+      "id": "S18",
+      "title": "Are social networks technologically embedded? How networks are changing today with changes in communication technology",
+      "who": "Christian Licoppe and Zbigniew Smoreda",
+      "type": "Journal article, Social Networks 27(4)",
+      "date": "2005",
+      "url": "https://researchportal.ip-paris.fr/en/publications/are-social-networks-technologically-embedded-how-networks-are-cha/"
+    },
+    {
+      "id": "S19",
+      "title": "Computer-mediated communication: impersonal, interpersonal, and hyperpersonal interaction",
+      "who": "Joseph B. Walther",
+      "type": "Journal article, Communication Research 23(1)",
+      "date": "1996",
+      "url": "https://doi.org/10.1177/009365096023001001"
+    },
+    {
+      "id": "S20",
+      "title": "The effect of feedback on identity shift in computer-mediated communication",
+      "who": "Joseph B. Walther and colleagues",
+      "type": "Experiment, Media Psychology 14(1)",
+      "date": "2011",
+      "url": "https://www.dhi.ac.uk/san/waysofbeing/data/communication-zangana-walther-2011b.pdf"
+    },
+    {
+      "id": "S21",
+      "title": "Hyperpersonal model: summary of the theory and the evidence for it",
+      "who": "AURA Lab, Southern Illinois University Edwardsville",
+      "type": "Theory summary",
+      "date": "2025",
+      "url": "https://aura-lab.siue.edu/theories/hyperpersonal-model/"
     }
   ],
   "claims": [
@@ -281,6 +321,47 @@
         "S3",
         "S9"
       ]
+    },
+    {
+      "id": "C19",
+      "status": "verified",
+      "text": "Sociologist Christian Licoppe called it 'connected presence': phones and messages stopped being used only to make up for absence and became a constant stream of small contacts that keeps distant people present.",
+      "src": [
+        "S17"
+      ]
+    },
+    {
+      "id": "C20",
+      "status": "verified",
+      "text": "In connected presence, small gestures and signs of attention matter at least as much as what a message actually says.",
+      "src": [
+        "S18"
+      ]
+    },
+    {
+      "id": "C21",
+      "status": "verified",
+      "text": "Walther's hyperpersonal model: on screens, senders show their best, most edited side and receivers fill the missing cues with an idealised picture, and the two feed each other.",
+      "src": [
+        "S19",
+        "S21"
+      ]
+    },
+    {
+      "id": "C22",
+      "status": "reported",
+      "text": "Presenting yourself selectively online, and getting feedback on it, can shift how you see yourself afterwards ('identity shift').",
+      "src": [
+        "S20"
+      ]
+    },
+    {
+      "id": "C23",
+      "status": "interpretation",
+      "text": "We connect with a real person, but through a frame both sides keep repainting. Parasocial bonds are the extreme case where only one side paints.",
+      "src": [
+        "S19"
+      ]
     }
   ],
   "debate": {
@@ -313,6 +394,10 @@
     {
       "date": "2026-12-19",
       "text": "Opened this investigation with the research notes: where the word came from, what makes a screen feel close, what it does to loneliness, and how it ends."
+    },
+    {
+      "date": "2026-12-19",
+      "text": "Added a section on two-sided screen relationships: connected presence (Licoppe) and the hyperpersonal model (Walther). It changes the question from 'is the person real?' to 'which version of them am I close to?'"
     }
   ],
   "predictions": [

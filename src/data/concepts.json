@@ -246,5 +246,38 @@
       "student": "Researchers measure it with statements like feeling lonelier now a character is gone. Distress after the Friends finale was best predicted by how strong the bond had been.",
       "deep": "Responses follow attachment style: anxiously attached people expect the worst parasocial breakups, just as they do with real ones. A 2024 Neighbours study treats it as a real form of grief."
     }
+  },
+  {
+    "slug": "connected-presence",
+    "term": "Connected presence",
+    "field": "Sociology",
+    "investigations": [
+      "007"
+    ],
+    "related": [
+      "hyperpersonal-model"
+    ],
+    "levels": {
+      "simple": "Feeling someone far away is part of your day because of a steady stream of small messages, voice notes and shared songs.",
+      "student": "Christian Licoppe (2004) studied phone and text use in France and found people no longer used them only to make up for absence, but to stay in near-constant light contact.",
+      "deep": "The content of each message matters less than the gesture of sending it. It also creates pressure: always reachable, always expected to answer."
+    }
+  },
+  {
+    "slug": "hyperpersonal-model",
+    "term": "Hyperpersonal model",
+    "field": "Communication",
+    "investigations": [
+      "007"
+    ],
+    "related": [
+      "connected-presence",
+      "parasocial-relationship"
+    ],
+    "levels": {
+      "simple": "Online, people can feel closer than in person, because each side shows an edited version and the other side imagines the best.",
+      "student": "Joseph Walther (1996): senders self-present selectively, receivers idealise from few cues, the delay lets you edit, and feedback makes it spiral.",
+      "deep": "Adding a photo can reduce text-built intimacy, and performing an edited self can shift how you see yourself (identity shift)."
+    }
   }
 ]
